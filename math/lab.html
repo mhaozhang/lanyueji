@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>可视化实验室 · 数学（本科板块）</title>
+<meta name="description" content="本科数学可视化实验室：2×2 线性变换与网格变形、泰勒多项式逼近、傅里叶方波合成、中心极限定理蒙特卡洛、梯度下降轨迹。全部纯 canvas 本地计算，拖参数即时重绘，离线可用。">
+<meta property="og:title" content="可视化实验室 · 数学（本科板块）">
+<meta property="og:description" content="五件可拖可点的本科数学可视化工具，纯前端、离线可用。">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230d1418'/%3E%3Ctext x='16' y='22' font-size='18' text-anchor='middle' fill='%234ec9b0' font-family='serif'%3E数%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/base.css?v=3">
+</head>
+<body>
+  <div class="topbar">
+    <div class="topbar-in">
+      <a class="brand" href="./">
+        <span class="brand-seal">数</span>
+        <span class="brand-txt"><b>数学</b><small>可视化实验室</small></span>
+      </a>
+      <nav class="topnav">
+        <a class="home" href="./">总览</a>
+        <a href="highschool.html">高中数学</a>
+        <a href="undergrad.html">本科数学</a>
+        <a href="tools.html">交互工具</a>
+        <a href="lab.html">可视化实验室</a>
+      </nav>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <header class="hero">
+      <p class="hero-eyebrow">板块 02 · 本科工具 · PURE CANVAS</p>
+      <h1>可视化实验室</h1>
+      <p class="hero-sub">思路取自 Immersive Linear Algebra、3Blue1Brown 与布朗大学 Seeing Theory：<strong style="color:var(--teal-2)">不是播放动画，是拖一个参数、图形立刻变</strong>。五件工具全部在浏览器本地计算，不联网、不上传输入。</p>
+      <div class="hero-stats">
+        <span class="chip"><b>5</b> 件工具</span>
+        <span class="chip"><b>0</b> 外部依赖</span>
+        <span class="chip"><b>纯</b> canvas 绘制</span>
+        <span class="chip"><b>离线</b> 可用</span>
+      </div>
+      <p class="hero-jump"><a href="undergrad.html">回本科板块 ↗</a>　·　<a href="tools.html">高中交互工具 ↗</a></p>
+    </header>
+
+    <!-- 工具一：线性变换 -->
+    <div class="tool fade" id="t1">
+      <div class="tool-head"><h3>① 线性变换：网格怎么被扭</h3><span class="hint">线性代数 · 拖 a b c d 或选预设</span></div>
+      <p class="desc">矩阵 <code>A = [[a, b], [c, d]]</code> 把每个点 (x,y) 送到 (ax+by, cx+dy)。淡色是原来的单位网格，亮色是变换后的。观察两条基向量箭头去哪了——它们就是矩阵的两列。</p>
+      <div class="controls">
+        <div class="ctl"><label>预设</label>
+          <select id="la-preset">
+            <option value="shear">剪切</option>
+            <option value="identity">单位阵</option>
+            <option value="rotate">旋转 40°</option>
+            <option value="scale">放大 1.8×</option>
+            <option value="flatten">压成一条线 (det=0)</option>
+            <option value="flip">镜像翻转 (det&lt;0)</option>
+          </select>
+        </div>
+        <div class="ctl"><label>a = <span class="val" id="la-av">1.0</span></label><input type="range" id="la-a" min="-3" max="3" step="0.1" value="1"></div>
+        <div class="ctl"><label>b = <span class="val" id="la-bv">0.8</span></label><input type="range" id="la-b" min="-3" max="3" step="0.1" value="0.8"></div>
+        <div class="ctl"><label>c = <span class="val" id="la-cv">0.0</span></label><input type="range" id="la-c" min="-3" max="3" step="0.1" value="0"></div>
+        <div class="ctl"><label>d = <span class="val" id="la-dv">1.0</span></label><input type="range" id="la-d" min="-3" max="3" step="0.1" value="1"></div>
+      </div>
+      <div class="canvas-box"><canvas id="la-canvas"></canvas></div>
+      <div class="out" id="la-out"></div>
+    </div>
+
+    <!-- 工具二：泰勒展开 -->
+    <div class="tool fade" id="t2">
+      <div class="tool-head"><h3>② 泰勒多项式逼近</h3><span class="hint">数学分析 II · 拉阶数看逼近范围</span></div>
+      <p class="desc">把函数写成无穷次多项式，取前 n 项就是 n 阶逼近。注意 <code>ln(1+x)</code> 与 <code>1/(1−x)</code> 在 |x|≥1 之外怎么加项都拟合不上——收敛半径是硬边界。</p>
+      <div class="controls">
+        <div class="ctl"><label>函数</label>
+          <select id="ty-fn">
+            <option value="sin">sin x</option>
+            <option value="cos">cos x</option>
+            <option value="exp">eˣ</option>
+            <option value="ln">ln(1+x)</option>
+            <option value="geo">1/(1−x)</option>
+          </select>
+        </div>
+        <div class="ctl" style="min-width:260px;flex:1"><label>阶数 n = <span class="val" id="ty-nv">3</span></label><input type="range" id="ty-n" min="0" max="16" step="1" value="3"></div>
+      </div>
+      <div class="canvas-box"><canvas id="ty-canvas"></canvas></div>
+      <div class="out" id="ty-out"></div>
+    </div>
+
+    <!-- 工具三：傅里叶 -->
+    <div class="tool fade" id="t3">
+      <div class="tool-head"><h3>③ 傅里叶级数：用正弦堆出方波</h3><span class="hint">分析 / 信号处理 · 拉谐波数</span></div>
+      <p class="desc">方波 <code>sign(sin x)</code> 可以拆成奇数次正弦之和。谐波越多越贴近，但跳变点附近始终有一圈约 9% 的超调不会消失——这就是<strong>吉布斯现象</strong>。</p>
+      <div class="controls">
+        <div class="ctl" style="min-width:300px;flex:1"><label>谐波个数 N = <span class="val" id="fo-nv">3</span></label><input type="range" id="fo-n" min="1" max="25" step="1" value="3"></div>
+      </div>
+      <div class="canvas-box"><canvas id="fo-canvas"></canvas></div>
+      <div class="out" id="fo-out"></div>
+    </div>
+
+    <!-- 工具四：中心极限定理 -->
+    <div class="tool fade" id="t4">
+      <div class="tool-head"><h3>④ 中心极限定理：抽样看正态冒出来</h3><span class="hint">概率论 · 4000 次蒙特卡洛</span></div>
+      <p class="desc">不管原分布长什么样（均匀、指数、两点分布），把 n 个样本求平均再标准化，n 一大直方图就贴近标准正态曲线。把 n 拉回 1 看它变回原分布的样子。</p>
+      <div class="controls">
+        <div class="ctl"><label>总体分布</label>
+          <select id="cl-dist">
+            <option value="uniform">均匀分布 U(0,1)</option>
+            <option value="exp">指数分布 Exp(1)</option>
+            <option value="bern">两点分布 P(1)=0.3</option>
+          </select>
+        </div>
+        <div class="ctl" style="min-width:220px;flex:1"><label>每组样本量 n = <span class="val" id="cl-nv">5</span></label><input type="range" id="cl-n" min="1" max="30" step="1" value="5"></div>
+        <div class="ctl"><button class="btn-mini" id="cl-again" type="button">重新抽样</button></div>
+      </div>
+      <div class="canvas-box"><canvas id="cl-canvas"></canvas></div>
+      <div class="out" id="cl-out"></div>
+    </div>
+
+    <!-- 工具五：梯度下降 -->
+    <div class="tool fade" id="t5">
+      <div class="tool-head"><h3>⑤ 梯度下降：在等高线上走</h3><span class="hint">多元微积分 / 优化 · 点画布换起点</span></div>
+      <p class="desc">底色是目标函数的等高带，越亮值越高。点画布任意位置设起点，看迭代轨迹怎么沿负梯度往下走。换 Rosenbrock 再把学习率调大一点，能看到震荡甚至发散。</p>
+      <div class="controls">
+        <div class="ctl"><label>目标函数</label>
+          <select id="gd-fn">
+            <option value="quad">二次碗 x² + 2y²</option>
+            <option value="rose">Rosenbrock 香蕉谷</option>
+            <option value="himmel">Himmelblau 多峰</option>
+          </select>
+        </div>
+        <div class="ctl" style="min-width:240px;flex:1"><label>学习率 η = <span class="val" id="gd-etav">0.10</span></label><input type="range" id="gd-eta" min="1" max="60" step="1" value="10"></div>
+        <div class="ctl"><button class="btn-mini" id="gd-reset" type="button">重置起点</button></div>
+      </div>
+      <div class="canvas-box"><canvas id="gd-canvas"></canvas></div>
+      <div class="out" id="gd-out"></div>
+    </div>
+
+    <section class="about">
+      <div class="note">
+        <b>小提示：</b>所有图形都由 canvas 实时绘制，参数一变立即重算；没有预渲染图片，也没有外部脚本。数值实验（蒙特卡洛、迭代法）每次结果会有细微差别，属正常现象。<br>
+        这些工具用于建立直觉，不能替代推导与证明；对应课程在 <a href="undergrad.html#ug-courses" style="color:var(--teal-2);border-bottom:1px solid var(--line)">本科板块的课程详解 ↗</a>。
+      </div>
+    </section>
+  </div>
+
+  <footer>
+    <div class="foot-in">
+      <span>数学 · 可视化实验室（本科板块）</span>
+      <span><a href="./">总览</a> · <a href="undergrad.html">本科数学</a> · <a href="tools.html">高中交互工具</a> · <a href="../">揽月集</a></span>
+    </div>
+  </footer>
+
+  <script src="assets/plot.js?v=1"></script>
+  <script src="assets/lab.js?v=1"></script>
+
+<!-- 访问统计 · 51.la｜moonlight.lxi.be 全站共用同一 id，按页面路径分别计数。断网或 SDK 被拦截时自动跳过，不影响页面功能 -->
+<script charset="UTF-8" id="LA_COLLECT" src="//sdk.51.la/js-sdk-pro.min.js"></script>
+<script>if (window.LA) { LA.init({id:"3RnjPXpMzDqxz0Kt",ck:"3RnjPXpMzDqxz0Kt"}); }</script>
+</body>
+</html>

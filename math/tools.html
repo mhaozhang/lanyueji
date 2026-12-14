@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>交互工具 · 数学（高中板块）</title>
+<meta name="description" content="数学站交互工具：函数图像绘制器、二次函数配方与图像、平面向量运算。全部在浏览器本地计算，离线可用，页面访问量由 51.la 统计，站内输入不上传。">
+<meta property="og:title" content="交互工具 · 数学（高中板块）">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230d1418'/%3E%3Ctext x='16' y='22' font-size='18' text-anchor='middle' fill='%234ec9b0' font-family='serif'%3E数%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/base.css?v=3">
+</head>
+<body>
+  <div class="topbar">
+    <div class="topbar-in">
+      <a class="brand" href="./">
+        <span class="brand-seal">数</span>
+        <span class="brand-txt"><b>数学</b><small>交互工具</small></span>
+      </a>
+      <nav class="topnav">
+        <a class="home" href="./">总览</a>
+        <a href="highschool.html">高中数学</a>
+        <a href="undergrad.html">本科数学</a>
+        <a href="tools.html">交互工具</a>
+        <a href="lab.html">可视化实验室</a>
+      </nav>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <header class="hero">
+      <p class="hero-eyebrow">板块 01 · 高中工具 · 纯前端本地计算</p>
+      <h1>交互工具</h1>
+      <p class="hero-sub">三个动手工具，边调边看。所有计算都在你浏览器里完成，<strong style="color:var(--teal-2)">不联网、不上传输入</strong>。想看本科的可视化（矩阵变换、泰勒、傅里叶等），去 <a href="lab.html" style="color:var(--teal-2);border-bottom:1px solid var(--line)">可视化实验室 ↗</a>。</p>
+    </header>
+
+    <!-- 工具一 -->
+    <div class="tool fade" id="t1">
+      <div class="tool-head"><h3>① 函数图像绘制器</h3><span class="hint">支持 sin cos tan sqrt abs exp ln log ^，变量 x 与参数 a b c</span></div>
+      <p class="desc">输入一个关于 x 的函数，拖动 a/b/c 滑块实时改变图像。试试 <code style="font-family:var(--mono);color:var(--teal-2)">a*sin(b*x)+c</code> 或 <code style="font-family:var(--mono);color:var(--teal-2)">(x-a)^2+b</code>。</p>
+      <div class="controls">
+        <div class="ctl" style="min-width:240px;flex:1">
+          <label>函数 y =</label>
+          <input type="text" id="plt-expr" value="a*sin(b*x)+c">
+        </div>
+        <div class="ctl">
+          <label>a = <span class="val" id="plt-av">1</span></label>
+          <input type="range" id="plt-a" min="-5" max="5" step="0.1" value="1">
+        </div>
+        <div class="ctl">
+          <label>b = <span class="val" id="plt-bv">1</span></label>
+          <input type="range" id="plt-b" min="-5" max="5" step="0.1" value="1">
+        </div>
+        <div class="ctl">
+          <label>c = <span class="val" id="plt-cv">0</span></label>
+          <input type="range" id="plt-c" min="-5" max="5" step="0.1" value="0">
+        </div>
+      </div>
+      <div class="canvas-box"><canvas id="plt-canvas"></canvas></div>
+      <div class="out" id="plt-out"></div>
+    </div>
+
+    <!-- 工具二 -->
+    <div class="tool fade" id="t2">
+      <div class="tool-head"><h3>② 二次函数配方与图像</h3><span class="hint">输入系数 a b c，自动配方、求顶点与根</span></div>
+      <p class="desc">配方法、对称轴、顶点、判别式与根，一次看清。改变系数立刻重绘抛物线。</p>
+      <div class="controls">
+        <div class="ctl"><label>a（非零）</label><input type="text" id="q-a" value="1"></div>
+        <div class="ctl"><label>b</label><input type="text" id="q-b" value="-2"></div>
+        <div class="ctl"><label>c</label><input type="text" id="q-c" value="-3"></div>
+      </div>
+      <div class="canvas-box"><canvas id="quad-canvas"></canvas></div>
+      <div class="out" id="quad-out"></div>
+    </div>
+
+    <!-- 工具三 -->
+    <div class="tool fade" id="t3">
+      <div class="tool-head"><h3>③ 平面向量运算</h3><span class="hint">输入两个向量分量，看和与数量积</span></div>
+      <p class="desc">用坐标法算加法、模长、数量积与夹角，并在图上画出平行四边形法则。</p>
+      <div class="controls">
+        <div class="ctl"><label>a 的 x</label><input type="text" id="v-x1" value="3"></div>
+        <div class="ctl"><label>a 的 y</label><input type="text" id="v-y1" value="1"></div>
+        <div class="ctl"><label>b 的 x</label><input type="text" id="v-x2" value="1"></div>
+        <div class="ctl"><label>b 的 y</label><input type="text" id="v-y2" value="3"></div>
+      </div>
+      <div class="canvas-box"><canvas id="vec-canvas"></canvas></div>
+      <div class="out" id="vec-out"></div>
+    </div>
+
+    <section class="about">
+      <div class="note">
+        <b>小提示：</b>绘图器默认横轴范围 −10 到 10；二次函数以顶点为中心 ±6。若图像空白，多半是表达式写错或数值溢出，看下方提示即可。
+        这些工具用于理解概念，不能替代严谨推导。
+      </div>
+    </section>
+  </div>
+
+  <footer>
+    <div class="foot-in">
+      <span>数学 · 交互工具（高中板块）</span>
+      <span><a href="./">总览</a> · <a href="highschool.html#map">知识总览</a> · <a href="lab.html">可视化实验室</a> · <a href="../">揽月集</a></span>
+    </div>
+  </footer>
+
+  <script src="assets/plot.js?v=1"></script>
+  <script src="assets/tools.js?v=1"></script>
+
+<!-- 访问统计 · 51.la｜moonlight.lxi.be 全站共用同一 id，按页面路径分别计数。断网或 SDK 被拦截时自动跳过，不影响页面功能 -->
+<script charset="UTF-8" id="LA_COLLECT" src="//sdk.51.la/js-sdk-pro.min.js"></script>
+<script>if (window.LA) { LA.init({id:"3RnjPXpMzDqxz0Kt",ck:"3RnjPXpMzDqxz0Kt"}); }</script>
+</body>
+</html>

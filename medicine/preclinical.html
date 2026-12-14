@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>基础医学 · 临床医学（板块 01）</title>
+<meta name="description" content="临床医学本科基础医学板块：系统解剖、局部解剖与影像断层、组胚、细胞遗传、生理、生化、病理、病理生理、药理、微生物、免疫、统计与循证等二十个分支，含核心公式、临床联系、章节自测与纯前端交互模拟。">
+<meta property="og:title" content="基础医学 · 临床医学（板块 01）">
+<meta property="og:description" content="临床医学本科基础医学板块：系统解剖、局部解剖与影像断层、组胚、细胞遗传、生理、生化、病理、病理生理、药理、微生物、免疫、统计与循证等二十个分支，含核心公式、临床联系、章节自测与纯前端交互模拟。">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230c1827'/%3E%3Ctext x='16' y='22' font-size='18' text-anchor='middle' fill='%236fa8dc' font-family='serif'%3E医%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/base.css?v=4">
+</head>
+<body>
+  <div class="topbar">
+    <div class="topbar-in">
+      <a class="brand" href="./">
+        <span class="brand-seal">医</span>
+        <span class="brand-txt"><b>临床医学</b><small>基础板块</small></span>
+      </a>
+      <nav class="topnav">
+        <a class="home" href="./">总览</a>
+        <a class="on" href="preclinical.html">基础医学</a>
+        <a href="clinical.html">临床医学</a>
+        <a href="skills.html">临床技能</a>
+        <a href="lab.html">定量实验室</a>
+        <a href="cases.html">病例推理</a>
+        <a href="#about">关于</a>
+      </nav>
+    </div>
+  </div>
+  <div class="wrap">
+    <header class="hero">
+      <p class="hero-eyebrow">板块 01 · PRECLINICAL · 第 1–2 年</p>
+      <h1>基础医学<span class="hero-eyebrow" style="display:inline;letter-spacing:.1em;color:var(--teal)"> 知识地图</span></h1>
+      <p class="hero-sub">从「人体由什么构成」走到「药物怎么起效」，按<strong style="color:var(--teal-2)">形态 → 机能 → 异常 → 干预</strong>四层拆成二十个分支。每支给出核心概念、常用公式、临床联系与易错点，配 40 道章节自测。想看这些机制在床边怎么用，去 <a href="clinical.html#ug-bridge" style="color:var(--teal-2);border-bottom:1px solid var(--line)">临床板块的衔接对照 ↗</a>。</p>
+      <div class="hero-stats">
+        <span class="chip"><b>20</b> 个分支</span>
+        <span class="chip"><b>120</b> 张概念卡</span>
+        <span class="chip"><b>40</b> 道章节自测</span>
+        <span class="chip"><b>6</b> 大知识层</span>
+      </div>
+      <p class="hero-jump"><a href="skills.html">去临床技能模拟 ↗</a>　·　<a href="cases.html">看病例怎么用这些机制 ↗</a></p>
+    </header>
+
+    <section class="map" id="map">
+      <div class="sec-head"><span class="no">壹</span><h2>知识总览</h2><span class="en">MAP</span></div>
+      <p class="branch-sum">顺序按国内五年制培养方案的常见排法：先形态（解剖、组胚、影像断层），再机能（生理、生化、遗传），接着异常（病理、病理生理、微生物、免疫），最后是干预（药理）与方法（统计、循证、伦理）。器官系统整合是国际 MD 课程的主流，所以每支都标了它对应的系统模块。点击任意一块跳到对应分支。</p>
+      <div class="map-grid" id="mapGrid"></div>
+    </section>
+
+    <div id="branches"></div>
+
+    <section class="about" id="about">
+      <div class="sec-head"><span class="no">贰</span><h2>关于这份参考</h2><span class="en">ABOUT</span></div>
+      <div class="note">
+        <b>怎么用：</b>这是一份<strong>梳理型</strong>地图，不是逐题习题集，也不是解剖图谱。每支给出「该记什么、怎么推、和临床哪里接、常错在哪」，适合在学完一章后过框架，或进临床前回看机制。<br><br>
+        <b>依据：</b>课程与分支按教育部 100201K 五年制课程体系、北大医学部 / 复旦上医 / 上海交大医学院公开培养方案，以及《中国本科医学教育标准 — 临床医学专业》整理；器官系统整合的排法参考 UNM 与 BYU 的 Phase I 模块。公式与参考值以通行教材为准，不同教材口径略有差异。<br><br>
+        <b>模拟：</b>「临床技能模拟」页的心电图波形与间期、动脉血气与酸碱平衡、药代动力学一室模型、氧解离曲线与肺泡气方程、肺功能流量-容积环，全部在浏览器本地计算并实时绘制，<strong>页面访问量由 51.la 统计，站内输入不上传</strong>。<br><br>
+        <b>往上走：</b>这里的「心肌动作电位 / Henderson–Hasselbalch / 半衰期与清除率 / Hb 氧解离 / Frank–Starling / GFR / 受体量效曲线 / 敏感度与特异度」，到临床会分别变成「心电图判读与心律失常 / 血气六步法与阴离子间隙 / 负荷剂量与稳态谷浓度 / A-a 梯度与低氧分型 / 休克分型与容量反应性 / eGFR 与经肾药物调整 / 治疗窗与 TDM / 验后概率与诊断阈值」。<a href="clinical.html#ug-bridge" style="color:var(--teal-2);border-bottom:1px solid var(--line)">临床板块列了 14 组对照 ↗</a>。<br><br>
+        <b>说明：</b>本站不替代系统学习与实验室 / 解剖训练，也不对任何考试结果作承诺；涉及实际实验操作、病原与生物安全时，以教材与所在机构规程为准。
+      </div>
+    </section>
+  </div>
+
+  <footer>
+    <div class="foot-in">
+      <span>临床医学 · 基础医学板块</span>
+      <span>纯静态 · 客户端渲染 · 离线可用</span>
+      <span><a href="./">总览</a> · <a href="clinical.html">临床医学</a> · <a href="skills.html">临床技能</a> · <a href="../">揽月集</a></span>
+    </div>
+  </footer>
+
+  <script src="assets/data.js?v=4"></script>
+  <script src="assets/quiz.js?v=4"></script>
+  <script src="assets/site.js?v=4"></script>
+
+<!-- 访问统计 · 51.la｜moonlight.lxi.be 全站共用同一 id，按页面路径分别计数。断网或 SDK 被拦截时自动跳过，不影响页面功能 -->
+<script charset="UTF-8" id="LA_COLLECT" src="//sdk.51.la/js-sdk-pro.min.js"></script>
+<script>if (window.LA) { LA.init({id:"3RnjPXpMzDqxz0Kt",ck:"3RnjPXpMzDqxz0Kt"}); }</script>
+</body>
+</html>

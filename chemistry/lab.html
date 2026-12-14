@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>可视化实验室 · 化学（大学板块）</title>
+<meta name="description" content="大学化学可视化实验室：酸碱滴定曲线与分布分数、化学平衡与 van't Hoff 方程、反应动力学与阿伦尼乌斯公式、氢原子轨道与电子云、二元理想溶液气液平衡相图。全部纯 canvas 本地计算，拖参数即时重绘，离线可用。">
+<meta property="og:title" content="可视化实验室 · 化学（大学板块）">
+<meta property="og:description" content="五件可拖可点的大学化学可视化工具，纯前端、离线可用。">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23120e1b'/%3E%3Ctext x='16' y='22' font-size='18' text-anchor='middle' fill='%23b18ce0' font-family='serif'%3E化%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/base.css?v=3">
+</head>
+<body>
+  <div class="topbar">
+    <div class="topbar-in">
+      <a class="brand" href="./">
+        <span class="brand-seal">化</span>
+        <span class="brand-txt"><b>化学</b><small>可视化实验室</small></span>
+      </a>
+      <nav class="topnav">
+        <a class="home" href="./">总览</a>
+        <a href="highschool.html">高中化学</a>
+        <a href="undergrad.html">大学化学</a>
+        <a href="tools.html">交互模拟</a>
+        <a href="lab.html">可视化实验室</a>
+      </nav>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <header class="hero">
+      <p class="hero-eyebrow">板块 02 · 大学工具 · PURE CANVAS</p>
+      <h1>可视化实验室</h1>
+      <p class="hero-sub">思路取自 PhET 化学仿真、ChemTube3D 与 ChemCollective 虚拟实验室：<strong style="color:var(--teal-2)">不是播放动画，是拖一个参数、图形立刻变</strong>。五件工具全部在浏览器本地计算，站内输入不上传。</p>
+      <div class="hero-stats">
+        <span class="chip"><b>5</b> 件工具</span>
+        <span class="chip"><b>0</b> 外部依赖</span>
+        <span class="chip"><b>纯</b> canvas 绘制</span>
+        <span class="chip"><b>离线</b> 可用</span>
+      </div>
+      <p class="hero-jump"><a href="undergrad.html">回大学板块 ↗</a>　·　<a href="tools.html">高中交互模拟 ↗</a></p>
+    </header>
+
+    <!-- 工具一：酸碱滴定曲线与分布分数 -->
+    <div class="tool fade" id="t1">
+      <div class="tool-head"><h3>① 酸碱滴定曲线与分布分数</h3><span class="hint">分析化学 · 改 pKₐ / 浓度</span></div>
+      <p class="desc">强碱滴定一元弱酸，pH 不是靠 Henderson–Hasselbalch 近似，而是解电荷平衡 <code>[Na⁺]+[H⁺] = [A⁻]+[OH⁻]</code> 的精确根（二分法）。图上标出半当量点（pH = pKₐ）、等当点与指示剂变色带；下方是分布分数 α(HA)、α(A⁻) 随 pH 的交叠。</p>
+      <div class="controls">
+        <div class="ctl" style="min-width:240px;flex:1"><label>弱酸 pKₐ = <span class="val" id="ti-pkav">4.8</span></label><input type="range" id="ti-pka" min="20" max="100" step="1" value="48"></div>
+        <div class="ctl"><label>酸浓度 C₀ (mol/L)</label><input type="text" id="ti-ca" value="0.100"></div>
+        <div class="ctl"><label>碱浓度 C_b (mol/L)</label><input type="text" id="ti-cb" value="0.100"></div>
+        <div class="ctl"><label>酸体积 V₀ (mL)</label><input type="text" id="ti-v0" value="50"></div>
+      </div>
+      <div class="canvas-box"><canvas id="ti-curve"></canvas></div>
+      <div class="canvas-box"><canvas id="ti-alpha"></canvas></div>
+      <div class="out" id="ti-out"></div>
+    </div>
+
+    <!-- 工具二：化学平衡与 van't Hoff -->
+    <div class="tool fade" id="t2">
+      <div class="tool-head"><h3>② 化学平衡与 van't Hoff 方程</h3><span class="hint">热力学 · 改 ΔH / ΔS / T / p</span></div>
+      <p class="desc">取反应 <code>A(g) ⇌ 2B(g)</code>（Δν = +1），由 <code>ΔG° = ΔH° − TΔS°</code> 得 <code>K = e^(−ΔG°/RT)</code>，再由 <code>K = 4α²/(1−α²)·(p/p°)</code> 解出解离度 α。左图是 α 随温度、不同压强下的曲线；右图是 ln K 对 1/T 的直线（斜率正是 −ΔH°/R）。加压使 α 下降，就是勒夏特列原理的定量版本。</p>
+      <div class="controls">
+        <div class="ctl" style="min-width:220px;flex:1"><label>ΔH° = <span class="val" id="vh-dhv">+60</span> kJ/mol</label><input type="range" id="vh-dH" min="-120" max="160" step="5" value="60"></div>
+        <div class="ctl" style="min-width:220px;flex:1"><label>ΔS° = <span class="val" id="vh-dsv">150</span> J/(mol·K)</label><input type="range" id="vh-dS" min="20" max="320" step="5" value="150"></div>
+        <div class="ctl" style="min-width:220px;flex:1"><label>T = <span class="val" id="vh-tv">500</span> K</label><input type="range" id="vh-T" min="200" max="1000" step="10" value="500"></div>
+        <div class="ctl" style="min-width:220px;flex:1"><label>p = <span class="val" id="vh-pv">100</span> kPa</label><input type="range" id="vh-P" min="10" max="500" step="10" value="100"></div>
+      </div>
+      <div class="canvas-box"><canvas id="vh-alpha"></canvas></div>
+      <div class="canvas-box"><canvas id="vh-lnk"></canvas></div>
+      <div class="out" id="vh-out"></div>
+    </div>
+
+    <!-- 工具三：反应动力学与阿伦尼乌斯 -->
+    <div class="tool fade" id="t3">
+      <div class="tool-head"><h3>③ 反应动力学与阿伦尼乌斯</h3><span class="hint">动力学 · 改 Eₐ / T / 反应级数</span></div>
+      <p class="desc">由 <code>k = A e^(−Eₐ/RT)</code> 算速率常数，再按零级 / 一级 / 二级积分速率式画浓度–时间曲线并标出半衰期。右图是 ln k 对 1/T 的阿伦尼乌斯直线，斜率 −Eₐ/R；把 Eₐ 调大，直线明显变陡。</p>
+      <div class="controls">
+        <div class="ctl" style="min-width:220px;flex:1"><label>活化能 Eₐ = <span class="val" id="ki-eav">60</span> kJ/mol</label><input type="range" id="ki-Ea" min="20" max="160" step="5" value="60"></div>
+        <div class="ctl" style="min-width:220px;flex:1"><label>T = <span class="val" id="ki-tv">300</span> K</label><input type="range" id="ki-T" min="250" max="650" step="10" value="300"></div>
+        <div class="ctl"><label>反应级数</label>
+          <select id="ki-order">
+            <option value="1" selected>一级</option>
+            <option value="2">二级</option>
+            <option value="0">零级</option>
+          </select>
+        </div>
+        <div class="ctl"><label>初始浓度 c₀ (mol/L)</label><input type="text" id="ki-c0" value="1.000"></div>
+      </div>
+      <div class="canvas-box"><canvas id="ki-ct"></canvas></div>
+      <div class="canvas-box"><canvas id="ki-arr"></canvas></div>
+      <div class="out" id="ki-out"></div>
+    </div>
+
+    <!-- 工具四：氢原子轨道与电子云 -->
+    <div class="tool fade" id="t4">
+      <div class="tool-head"><h3>④ 类氢原子轨道与电子云</h3><span class="hint">结构化学 · 选 n / l / 核电荷数 Z</span></div>
+      <p class="desc">用缔合拉盖尔多项式构造径向波函数 <code>R_nl(r) ∝ ρˡ L(ρ) e^(−ρ/2)</code>（ρ = 2Zr/n a₀），再数值归一化。上图是径向概率密度 <code>r²R²</code>（节点数 = n−l−1）；下图是 |ψ|² 在 x–z 平面的电子云截面，角度部分取 <code>P_l(cosθ)</code>。调 Z 看轨道整体收缩。</p>
+      <div class="controls">
+        <div class="ctl"><label>主量子数 n</label>
+          <select id="ao-n">
+            <option value="1" selected>1</option><option value="2">2</option><option value="3">3</option>
+          </select>
+        </div>
+        <div class="ctl"><label>角量子数 l</label>
+          <select id="ao-l">
+            <option value="0" selected>s</option><option value="1">p</option><option value="2">d</option>
+          </select>
+        </div>
+        <div class="ctl" style="min-width:220px;flex:1"><label>核电荷数 Z = <span class="val" id="ao-zv">1</span></label><input type="range" id="ao-Z" min="1" max="6" step="1" value="1"></div>
+      </div>
+      <div class="canvas-box"><canvas id="ao-radial"></canvas></div>
+      <div class="canvas-box"><canvas id="ao-cloud"></canvas></div>
+      <div class="out" id="ao-out"></div>
+    </div>
+
+    <!-- 工具五：二元气液平衡 P-x-y -->
+    <div class="tool fade" id="t5">
+      <div class="tool-head"><h3>⑤ 二元理想溶液气液平衡相图</h3><span class="hint">物理化学 / 化工 · 苯–甲苯 · 拉乌尔定律</span></div>
+      <p class="desc">苯–甲苯近似理想溶液，饱和蒸气压由 Antoine 方程给出。等温下泡点线 <code>p = x₁p₁* + (1−x₁)p₂*</code> 是直线，露点线由 <code>y₁ = x₁p₁*/p</code> 反解成曲线；两线之间是气液两相区，水平联络线两端给出平衡的液相 / 气相组成，线段长度比就是杠杆规则。</p>
+      <div class="controls">
+        <div class="ctl" style="min-width:230px;flex:1"><label>温度 T = <span class="val" id="vx-tv">80</span> ℃</label><input type="range" id="vx-T" min="60" max="110" step="1" value="80"></div>
+        <div class="ctl" style="min-width:230px;flex:1"><label>液相苯摩尔分数 x₁ = <span class="val" id="vx-xv">0.40</span></label><input type="range" id="vx-x" min="0" max="100" step="1" value="40"></div>
+        <div class="ctl" style="min-width:230px;flex:1"><label>总组成 z = <span class="val" id="vx-zv">0.50</span>（杠杆规则）</label><input type="range" id="vx-z" min="0" max="100" step="1" value="50"></div>
+      </div>
+      <div class="canvas-box"><canvas id="vx-canvas"></canvas></div>
+      <div class="out" id="vx-out"></div>
+    </div>
+
+    <section class="about">
+      <div class="note">
+        <b>小提示：</b>所有图形都由 canvas 实时绘制，参数一变立即重算；没有预渲染图片，也没有外部脚本。滴定 pH 由电荷平衡二分求根、平衡与动力学用解析式或固定步长积分、电子云用逐像素密度渲染，均用于建立直觉而非精密求解；Antoine 常数与热力学数据取教学常用近似值。<br>
+        这些工具对应的课程在 <a href="undergrad.html#ug-courses" style="color:var(--teal-2);border-bottom:1px solid var(--line)">大学板块的课程详解 ↗</a>；高中阶段的四件模拟在 <a href="tools.html" style="color:var(--teal-2);border-bottom:1px solid var(--line)">交互模拟页 ↗</a>。
+      </div>
+    </section>
+  </div>
+
+  <footer>
+    <div class="foot-in">
+      <span>化学 · 可视化实验室（大学板块）</span>
+      <span><a href="./">总览</a> · <a href="undergrad.html">大学化学</a> · <a href="tools.html">高中交互模拟</a> · <a href="../">揽月集</a></span>
+    </div>
+  </footer>
+
+  <script src="assets/plot.js?v=1"></script>
+  <script src="assets/lab.js?v=1"></script>
+
+<!-- 访问统计 · 51.la｜moonlight.lxi.be 全站共用同一 id，按页面路径分别计数。断网或 SDK 被拦截时自动跳过，不影响页面功能 -->
+<script charset="UTF-8" id="LA_COLLECT" src="//sdk.51.la/js-sdk-pro.min.js"></script>
+<script>if (window.LA) { LA.init({id:"3RnjPXpMzDqxz0Kt",ck:"3RnjPXpMzDqxz0Kt"}); }</script>
+</body>
+</html>

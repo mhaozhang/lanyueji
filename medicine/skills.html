@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>临床技能模拟 · 临床医学（5 件）</title>
+<meta name="description" content="临床医学技能模拟：心电图波形与 QTc、动脉血气与 Davenport 图、药代动力学一室多次给药稳态、氧解离曲线与肺泡气方程、肺功能流量-容积环。全部纯 canvas 本地计算，拖参数即时重绘，离线可用。">
+<meta property="og:title" content="临床技能模拟 · 临床医学（5 件）">
+<meta property="og:description" content="临床医学技能模拟：心电图波形与 QTc、动脉血气与 Davenport 图、药代动力学一室多次给药稳态、氧解离曲线与肺泡气方程、肺功能流量-容积环。全部纯 canvas 本地计算，拖参数即时重绘，离线可用。">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230c1827'/%3E%3Ctext x='16' y='22' font-size='18' text-anchor='middle' fill='%236fa8dc' font-family='serif'%3E医%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/base.css?v=4">
+</head>
+<body>
+  <div class="topbar">
+    <div class="topbar-in">
+      <a class="brand" href="./">
+        <span class="brand-seal">医</span>
+        <span class="brand-txt"><b>临床医学</b><small>技能模拟</small></span>
+      </a>
+      <nav class="topnav">
+        <a class="home" href="./">总览</a>
+        <a href="preclinical.html">基础医学</a>
+        <a href="clinical.html">临床医学</a>
+        <a class="on" href="skills.html">临床技能</a>
+        <a href="lab.html">定量实验室</a>
+        <a href="cases.html">病例推理</a>
+        <a href="#about">关于</a>
+      </nav>
+    </div>
+  </div>
+  <div class="wrap">
+    <header class="hero">
+      <p class="hero-eyebrow">板块 01–02 · CLINICAL SKILLS · 纯前端本地计算</p>
+      <h1>临床技能模拟</h1>
+      <p class="hero-sub">五件床边最常见的「读数 → 判断」模拟，调参数、看波形。思路取自 ScienceQuest 的 ECG / ABG / 氧解离 / 流量环模拟器、MedSandbox 的 ABG 练习与 Questocomm 的 PK/PD 实验室：<strong style="color:var(--teal-2)">拖一个参数，波形或曲线立刻变</strong>。全部在浏览器里算，<strong style="color:var(--teal-2)">站内输入不上传</strong>。</p>
+      <div class="hero-stats">
+        <span class="chip"><b>5</b> 件技能模拟</span>
+        <span class="chip"><b>2</b> 张图 / 件</span>
+        <span class="chip"><b>0</b> 外部依赖</span>
+        <span class="chip"><b>纯</b> canvas 绘制</span>
+      </div>
+      <p class="hero-jump"><a href="preclinical.html">回基础医学 ↗</a>　·　<a href="clinical.html">临床医学 ↗</a>　·　<a href="cases.html">系统整合病例 ↗</a></p>
+    </header>
+
+    <!-- 工具 1 -->
+    <div class="tool fade" id="t1">
+      <div class="tool-head"><h3>① 心电图波形与间期</h3><span class="hint">P-QRS-T 合成 · QTc · 节律识别</span></div>
+      <p class="desc">把一次心动的电活动写成几个高斯波叠加：P 波（心房除极）、QRS 波群（心室除极）、T 波（心室复极）。按 <code>25 mm/s</code> 走纸速度铺成导联 II 条带，用滑块改心率、PR、QRS、QT 与 ST 段；<code>QTc = QT / √RR</code>（Bazett）随心率自动校正。切换节律可看房颤的绝对不齐、室早的提前宽大畸形 QRS、二度 I 型的 PR 逐搏延长直至脱落、三度阻滞的房室分离。</p>
+      <div class="controls">
+        <div class="ctl"><label>节律</label><select id="ecg-rhythm"><option value="sinus">窦性心律</option><option value="af">心房颤动</option><option value="pvc">室性早搏（每 4 搏一次）</option><option value="mobitz1">二度 I 型房室阻滞（文氏）</option><option value="avblock3">三度房室阻滞</option></select></div>
+        <div class="ctl" style="min-width:205px;flex:1"><label>心率 HR = <span class="val" id="ecg-hr-v">75</span> bpm</label><input type="range" id="ecg-hr" min="30" max="180" step="1" value="75"></div>
+        <div class="ctl" style="min-width:205px;flex:1"><label>PR 间期 = <span class="val" id="ecg-pr-v">160</span> ms</label><input type="range" id="ecg-pr" min="80" max="320" step="5" value="160"></div>
+        <div class="ctl" style="min-width:205px;flex:1"><label>QRS 时限 = <span class="val" id="ecg-qrs-v">90</span> ms</label><input type="range" id="ecg-qrs" min="60" max="200" step="5" value="90"></div>
+        <div class="ctl" style="min-width:205px;flex:1"><label>QT 间期 = <span class="val" id="ecg-qt-v">380</span> ms</label><input type="range" id="ecg-qt" min="200" max="600" step="5" value="380"></div>
+        <div class="ctl" style="min-width:205px;flex:1"><label>ST 段抬高 = <span class="val" id="ecg-st-v">0.00</span> mV</label><input type="range" id="ecg-st" min="-20" max="60" step="2" value="0"></div>
+      </div>
+      <div class="canvas-box"><canvas id="ecg-strip"></canvas></div>
+      <div class="canvas-box"><canvas id="ecg-interval"></canvas></div>
+      <div class="out" id="ecg-out"></div>
+    </div>
+
+    <!-- 工具 2 -->
+    <div class="tool fade" id="t2">
+      <div class="tool-head"><h3>② 动脉血气与酸碱平衡</h3><span class="hint">Henderson–Hasselbalch · Winter 公式 · Davenport 图</span></div>
+      <p class="desc">三项必须自洽：<code>pH = 6.1 + lg([HCO₃⁻] / (0.03 × PaCO₂))</code>。给原发紊乱后，<strong>呼吸性</strong>用 Winter 公式 <code>预期 PaCO₂ = 1.5×[HCO₃⁻] + 8 ± 2</code> 判断代谢性酸中毒的代偿是否合适；<strong>代谢性</strong>方向看 HCO₃⁻ 与 PaCO₂ 的急性/慢性代偿带。阴离子间隙 <code>AG = [Na⁺] − ([Cl⁻] + [HCO₃⁻])</code>（白蛋白正常时参考 8–12 mmol/L）用来把代酸分成高 AG 与正常 AG 两类。第二张图是 Davenport 图（pH–HCO₃⁻ 平面）上的缓冲线与代偿带。</p>
+      <div class="controls">
+        <div class="ctl"><label>原发紊乱</label><select id="abg-kind"><option value="mac">代谢性酸中毒</option><option value="malk">代谢性碱中毒</option><option value="rac">呼吸性酸中毒</option><option value="ralk">呼吸性碱中毒</option></select></div>
+        <div class="ctl" style="min-width:205px;flex:1"><label>动脉血 pH = <span class="val" id="abg-ph-v">7.25</span></label><input type="range" id="abg-ph" min="690" max="770" step="1" value="725"></div>
+        <div class="ctl" style="min-width:205px;flex:1"><label>PaCO₂ = <span class="val" id="abg-co2-v">32</span> mmHg</label><input type="range" id="abg-co2" min="15" max="80" step="1" value="32"></div>
+        <div class="ctl" style="min-width:205px;flex:1"><label>HCO₃⁻ = <span class="val" id="abg-hco3-v">14</span> mmol/L</label><input type="range" id="abg-hco3" min="5" max="45" step="1" value="14"></div>
+        <div class="ctl" style="min-width:205px;flex:1"><label>Na⁺ = <span class="val" id="abg-na-v">140</span> mmol/L</label><input type="range" id="abg-na" min="120" max="155" step="1" value="140"></div>
+        <div class="ctl" style="min-width:205px;flex:1"><label>Cl⁻ = <span class="val" id="abg-cl-v">108</span> mmol/L</label><input type="range" id="abg-cl" min="80" max="125" step="1" value="108"></div>
+        <div class="ctl" style="min-width:205px;flex:1"><label>白蛋白 = <span class="val" id="abg-alb-v">40</span> g/L</label><input type="range" id="abg-alb" min="20" max="50" step="1" value="40"></div>
+      </div>
+      <div class="canvas-box"><canvas id="abg-davenport"></canvas></div>
+      <div class="canvas-box"><canvas id="abg-comp"></canvas></div>
+      <div class="out" id="abg-out"></div>
+    </div>
+
+    <!-- 工具 3 -->
+    <div class="tool fade" id="t3">
+      <div class="tool-head"><h3>③ 药代动力学一室模型</h3><span class="hint">IV / 口服 · 多次给药稳态 · 负荷剂量</span></div>
+      <p class="desc">一室模型把身体看作一个容积 <code>V<sub>d</sub></code> 的均匀室，消除速率常数 <code>k = CL / V<sub>d</sub></code>、半衰期 <code>t½ = ln2 / k</code>。静脉推注 <code>C(t) = (F·D/V<sub>d</sub>)·e^(−kt)</code>；口服再乘吸收项 <code>(k<sub>a</sub>/(k<sub>a</sub>−k))·(e^(−kt) − e^(−k<sub>a</sub>t))</code>；静脉输注为 <code>(R₀/CL)(1−e^(−kt))</code>。按间隔 τ 重复给药 n 次叠加，稳态峰谷与蓄积因子 <code>R = 1/(1−e^(−kτ))</code> 一并给出；负荷剂量 <code>LD = C<sub>target</sub>×V<sub>d</sub>/F</code>，维持剂量 <code>MD = CL×C<sub>target</sub>×τ/F</code>。</p>
+      <div class="controls">
+        <div class="ctl"><label>给药途径</label><select id="pk-route"><option value="iv">静脉推注 IV bolus</option><option value="inf">静脉恒速输注</option><option value="oral">口服（一级吸收）</option></select></div>
+        <div class="ctl" style="min-width:205px;flex:1"><label>单次剂量 D = <span class="val" id="pk-dose-v">500</span> mg</label><input type="range" id="pk-dose" min="50" max="1000" step="10" value="500"></div>
+        <div class="ctl" style="min-width:205px;flex:1"><label>给药间隔 τ = <span class="val" id="pk-tau-v">8</span> h</label><input type="range" id="pk-tau" min="4" max="24" step="1" value="8"></div>
+        <div class="ctl" style="min-width:205px;flex:1"><label>表观分布容积 V<sub>d</sub> = <span class="val" id="pk-vd-v">50</span> L</label><input type="range" id="pk-vd" min="5" max="200" step="5" value="50"></div>
+        <div class="ctl" style="min-width:205px;flex:1"><label>清除率 CL = <span class="val" id="pk-cl-v">4.0</span> L/h</label><input type="range" id="pk-cl" min="5" max="200" step="1" value="40"></div>
+        <div class="ctl" style="min-width:205px;flex:1"><label>生物利用度 F = <span class="val" id="pk-f-v">1.00</span></label><input type="range" id="pk-f" min="20" max="100" step="5" value="100"></div>
+        <div class="ctl" style="min-width:205px;flex:1"><label>给药次数 n = <span class="val" id="pk-n-v">6</span> 次</label><input type="range" id="pk-n" min="1" max="12" step="1" value="6"></div>
+      </div>
+      <div class="canvas-box"><canvas id="pk-curve"></canvas></div>
+      <div class="canvas-box"><canvas id="pk-steady"></canvas></div>
+      <div class="out" id="pk-out"></div>
+    </div>
+
+    <!-- 工具 4 -->
+    <div class="tool fade" id="t4">
+      <div class="tool-head"><h3>④ 氧解离曲线与肺泡气方程</h3><span class="hint">Hill 方程 · Bohr 效应 · A-a 梯度 · CaO₂</span></div>
+      <p class="desc">血红蛋白氧饱和度用 Hill 方程 <code>SO₂ = PO₂ⁿ / (P₅₀ⁿ + PO₂ⁿ)</code>（n≈2.7）。pH 下降、温度升高、2,3-DPG 升高使 P₅₀ 增大、曲线右移（Bohr 效应），利于组织释氧。肺泡气方程 <code>PAO₂ = FiO₂×(760−47) − PaCO₂/RQ</code>（RQ≈0.8），<code>A−a = PAO₂ − PaO₂</code> 正常 < 10–15 mmHg。动脉氧含量 <code>CaO₂ = 1.34×[Hb]×SO₂ + 0.003×PaO₂</code>，氧输送 <code>DO₂ = CaO₂×CO×10</code>。第二张图把「吸入氧浓度 → 肺泡氧 → 动脉氧 → 组织供氧」画成一条链。</p>
+      <div class="controls">
+        <div class="ctl" style="min-width:205px;flex:1"><label>血液 pH = <span class="val" id="oxy-ph-v">7.40</span></label><input type="range" id="oxy-ph" min="700" max="760" step="1" value="740"></div>
+        <div class="ctl" style="min-width:205px;flex:1"><label>体温 = <span class="val" id="oxy-t-v">37</span> °C</label><input type="range" id="oxy-t" min="30" max="42" step="1" value="37"></div>
+        <div class="ctl" style="min-width:205px;flex:1"><label>2,3-DPG 相对量 = <span class="val" id="oxy-dpg-v">1.00</span>×</label><input type="range" id="oxy-dpg" min="50" max="200" step="5" value="100"></div>
+        <div class="ctl" style="min-width:205px;flex:1"><label>吸入氧浓度 FiO₂ = <span class="val" id="oxy-fio2-v">21</span>%</label><input type="range" id="oxy-fio2" min="21" max="100" step="1" value="21"></div>
+        <div class="ctl" style="min-width:205px;flex:1"><label>PaCO₂ = <span class="val" id="oxy-paco2-v">40</span> mmHg</label><input type="range" id="oxy-paco2" min="20" max="80" step="1" value="40"></div>
+        <div class="ctl" style="min-width:205px;flex:1"><label>实测 PaO₂ = <span class="val" id="oxy-pao2-v">95</span> mmHg</label><input type="range" id="oxy-pao2" min="30" max="150" step="1" value="95"></div>
+        <div class="ctl" style="min-width:205px;flex:1"><label>血红蛋白 [Hb] = <span class="val" id="oxy-hb-v">15</span> g/dL</label><input type="range" id="oxy-hb" min="5" max="20" step="1" value="15"></div>
+        <div class="ctl" style="min-width:205px;flex:1"><label>心输出量 CO = <span class="val" id="oxy-co-v">5.0</span> L/min</label><input type="range" id="oxy-co" min="20" max="90" step="1" value="50"></div>
+      </div>
+      <div class="canvas-box"><canvas id="oxy-curve"></canvas></div>
+      <div class="canvas-box"><canvas id="oxy-chain"></canvas></div>
+      <div class="out" id="oxy-out"></div>
+    </div>
+
+    <!-- 工具 5 -->
+    <div class="tool fade" id="t5">
+      <div class="tool-head"><h3>⑤ 肺功能与流量–容积环</h3><span class="hint">FEV₁/FVC · 阻塞 / 限制 / 上气道梗阻</span></div>
+      <p class="desc">用力呼气流量–容积环横轴是容积、纵轴是流量：升支快速到峰流量 PEF，降支近似线性回到残气位。阻塞性（COPD / 哮喘）降支内凹、<code>FEV₁/FVC < 0.70</code>；限制性（肺纤维化）环变窄、FVC 下降但比值正常或偏高；固定上气道梗阻表现为吸呼双相平台。第二张图是容积–时间曲线，标出 FEV₁ 与 FVC 的读法。GOLD 分级按 FEV₁ 占预计值百分比划分。</p>
+      <div class="controls">
+        <div class="ctl"><label>通气功能类型</label><select id="pft-kind"><option value="normal">正常</option><option value="obstruct">阻塞性（COPD / 哮喘）</option><option value="restrict">限制性（间质病 / 胸壁）</option><option value="uao">固定上气道梗阻</option></select></div>
+        <div class="ctl" style="min-width:205px;flex:1"><label>用力肺活量 FVC = <span class="val" id="pft-fvc-v">4.5</span> L</label><input type="range" id="pft-fvc" min="10" max="65" step="1" value="45"></div>
+        <div class="ctl" style="min-width:205px;flex:1"><label>第一秒容积 FEV₁ = <span class="val" id="pft-fev1-v">3.6</span> L</label><input type="range" id="pft-fev1" min="5" max="55" step="1" value="36"></div>
+        <div class="ctl" style="min-width:205px;flex:1"><label>呼气峰流量 PEF = <span class="val" id="pft-pef-v">9.0</span> L/s</label><input type="range" id="pft-pef" min="10" max="120" step="1" value="90"></div>
+        <div class="ctl" style="min-width:205px;flex:1"><label>年龄 = <span class="val" id="pft-age-v">40</span> 岁</label><input type="range" id="pft-age" min="18" max="85" step="1" value="40"></div>
+      </div>
+      <div class="canvas-box"><canvas id="pft-loop"></canvas></div>
+      <div class="canvas-box"><canvas id="pft-time"></canvas></div>
+      <div class="out" id="pft-out"></div>
+    </div>
+
+    <section class="about" id="about">
+      <div class="note">
+        <b>小提示：</b>所有波形与曲线都由 canvas 实时绘制，参数一变立即重算；没有预渲染图片，也没有外部脚本。心电图波形是教学用高斯叠加近似，<strong>不是真实心电信号，不能用于判读训练或诊断</strong>；酸碱代偿带、药代参数、氧解离与肺功能曲线均为通行教材中的简化模型，用于建立直觉而非精密求解。真实血气、肺功能与给药方案必须以本院实验室参考区间、药品说明书、治疗药物监测与上级医师判断为准。页面访问量由 51.la 统计，站内输入不上传。
+      </div>
+    </section>
+  </div>
+
+  <footer>
+    <div class="foot-in">
+      <span>临床医学 · 临床技能模拟</span>
+      <span>纯静态 · 客户端渲染 · 离线可用</span>
+      <span><a href="./">总览</a> · <a href="preclinical.html">基础医学</a> · <a href="lab.html">定量实验室</a> · <a href="../">揽月集</a></span>
+    </div>
+  </footer>
+
+  <script src="assets/plot.js?v=4"></script>
+  <script src="assets/tools.js?v=4"></script>
+
+<!-- 访问统计 · 51.la｜moonlight.lxi.be 全站共用同一 id，按页面路径分别计数。断网或 SDK 被拦截时自动跳过，不影响页面功能 -->
+<script charset="UTF-8" id="LA_COLLECT" src="//sdk.51.la/js-sdk-pro.min.js"></script>
+<script>if (window.LA) { LA.init({id:"3RnjPXpMzDqxz0Kt",ck:"3RnjPXpMzDqxz0Kt"}); }</script>
+</body>
+</html>

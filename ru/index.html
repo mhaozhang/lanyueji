@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>儒 · 四书五经 | 儒家经典入门</title>
+<meta name="description" content="四书五经的入门地图：《大学》《中庸》《论语》《孟子》与《诗》《书》《礼》《易》《春秋》逐部导读，附章句原文与白话、核心义理、儒门人物学脉、章句检索与章节自测。纯静态，离线可用。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%239c3a2f'/%3E%3Ctext x='16' y='23' font-size='21' text-anchor='middle' fill='%23fff8ec' font-family='serif'%3E%E5%84%92%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/base.css?v=1">
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="#top">
+      <span class="brand-seal">儒</span>
+      <span class="brand-txt"><strong>四书五经</strong><small>儒家经典 · 入门地图</small></span>
+    </a>
+    <nav class="nav">
+      <a href="#map">总览</a>
+      <a href="#b-sishu">四书</a>
+      <a href="#b-wujing">五经</a>
+      <a href="#verses">章句</a>
+      <a href="#b-gainian">义理</a>
+      <a href="#b-renwu">人物</a>
+    </nav>
+  </div>
+</div>
+
+<main class="wrap" id="top">
+
+  <section class="hero">
+    <div class="hero-mark">詩 書 禮 易 春秋</div>
+    <p class="eyebrow">十三经 · 由四书入五经</p>
+    <h1>读一点<em>儒</em></h1>
+    <p class="hero-desc">四书五经不是一叠要背下来的古书，而是一组关于「怎么把人做好、把世道安好」的持续追问。<br>
+    这里按部拆解：每部讲什么、留下了哪些章句、那些常被误会的词究竟什么意思，每一节末尾还有两道可以「看解法」的自测题。</p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="#map">从知识地图开始</a>
+      <a class="btn btn-ghost" href="#verses">翻一翻章句</a>
+      <a class="btn btn-ghost" href="../fo/">去释家站 ↗</a>
+    </div>
+    <p class="hero-note">章句以通行本为底，参考 ctext.org 原典目录校订；白话与导读为本站整理，仅供入门。</p>
+  </section>
+
+  <section class="section" id="map">
+    <div class="section-head">
+      <span class="idx">壹</span>
+      <div><h2>知识地图</h2><p>十三张卡片，点任一张跳到对应章节。四书是义理的门，五经是更早的源，义理与人物是穿起它们的线。</p></div>
+    </div>
+    <div class="map-grid" id="mapGrid"></div>
+  </section>
+
+  <section class="section section-alt" id="verses">
+    <div class="section-head">
+      <span class="idx">贰</span>
+      <div><h2>章句检索 · 每日一句</h2><p>从三十余条流传最广的章句里搜关键词，或随手抽一句。原文、出处、白话三行对着看。</p></div>
+    </div>
+    <div class="tool">
+      <h4>搜章句</h4>
+      <p class="hint">可搜原文、书名或白话里的词，如「君子」「中庸」「诗经」「慎独」。</p>
+      <div class="tool-row"><input id="q-search" class="text-input" type="search" placeholder="输入关键词…"></div>
+      <div class="tool-out" id="q-out"></div>
+    </div>
+    <div class="tool">
+      <h4>抽一句</h4>
+      <p class="hint">点一下换一句。今天读哪句，交给偶然。</p>
+      <div class="tool-row"><button id="q-draw" class="btn btn-primary btn-small" type="button">再抽一句</button></div>
+      <div class="draw-box" id="q-draw-box" style="margin-top:14px"></div>
+    </div>
+  </section>
+
+  <section class="section" id="branches-section">
+    <div class="section-head">
+      <span class="idx">叁</span>
+      <div><h2>逐部细读</h2><p>每部书的来龙去脉、要点卡片、章句原文与白话；每个分支末尾附两道自测题，答完无论对错都能展开解法。</p></div>
+    </div>
+    <div id="branches"></div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="f-seal">儒 · 四书五经</div>
+    <div>纯静态 · 客户端渲染 · 离线可用。页面访问量由 51.la 统计，站内输入不上传。</div>
+    <div>章句与典籍目录参考《中国哲学书电子化计划》(ctext.org) 及通行本整理；白话、导读与题目解说为本站编写，属入门性质，不替代注疏与专业研究。</div>
+    <div>同系列：<a href="../fo/">释 · 佛禅故事</a> · <a href="../dao/">道 · 众妙之门</a> · <a href="../">揽月集</a></div>
+  </div>
+</footer>
+
+<script src="assets/data.js?v=1"></script>
+<script src="assets/quiz.js?v=1"></script>
+<script src="assets/site.js?v=1"></script>
+
+<!-- 访问统计 · 51.la｜moonlight.lxi.be 全站共用同一 id，按页面路径分别计数。断网或 SDK 被拦截时自动跳过，不影响页面功能 -->
+<script charset="UTF-8" id="LA_COLLECT" src="//sdk.51.la/js-sdk-pro.min.js"></script>
+<script>if (window.LA) { LA.init({id:"3RnjPXpMzDqxz0Kt",ck:"3RnjPXpMzDqxz0Kt"}); }</script>
+</body>
+</html>

@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="description" content="US Drama Hub：基于 TVmaze 公开 API 的美剧信息站，含首页推荐、剧名搜索、分季分集、播出日历与本地收藏。仅展示元数据。">
+<title>US Drama Hub · 美剧发现</title>
+<link rel="stylesheet" href="styles.css?v=2">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23e9b44c'/%3E%3Ctext x='32' y='43' font-size='30' font-weight='900' text-anchor='middle' fill='%230b1110' font-family='sans-serif'%3EUS%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="#/">
+      <span class="brand-mark">US</span>
+      <span>Drama <em>Hub</em></span>
+    </a>
+    <nav id="nav" aria-label="主导航">
+      <a href="#/" data-nav="home">首页</a>
+      <a href="#/search" data-nav="search">搜索</a>
+      <a href="#/schedule" data-nav="schedule">日历</a>
+      <a href="#/favorites" data-nav="favorites">收藏 <span id="fav-count" class="badge" hidden>0</span></a>
+    </nav>
+    <span class="top-note">TVmaze Public API · 无需登录</span>
+  </div>
+</header>
+
+<main id="app" class="wrap" aria-live="polite"></main>
+
+<footer class="foot">
+  <p>US Drama Hub · 数据来自 <a href="https://www.tvmaze.com/api" target="_blank" rel="noreferrer">TVmaze 公开 API</a>，仅展示剧集元数据。</p>
+  <p>不提供视频播放、下载、磁力链接，也不存储盗版资源；收藏仅保存在你自己的浏览器。</p>
+</footer>
+
+<script src="seed.js?v=1"></script>
+<script src="app.js?v=1"></script>
+
+<!-- 访问统计 · 51.la｜moonlight.lxi.be 全站共用同一 id，按页面路径分别计数。断网或 SDK 被拦截时自动跳过，不影响页面功能 -->
+<script charset="UTF-8" id="LA_COLLECT" src="//sdk.51.la/js-sdk-pro.min.js"></script>
+<script>if (window.LA) { LA.init({id:"3RnjPXpMzDqxz0Kt",ck:"3RnjPXpMzDqxz0Kt"}); }</script>
+</body>
+</html>

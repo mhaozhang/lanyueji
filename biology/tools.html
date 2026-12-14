@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>交互模拟 · 生物（高中板块）</title>
+<meta name="description" content="生物站交互模拟：孟德尔遗传棋盘与卡方检验、J 型与 S 型种群增长、酶活性与抑制、光合作用光响应曲线。全部在浏览器本地计算，离线可用，页面访问量由 51.la 统计，站内输入不上传。">
+<meta property="og:title" content="交互模拟 · 生物（高中板块）">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230e1a14'/%3E%3Ctext x='16' y='22' font-size='18' text-anchor='middle' fill='%236fbf8b' font-family='serif'%3E生%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/base.css?v=3">
+</head>
+<body>
+  <div class="topbar">
+    <div class="topbar-in">
+      <a class="brand" href="./">
+        <span class="brand-seal">生</span>
+        <span class="brand-txt"><b>生物</b><small>交互模拟</small></span>
+      </a>
+      <nav class="topnav">
+        <a class="home" href="./">总览</a>
+        <a href="highschool.html">高中生物</a>
+        <a href="undergrad.html">大学生物</a>
+        <a href="tools.html">交互模拟</a>
+        <a href="lab.html">可视化实验室</a>
+      </nav>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <header class="hero">
+      <p class="hero-eyebrow">板块 01 · 高中工具 · 纯前端本地计算</p>
+      <h1>交互模拟</h1>
+      <p class="hero-sub">四件动手模拟，调参数、看曲线。全部在浏览器里算，<strong style="color:var(--teal-2)">站内输入不上传</strong>。想看大学阶段的定量版本（米氏动力学、Lotka–Volterra、Hardy–Weinberg、动作电位、连锁作图），去 <a href="lab.html" style="color:var(--teal-2);border-bottom:1px solid var(--line)">可视化实验室 ↗</a>。</p>
+    </header>
+
+    <!-- 工具一 -->
+    <div class="tool fade" id="t1">
+      <div class="tool-head"><h3>① 孟德尔遗传棋盘与 χ² 检验</h3><span class="hint">配子组合 · 表型比 · 拟合优度</span></div>
+      <p class="desc">把两亲本的配子排成棋盘，每个格子就是一个子代基因型。理论表型比由棋盘直接数出来；再按样本量做一次固定种子的模拟抽样，用 <code>χ² = Σ(O−E)²/E</code> 判断观测值是否偏离理论比。df = 3 时 α = 0.05 的临界值是 7.815。</p>
+      <div class="controls">
+        <div class="ctl"><label>杂交组合</label>
+          <select id="md-cross">
+            <option value="dihybrid">AaBb × AaBb（双杂合自交）</option>
+            <option value="testcross">AaBb × aabb（测交）</option>
+            <option value="mono">Aa × Aa（单因子自交）</option>
+            <option value="monotest">Aa × aa（单因子测交）</option>
+          </select>
+        </div>
+        <div class="ctl" style="min-width:250px;flex:1"><label>模拟子代数 n = <span class="val" id="md-nv">400</span></label><input type="range" id="md-n" min="40" max="1600" step="20" value="400"></div>
+      </div>
+      <div class="punnett-wrap"><div class="punnett" id="md-grid"></div></div>
+      <div class="canvas-box"><canvas id="md-canvas"></canvas></div>
+      <div class="out" id="md-out"></div>
+    </div>
+
+    <!-- 工具二 -->
+    <div class="tool fade" id="t2">
+      <div class="tool-head"><h3>② J 型与 S 型种群增长</h3><span class="hint">Logistic 方程 · K/2 最大增长</span></div>
+      <p class="desc">理想条件下 <code>N(t) = N₀·e^(rt)</code> 是 J 型；资源有限时 <code>dN/dt = rN(1−N/K)</code> 给出 S 型，解析解 <code>N(t) = K / [1 + ((K−N₀)/N₀)·e^(−rt)]</code>。右图把增长速率画成关于 N 的抛物线：顶点在 K/2，K 处归零。</p>
+      <div class="controls">
+        <div class="ctl" style="min-width:220px;flex:1"><label>内禀增长率 r = <span class="val" id="pop-rv">0.30</span></label><input type="range" id="pop-r" min="5" max="80" step="1" value="30"></div>
+        <div class="ctl" style="min-width:220px;flex:1"><label>环境容纳量 K = <span class="val" id="pop-kv">1000</span></label><input type="range" id="pop-K" min="200" max="2000" step="50" value="1000"></div>
+        <div class="ctl" style="min-width:220px;flex:1"><label>初始数量 N₀ = <span class="val" id="pop-nv">20</span></label><input type="range" id="pop-n0" min="5" max="300" step="5" value="20"></div>
+      </div>
+      <div class="canvas-box"><canvas id="pop-canvas"></canvas></div>
+      <div class="canvas-box"><canvas id="pop-rate"></canvas></div>
+      <div class="out" id="pop-out"></div>
+    </div>
+
+    <!-- 工具三 -->
+    <div class="tool fade" id="t3">
+      <div class="tool-head"><h3>③ 酶活性：温度、pH 与抑制</h3><span class="hint">米氏曲线 · 竞争 / 非竞争抑制</span></div>
+      <p class="desc">温度与 pH 各给一条钟形活性曲线（高温侧更陡，因为变性不可逆），两者的乘积作为当前 <code>V_max</code> 的折减系数。底物曲线用 <code>v = V_max[S]/(K_m + [S])</code>：竞争性抑制抬高表观 K_m、不改变 V_max；非竞争性抑制压低 V_max、不改变 K_m。</p>
+      <div class="controls">
+        <div class="ctl" style="min-width:210px;flex:1"><label>温度 T = <span class="val" id="en-tv">37</span> ℃</label><input type="range" id="en-T" min="0" max="80" step="1" value="37"></div>
+        <div class="ctl" style="min-width:210px;flex:1"><label>pH = <span class="val" id="en-pv">7.0</span></label><input type="range" id="en-pH" min="20" max="120" step="1" value="70"></div>
+        <div class="ctl" style="min-width:210px;flex:1"><label>底物 [S] = <span class="val" id="en-sv">20</span> mmol/L</label><input type="range" id="en-S" min="1" max="100" step="1" value="20"></div>
+        <div class="ctl"><label>抑制剂</label>
+          <select id="en-kind">
+            <option value="none">无抑制剂</option>
+            <option value="comp">竞争性抑制</option>
+            <option value="noncomp">非竞争性抑制</option>
+          </select>
+        </div>
+        <div class="ctl" style="min-width:210px;flex:1"><label>抑制剂 [I]/Kᵢ = <span class="val" id="en-iv">2.0</span></label><input type="range" id="en-I" min="0" max="60" step="1" value="20"></div>
+      </div>
+      <div class="canvas-box"><canvas id="en-canvas"></canvas></div>
+      <div class="canvas-box"><canvas id="en-env"></canvas></div>
+      <div class="out" id="en-out"></div>
+    </div>
+
+    <!-- 工具四 -->
+    <div class="tool fade" id="t4">
+      <div class="tool-head"><h3>④ 光合作用光响应曲线</h3><span class="hint">非直角双曲线 · 补偿点 / 饱和点</span></div>
+      <p class="desc">净光合速率用非直角双曲线 <code>A = [φI + A_max − √((φI + A_max)² − 4θφIA_max)] / (2θ) − R_d</code> 描述。曲线与横轴的交点是光补偿点（净光合 = 0），趋于平缓处是光饱和点。CO₂ 浓度主要影响 A_max，呼吸 R_d 把整条曲线往下平移。</p>
+      <div class="controls">
+        <div class="ctl" style="min-width:210px;flex:1"><label>最大总光合 A_max = <span class="val" id="ps-av">24.0</span></label><input type="range" id="ps-amax" min="80" max="450" step="5" value="240"></div>
+        <div class="ctl" style="min-width:210px;flex:1"><label>表观量子效率 φ = <span class="val" id="ps-pv">0.060</span></label><input type="range" id="ps-phi" min="20" max="120" step="2" value="60"></div>
+        <div class="ctl" style="min-width:210px;flex:1"><label>呼吸速率 R_d = <span class="val" id="ps-rv">2.0</span></label><input type="range" id="ps-rd" min="5" max="60" step="1" value="20"></div>
+        <div class="ctl" style="min-width:210px;flex:1"><label>CO₂ 相对浓度 = <span class="val" id="ps-cv">100</span>%</label><input type="range" id="ps-co2" min="30" max="160" step="5" value="100"></div>
+        <div class="ctl" style="min-width:230px;flex:1"><label>当前光强 I = <span class="val" id="ps-iv">600</span> μmol·m⁻²·s⁻¹</label><input type="range" id="ps-I" min="0" max="2000" step="10" value="600"></div>
+      </div>
+      <div class="canvas-box"><canvas id="ps-canvas"></canvas></div>
+      <div class="canvas-box"><canvas id="ps-gross"></canvas></div>
+      <div class="out" id="ps-out"></div>
+    </div>
+
+    <section class="about">
+      <div class="note">
+        <b>小提示：</b>所有图形都由 canvas 实时绘制，参数一变立即重算；没有预渲染图片，也没有外部脚本。模拟抽样用固定种子的伪随机数，便于对照复现；钟形活性曲线、光响应曲线与抑制模型都是教学用近似，用于建立直觉而非精密求解，精确参数请查教材或酶学 / 生理学手册。<br>
+        大学阶段的定量版本在 <a href="lab.html" style="color:var(--teal-2);border-bottom:1px solid var(--line)">可视化实验室 ↗</a>；对应的知识分支在 <a href="highschool.html#map" style="color:var(--teal-2);border-bottom:1px solid var(--line)">高中板块的知识总览 ↗</a>。
+      </div>
+    </section>
+  </div>
+
+  <footer>
+    <div class="foot-in">
+      <span>生物 · 交互模拟（高中板块）</span>
+      <span><a href="./">总览</a> · <a href="highschool.html#map">知识总览</a> · <a href="lab.html">可视化实验室</a> · <a href="../">揽月集</a></span>
+    </div>
+  </footer>
+
+  <script src="assets/plot.js?v=1"></script>
+  <script src="assets/tools.js?v=1"></script>
+
+<!-- 访问统计 · 51.la｜moonlight.lxi.be 全站共用同一 id，按页面路径分别计数。断网或 SDK 被拦截时自动跳过，不影响页面功能 -->
+<script charset="UTF-8" id="LA_COLLECT" src="//sdk.51.la/js-sdk-pro.min.js"></script>
+<script>if (window.LA) { LA.init({id:"3RnjPXpMzDqxz0Kt",ck:"3RnjPXpMzDqxz0Kt"}); }</script>
+</body>
+</html>

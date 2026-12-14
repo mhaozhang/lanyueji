@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>交互模拟 · 化学（高中板块）</title>
+<meta name="description" content="化学站交互模拟：物质的量与溶液配制、pH 与指示剂变色、化学平衡移动、前 36 号元素周期表与性质递变。全部在浏览器本地计算，离线可用，页面访问量由 51.la 统计，站内输入不上传。">
+<meta property="og:title" content="交互模拟 · 化学（高中板块）">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23120e1b'/%3E%3Ctext x='16' y='22' font-size='18' text-anchor='middle' fill='%23b18ce0' font-family='serif'%3E化%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/base.css?v=3">
+</head>
+<body>
+  <div class="topbar">
+    <div class="topbar-in">
+      <a class="brand" href="./">
+        <span class="brand-seal">化</span>
+        <span class="brand-txt"><b>化学</b><small>交互模拟</small></span>
+      </a>
+      <nav class="topnav">
+        <a class="home" href="./">总览</a>
+        <a href="highschool.html">高中化学</a>
+        <a href="undergrad.html">大学化学</a>
+        <a href="tools.html">交互模拟</a>
+        <a href="lab.html">可视化实验室</a>
+      </nav>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <header class="hero">
+      <p class="hero-eyebrow">板块 01 · 高中工具 · 纯前端本地计算</p>
+      <h1>交互模拟</h1>
+      <p class="hero-sub">四个动手模拟，调参数、看过程。全部在浏览器里算，<strong style="color:var(--teal-2)">站内输入不上传</strong>。想看大学阶段的定量演示（滴定曲线、van't Hoff、阿伦尼乌斯、原子轨道、气液平衡相图），去 <a href="lab.html" style="color:var(--teal-2);border-bottom:1px solid var(--line)">可视化实验室 ↗</a>。</p>
+    </header>
+
+    <!-- 工具一 -->
+    <div class="tool fade" id="t1">
+      <div class="tool-head"><h3>① 物质的量与溶液配制</h3><span class="hint">以 n 为桥梁，看稀释曲线</span></div>
+      <p class="desc">称一定质量的溶质配成溶液，再加水稀释。核心只有 <code>n = m/M</code> 与 <code>c = n/V</code>：稀释时 n 不变，所以 <code>c₁V₁ = c₂V₂</code>。曲线是浓度随溶液体积变化的双曲线，两点分别标出稀释前后。</p>
+      <div class="controls">
+        <div class="ctl"><label>溶质</label>
+          <select id="ml-sub">
+            <option value="58.44">NaCl（58.44 g/mol）</option>
+            <option value="40.00">NaOH（40.00 g/mol）</option>
+            <option value="98.08">H₂SO₄（98.08 g/mol）</option>
+            <option value="249.68">CuSO₄·5H₂O（249.68 g/mol）</option>
+            <option value="180.16">葡萄糖 C₆H₁₂O₆（180.16 g/mol）</option>
+          </select>
+        </div>
+        <div class="ctl"><label>称取质量 m (g)</label><input type="text" id="ml-m" value="5.85"></div>
+        <div class="ctl"><label>定容体积 V₁ (mL)</label><input type="text" id="ml-v" value="100"></div>
+        <div class="ctl"><label>稀释到 V₂ (mL)</label><input type="text" id="ml-v2" value="500"></div>
+      </div>
+      <div class="canvas-box"><canvas id="ml-canvas"></canvas></div>
+      <div class="out" id="ml-out"></div>
+    </div>
+
+    <!-- 工具二 -->
+    <div class="tool fade" id="t2">
+      <div class="tool-head"><h3>② pH 与指示剂变色</h3><span class="hint">强 / 弱酸碱 · 稀释 · 变色范围</span></div>
+      <p class="desc">强酸可直接用 <code>[H⁺] = c</code>，弱酸要解 <code>K_a = x²/(c−x)</code>，稀释还要考虑水的电离。曲线是 pH 随稀释倍数的变化，下方色带给出三种常用指示剂的变色范围，竖线是当前 pH。</p>
+      <div class="controls">
+        <div class="ctl"><label>溶液</label>
+          <select id="ph-kind">
+            <option value="sa">强酸 HCl</option>
+            <option value="wa" selected>弱酸 CH₃COOH（pKₐ 4.76）</option>
+            <option value="sb">强碱 NaOH</option>
+            <option value="wb">弱碱 NH₃·H₂O（pK_b 4.75）</option>
+          </select>
+        </div>
+        <div class="ctl"><label>初始浓度 c (mol/L)</label><input type="text" id="ph-c" value="0.100"></div>
+        <div class="ctl" style="min-width:240px;flex:1"><label>稀释倍数 = <span class="val" id="ph-dv">1</span>×</label><input type="range" id="ph-d" min="0" max="400" step="1" value="0"></div>
+      </div>
+      <div class="canvas-box"><canvas id="ph-canvas"></canvas></div>
+      <div class="canvas-box"><canvas id="ph-band"></canvas></div>
+      <div class="out" id="ph-out"></div>
+    </div>
+
+    <!-- 工具三 -->
+    <div class="tool fade" id="t3">
+      <div class="tool-head"><h3>③ 化学平衡移动</h3><span class="hint">A + B ⇌ C · 改 K / 浓度 / 体积</span></div>
+      <p class="desc">对 <code>A(g) + B(g) ⇌ C(g)</code>，浓度商 <code>Q = [C]/([A][B])</code>。Q 与 K 比较决定方向；曲线是各组分浓度随时间趋于平衡的过程。拉「温度（K）」或「体积（压缩/膨胀）」，可以直接看到勒夏特列原理。</p>
+      <div class="controls">
+        <div class="ctl" style="min-width:230px;flex:1"><label>温度代理：平衡常数 K = <span class="val" id="eq-kv">4.0</span></label><input type="range" id="eq-K" min="2" max="200" step="1" value="40"></div>
+        <div class="ctl"><label>初始 [A]₀ (mol/L)</label><input type="text" id="eq-a" value="1.0"></div>
+        <div class="ctl"><label>初始 [B]₀ (mol/L)</label><input type="text" id="eq-b" value="1.0"></div>
+        <div class="ctl"><label>初始 [C]₀ (mol/L)</label><input type="text" id="eq-c" value="0.0"></div>
+        <div class="ctl" style="min-width:230px;flex:1"><label>容器体积（相对）= <span class="val" id="eq-vv">100</span>%</label><input type="range" id="eq-vol" min="50" max="200" step="5" value="100"></div>
+      </div>
+      <div class="canvas-box"><canvas id="eq-canvas"></canvas></div>
+      <div class="out" id="eq-out"></div>
+    </div>
+
+    <!-- 工具四 -->
+    <div class="tool fade" id="t4">
+      <div class="tool-head"><h3>④ 元素周期表与性质递变</h3><span class="hint">前 36 号元素 · 点格子看详情</span></div>
+      <p class="desc">点任意元素看电子排布、原子半径与电负性；下方曲线把「同周期从左到右半径减小、电负性增大」和「同主族自上而下半径增大」画出来。切换着色方式可按半径或电负性给格子配色（数值为教学常用近似值，稀有气体电负性未定义）。</p>
+      <div class="controls">
+        <div class="ctl"><label>格子着色</label>
+          <select id="pt-mode">
+            <option value="cat">按元素类别</option>
+            <option value="radius">按原子半径</option>
+            <option value="en">按电负性</option>
+          </select>
+        </div>
+        <div class="ctl"><label>曲线显示</label>
+          <select id="pt-curve">
+            <option value="both">半径 + 电负性</option>
+            <option value="radius">仅原子半径</option>
+            <option value="en">仅电负性</option>
+          </select>
+        </div>
+      </div>
+      <div class="ptable-wrap"><div class="ptable" id="ptable"></div></div>
+      <div class="pt-info" id="pt-info"></div>
+      <div class="canvas-box"><canvas id="pt-canvas"></canvas></div>
+      <div class="out" id="pt-out"></div>
+    </div>
+
+    <section class="about">
+      <div class="note">
+        <b>小提示：</b>所有图形都由 canvas 实时绘制，参数一变立即重算；没有预渲染图片，也没有外部脚本。平衡与动力学曲线用固定步长的数值积分，用于建立直觉而非精密求解；元素半径与电负性是教学常用近似值，精确数据请查教材或 NIST / PubChem。<br>
+        大学阶段的定量版本在 <a href="lab.html" style="color:var(--teal-2);border-bottom:1px solid var(--line)">可视化实验室 ↗</a>；对应的知识分支在 <a href="highschool.html#map" style="color:var(--teal-2);border-bottom:1px solid var(--line)">高中板块的知识总览 ↗</a>。
+      </div>
+    </section>
+  </div>
+
+  <footer>
+    <div class="foot-in">
+      <span>化学 · 交互模拟（高中板块）</span>
+      <span><a href="./">总览</a> · <a href="highschool.html#map">知识总览</a> · <a href="lab.html">可视化实验室</a> · <a href="../">揽月集</a></span>
+    </div>
+  </footer>
+
+  <script src="assets/plot.js?v=1"></script>
+  <script src="assets/tools.js?v=1"></script>
+
+<!-- 访问统计 · 51.la｜moonlight.lxi.be 全站共用同一 id，按页面路径分别计数。断网或 SDK 被拦截时自动跳过，不影响页面功能 -->
+<script charset="UTF-8" id="LA_COLLECT" src="//sdk.51.la/js-sdk-pro.min.js"></script>
+<script>if (window.LA) { LA.init({id:"3RnjPXpMzDqxz0Kt",ck:"3RnjPXpMzDqxz0Kt"}); }</script>
+</body>
+</html>

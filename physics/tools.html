@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>交互模拟 · 物理（高中板块）</title>
+<meta name="description" content="物理站交互模拟：匀变速直线运动计算器、抛体运动动画、力的合成、简谐运动演示。全部在浏览器本地计算，离线可用，页面访问量由 51.la 统计，站内输入不上传。">
+<meta property="og:title" content="交互模拟 · 物理（高中板块）">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23120f0b'/%3E%3Ctext x='16' y='22' font-size='18' text-anchor='middle' fill='%23e0a458' font-family='serif'%3E物%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/base.css?v=3">
+</head>
+<body>
+  <div class="topbar">
+    <div class="topbar-in">
+      <a class="brand" href="./">
+        <span class="brand-seal">物</span>
+        <span class="brand-txt"><b>物理</b><small>交互模拟</small></span>
+      </a>
+      <nav class="topnav">
+        <a class="home" href="./">总览</a>
+        <a href="highschool.html">高中物理</a>
+        <a href="undergrad.html">大学物理</a>
+        <a href="tools.html">交互模拟</a>
+        <a href="lab.html">可视化实验室</a>
+      </nav>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <header class="hero">
+      <p class="hero-eyebrow">板块 01 · 高中工具 · 纯前端本地计算</p>
+      <h1>交互模拟</h1>
+      <p class="hero-sub">四个动手模拟，调参数、看过程。全部在浏览器里算，<strong style="color:var(--teal-2)">站内输入不上传</strong>。想看大学阶段的定量演示（受迫共振、双缝干涉、场线、速率分布、量子势阱），去 <a href="lab.html" style="color:var(--teal-2);border-bottom:1px solid var(--line)">可视化实验室 ↗</a>。</p>
+    </header>
+
+    <!-- 工具一 -->
+    <div class="tool fade" id="t1">
+      <div class="tool-head"><h3>① 匀变速直线运动</h3><span class="hint">输入 v₀、a、t，看 v−t 图与位移</span></div>
+      <p class="desc">v−t 图线与时间轴围成的面积就是位移。试 v₀=2, a=1, t=4。</p>
+      <div class="controls">
+        <div class="ctl"><label>初速度 v₀ (m/s)</label><input type="text" id="uv-v0" value="2"></div>
+        <div class="ctl"><label>加速度 a (m/s²)</label><input type="text" id="uv-a" value="1"></div>
+        <div class="ctl"><label>时间 t (s)</label><input type="text" id="uv-t" value="4"></div>
+      </div>
+      <div class="canvas-box"><canvas id="uv-canvas"></canvas></div>
+      <div class="out" id="uv-out"></div>
+    </div>
+
+    <!-- 工具二 -->
+    <div class="tool fade" id="t2">
+      <div class="tool-head"><h3>② 抛体运动</h3><span class="hint">平抛 / 竖直上抛 / 斜抛，动画演示</span></div>
+      <p class="desc">选择运动类型，改参数立即重放。平抛只看高度决定时间；斜抛 45° 射程最大。</p>
+      <div class="controls">
+        <div class="ctl"><label>类型</label>
+          <select id="pr-mode">
+            <option value="horiz">平抛</option>
+            <option value="vert">竖直上抛</option>
+            <option value="oblique">斜抛</option>
+          </select>
+        </div>
+        <div class="ctl"><label>初速 v₀ (m/s)</label><input type="text" id="pr-v0" value="12"></div>
+        <div class="ctl"><label>高度 h (m)</label><input type="text" id="pr-h" value="20"></div>
+        <div class="ctl"><label>仰角 θ (°)</label><input type="text" id="pr-ang" value="45"></div>
+        <div class="ctl"><label>&nbsp;</label><button id="pr-go" style="background:var(--teal);color:#1a130a;border:none;padding:8px 16px;border-radius:3px;font-size:13px;cursor:pointer">重新播放</button></div>
+      </div>
+      <div class="canvas-box"><canvas id="pr-canvas"></canvas></div>
+      <div class="out" id="pr-out"></div>
+    </div>
+
+    <!-- 工具三 -->
+    <div class="tool fade" id="t3">
+      <div class="tool-head"><h3>③ 力的合成</h3><span class="hint">输入两个力的大小与方向，看合力</span></div>
+      <p class="desc">用分量法求合力，并在图上画出平行四边形法则。角度从 x 轴逆时针计。</p>
+      <div class="controls">
+        <div class="ctl"><label>F₁ 大小 (N)</label><input type="text" id="fc-f1" value="6"></div>
+        <div class="ctl"><label>F₁ 方向 (°)</label><input type="text" id="fc-a1" value="20"></div>
+        <div class="ctl"><label>F₂ 大小 (N)</label><input type="text" id="fc-f2" value="5"></div>
+        <div class="ctl"><label>F₂ 方向 (°)</label><input type="text" id="fc-a2" value="100"></div>
+      </div>
+      <div class="canvas-box"><canvas id="fc-canvas"></canvas></div>
+      <div class="out" id="fc-out"></div>
+    </div>
+
+    <!-- 工具四 -->
+    <div class="tool fade" id="t4">
+      <div class="tool-head"><h3>④ 简谐运动</h3><span class="hint">x=A·cos(ωt+φ)，实时演示</span></div>
+      <p class="desc">调节振幅、角频率与初相，观察质量块与 x−t 图的同步变化。</p>
+      <div class="controls">
+        <div class="ctl"><label>振幅 A (m)</label><input type="text" id="shm-a" value="3"></div>
+        <div class="ctl"><label>角频率 ω (rad/s)</label><input type="text" id="shm-w" value="2"></div>
+        <div class="ctl"><label>初相 φ (°)</label><input type="text" id="shm-p" value="0"></div>
+        <div class="ctl"><label>&nbsp;</label><button id="shm-go" style="background:var(--teal);color:#1a130a;border:none;padding:8px 16px;border-radius:3px;font-size:13px;cursor:pointer">重新播放</button></div>
+      </div>
+      <div class="canvas-box"><canvas id="shm-canvas"></canvas></div>
+      <div class="out" id="shm-out"></div>
+    </div>
+
+    <section class="about">
+      <div class="note">
+        <b>小提示：</b>动画用浏览器实时绘制，g 取 9.8 m/s²。若图空白，多半是参数超出合理范围（如高度为负）。模拟用于建立直觉，精确求解仍按公式来。
+      </div>
+    </section>
+  </div>
+
+  <footer>
+    <div class="foot-in">
+      <span>物理 · 交互模拟（高中板块）</span>
+      <span><a href="./">总览</a> · <a href="highschool.html#map">知识总览</a> · <a href="lab.html">可视化实验室</a> · <a href="../">揽月集</a></span>
+    </div>
+  </footer>
+
+  <script src="assets/plot.js?v=1"></script>
+  <script src="assets/tools.js?v=1"></script>
+
+<!-- 访问统计 · 51.la｜moonlight.lxi.be 全站共用同一 id，按页面路径分别计数。断网或 SDK 被拦截时自动跳过，不影响页面功能 -->
+<script charset="UTF-8" id="LA_COLLECT" src="//sdk.51.la/js-sdk-pro.min.js"></script>
+<script>if (window.LA) { LA.init({id:"3RnjPXpMzDqxz0Kt",ck:"3RnjPXpMzDqxz0Kt"}); }</script>
+</body>
+</html>

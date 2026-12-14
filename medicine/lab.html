@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>临床定量实验室 · 临床医学（7 件）</title>
+<meta name="description" content="临床医学定量实验室：诊断试验 ROC 与似然比、Frank–Starling 血流动力学、eGFR 与 CKD 分期、钠纠正速率与 ODS 风险、Nernst/Goldman 膜电位、药效学量效曲线与治疗窗、抗菌药物 PK/PD 指数。全部纯 canvas 本地计算，离线可用。">
+<meta property="og:title" content="临床定量实验室 · 临床医学（7 件）">
+<meta property="og:description" content="临床医学定量实验室：诊断试验 ROC 与似然比、Frank–Starling 血流动力学、eGFR 与 CKD 分期、钠纠正速率与 ODS 风险、Nernst/Goldman 膜电位、药效学量效曲线与治疗窗、抗菌药物 PK/PD 指数。全部纯 canvas 本地计算，离线可用。">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230c1827'/%3E%3Ctext x='16' y='22' font-size='18' text-anchor='middle' fill='%236fa8dc' font-family='serif'%3E医%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/base.css?v=4">
+</head>
+<body>
+  <div class="topbar">
+    <div class="topbar-in">
+      <a class="brand" href="./">
+        <span class="brand-seal">医</span>
+        <span class="brand-txt"><b>临床医学</b><small>定量实验室</small></span>
+      </a>
+      <nav class="topnav">
+        <a class="home" href="./">总览</a>
+        <a href="preclinical.html">基础医学</a>
+        <a href="clinical.html">临床医学</a>
+        <a href="skills.html">临床技能</a>
+        <a class="on" href="lab.html">定量实验室</a>
+        <a href="cases.html">病例推理</a>
+        <a href="#about">关于</a>
+      </nav>
+    </div>
+  </div>
+  <div class="wrap">
+    <header class="hero">
+      <p class="hero-eyebrow">板块 02 · QUANTITATIVE LAB · PURE CANVAS</p>
+      <h1>临床定量实验室</h1>
+      <p class="hero-sub">七件把基础方程直接接到床边判断的定量工具。<strong style="color:var(--teal-2)">不是播放动画，是拖一个参数、曲线立刻变</strong>；每张图都对应临床板块的一组「基础机制 → 床边决策」衔接对照。全部在浏览器本地计算，站内输入不上传。</p>
+      <div class="hero-stats">
+        <span class="chip"><b>7</b> 件定量工具</span>
+        <span class="chip"><b>2</b> 张图 / 件</span>
+        <span class="chip"><b>14</b> 组衔接对照</span>
+        <span class="chip"><b>离线</b> 可用</span>
+      </div>
+      <p class="hero-jump"><a href="preclinical.html">回基础医学 ↗</a>　·　<a href="clinical.html">临床医学 ↗</a>　·　<a href="cases.html">系统整合病例 ↗</a></p>
+    </header>
+
+    <!-- 工具 1 -->
+    <div class="tool fade" id="t1">
+      <div class="tool-head"><h3>① 诊断试验评价与 ROC</h3><span class="hint">敏感度 / 特异度 · 似然比 · 验后概率</span></div>
+      <p class="desc">把患病率（验前概率 p）、敏感度 Se、特异度 Sp 放在一起：<code>LR+ = Se/(1−Sp)</code>、<code>LR− = (1−Se)/Sp</code>，<code>验后优势 = 验前优势 × LR</code>，<code>PPV = Se·p / [Se·p + (1−Sp)(1−p)]</code>。ROC 用双正态模型 <code>Se(c) = Φ((d′ − c)/1)</code>、<code>1−Sp(c) = Φ(−c)</code> 画，AUC = Φ(d′/√2)；Youden 指数 <code>J = Se + Sp − 1</code> 最大处是最佳阈值。第二张图显示验前 → 验后概率随患病率变化：患病率很低时即便高特异度，PPV 也会塌下来。</p>
+      <div class="controls">
+        <div class="ctl" style="min-width:205px;flex:1"><label>敏感度 Se = <span class="val" id="roc-se-v">0.90</span></label><input type="range" id="roc-se" min="50" max="99" step="1" value="90"></div>
+        <div class="ctl" style="min-width:205px;flex:1"><label>特异度 Sp = <span class="val" id="roc-sp-v">0.90</span></label><input type="range" id="roc-sp" min="50" max="99" step="1" value="90"></div>
+        <div class="ctl" style="min-width:205px;flex:1"><label>患病率 / 验前概率 = <span class="val" id="roc-prev-v">10</span>%</label><input type="range" id="roc-prev" min="1" max="600" step="1" value="100"></div>
+        <div class="ctl" style="min-width:205px;flex:1"><label>区分度 d′ = <span class="val" id="roc-d-v">2.0</span></label><input type="range" id="roc-d" min="5" max="40" step="1" value="20"></div>
+        <div class="ctl" style="min-width:205px;flex:1"><label>判定阈值 c = <span class="val" id="roc-cut-v">0.00</span></label><input type="range" id="roc-cut" min="-25" max="30" step="1" value="0"></div>
+      </div>
+      <div class="canvas-box"><canvas id="roc-curve"></canvas></div>
+      <div class="canvas-box"><canvas id="roc-prob"></canvas></div>
+      <div class="out" id="roc-out"></div>
+    </div>
+
+    <!-- 工具 2 -->
+    <div class="tool fade" id="t2">
+      <div class="tool-head"><h3>② Frank–Starling 与血流动力学</h3><span class="hint">CO = HR×SV · 前后负荷 · 休克分型</span></div>
+      <p class="desc">每搏量随前负荷上升而上升但会饱和：<code>SV = SV<sub>max</sub>·(1 − e^(−k·LVEDP))·contractility / afterload</code>（教学用饱和形式）。<code>CO = HR × SV</code>、<code>MAP = CO × SVR / 80 + CVP</code>、<code>SVRI ≈ 80×(MAP−CVP)/CI</code>。移动收缩力滑块看曲线族整体上移/下移（正性肌力药），移动后负荷看工作点沿曲线滑；第二张图把 CO–MAP 平面与四种休克（低血容量 / 心源性 / 分布性 / 梗阻性）的典型象限标出来。</p>
+      <div class="controls">
+        <div class="ctl" style="min-width:205px;flex:1"><label>前负荷 LVEDP = <span class="val" id="fs-pre-v">10</span> mmHg</label><input type="range" id="fs-pre" min="2" max="30" step="1" value="10"></div>
+        <div class="ctl" style="min-width:205px;flex:1"><label>心肌收缩力 = <span class="val" id="fs-con-v">1.00</span>×</label><input type="range" id="fs-con" min="30" max="200" step="5" value="100"></div>
+        <div class="ctl" style="min-width:205px;flex:1"><label>心率 HR = <span class="val" id="fs-hr-v">75</span> bpm</label><input type="range" id="fs-hr" min="40" max="160" step="1" value="75"></div>
+        <div class="ctl" style="min-width:205px;flex:1"><label>外周阻力 SVR = <span class="val" id="fs-svr-v">1200</span> dyn·s·cm⁻⁵</label><input type="range" id="fs-svr" min="600" max="2200" step="20" value="1200"></div>
+        <div class="ctl" style="min-width:205px;flex:1"><label>后负荷系数 = <span class="val" id="fs-af-v">1.00</span>×</label><input type="range" id="fs-af" min="60" max="180" step="5" value="100"></div>
+      </div>
+      <div class="canvas-box"><canvas id="fs-starling"></canvas></div>
+      <div class="canvas-box"><canvas id="fs-map"></canvas></div>
+      <div class="out" id="fs-out"></div>
+    </div>
+
+    <!-- 工具 3 -->
+    <div class="tool fade" id="t3">
+      <div class="tool-head"><h3>③ eGFR 与肌酐清除率</h3><span class="hint">Cockcroft–Gault · CKD-EPI 2021 · CKD 分期</span></div>
+      <p class="desc">Cockcroft–Gault：<code>CrCl = [(140−年龄)×体重] / (72×Scr) × (0.85 若女性)</code>（mL/min）；CKD-EPI 2021（无种族系数）：<code>eGFR = 142 × min(Scr/κ,1)^α × max(Scr/κ,1)^−1.200 × 0.9938^年龄 × (1.012 若女性)</code>，κ 女 0.7 / 男 0.9，α 女 −0.241 / 男 −0.302。第一张图把两者随年龄的下降画出来并标 KDIGO 的 G1–G5 分期色带；第二张图显示 Scr 从 0.6 升到 6 mg/dL 时 eGFR 的非线性塌落（早期 Scr 小幅升高即代表 GFR 大幅下降）。</p>
+      <div class="controls">
+        <div class="ctl"><label>性别</label><select id="egfr-sex"><option value="m">男</option><option value="f">女</option></select></div>
+        <div class="ctl" style="min-width:205px;flex:1"><label>年龄 = <span class="val" id="egfr-age-v">55</span> 岁</label><input type="range" id="egfr-age" min="18" max="90" step="1" value="55"></div>
+        <div class="ctl" style="min-width:205px;flex:1"><label>体重 = <span class="val" id="egfr-wt-v">70</span> kg</label><input type="range" id="egfr-wt" min="40" max="120" step="1" value="70"></div>
+        <div class="ctl" style="min-width:205px;flex:1"><label>血肌酐 Scr = <span class="val" id="egfr-scr-v">1.0</span> mg/dL</label><input type="range" id="egfr-scr" min="3" max="80" step="1" value="10"></div>
+      </div>
+      <div class="canvas-box"><canvas id="egfr-age-plot"></canvas></div>
+      <div class="canvas-box"><canvas id="egfr-scr-plot"></canvas></div>
+      <div class="out" id="egfr-out"></div>
+    </div>
+
+    <!-- 工具 4 -->
+    <div class="tool fade" id="t4">
+      <div class="tool-head"><h3>④ 电解质与补液：钠纠正速率</h3><span class="hint">游离水缺失 · 渗透压 · ODS 风险带</span></div>
+      <p class="desc">血浆渗透压 <code>Posm ≈ 2[Na⁺] + 葡萄糖/18 + 尿素氮/2.8</code>（mmol/kg）。高钠时游离水缺失 <code>FWD = TBW × ([Na⁺]/140 − 1)</code>，<code>TBW = 体重 × 系数</code>（男 0.6 / 女 0.5，老年下调）。纠正过快有渗透性脱髓鞘（ODS）风险，慢性低钠一般限制 <code>≤ 8–10 mmol/L / 24h</code>；高钠纠正也不宜超过 <code>~10 mmol/L / 24h</code>。第一张图是按目标速率推的 24h 血钠轨迹，第二张图标出安全区与风险带。</p>
+      <div class="controls">
+        <div class="ctl"><label>紊乱类型</label><select id="na-kind"><option value="hyper">高钠血症 / 高渗性脱水</option><option value="hypo">低钠血症</option></select></div>
+        <div class="ctl"><label>性别</label><select id="na-sex"><option value="m">男</option><option value="f">女</option></select></div>
+        <div class="ctl" style="min-width:205px;flex:1"><label>当前血钠 = <span class="val" id="na-na-v">158</span> mmol/L</label><input type="range" id="na-na" min="110" max="170" step="1" value="158"></div>
+        <div class="ctl" style="min-width:205px;flex:1"><label>体重 = <span class="val" id="na-wt-v">70</span> kg</label><input type="range" id="na-wt" min="40" max="120" step="1" value="70"></div>
+        <div class="ctl" style="min-width:205px;flex:1"><label>目标纠正速率 = <span class="val" id="na-rate-v">8</span> mmol/L/24h</label><input type="range" id="na-rate" min="2" max="16" step="1" value="8"></div>
+        <div class="ctl" style="min-width:205px;flex:1"><label>血糖 = <span class="val" id="na-glu-v">100</span> mg/dL</label><input type="range" id="na-glu" min="70" max="400" step="5" value="100"></div>
+      </div>
+      <div class="canvas-box"><canvas id="na-course"></canvas></div>
+      <div class="canvas-box"><canvas id="na-risk"></canvas></div>
+      <div class="out" id="na-out"></div>
+    </div>
+
+    <!-- 工具 5 -->
+    <div class="tool fade" id="t5">
+      <div class="tool-head"><h3>⑤ 静息膜电位：Nernst / Goldman</h3><span class="hint">单个离子平衡电位 · 多离子加权</span></div>
+      <p class="desc">Nernst 方程 <code>E<sub>ion</sub> = (RT/zF)·ln([out]/[in])</code>，37 °C 时一价阳离子系数 <code>61.5 mV</code>。Goldman–Hodgkin–Katz 用通透性加权：<code>V<sub>m</sub> = 61.5·lg[(P<sub>K</sub>[K]ₒ + P<sub>Na</sub>[Na]ₒ)/(P<sub>K</sub>[K]ᵢ + P<sub>Na</sub>[Na]ᵢ)]</code>（忽略 Cl⁻ 时）。静息态 P<sub>Na</sub>/P<sub>K</sub> 极小，V<sub>m</sub> 贴近 E<sub>K</sub>；动作电位上升支该比值骤增，V<sub>m</sub> 冲向 E<sub>Na</sub>。第一张图是 E<sub>ion</sub> 随外液浓度对数的直线，第二张图是各离子平衡电位与当前膜电位的条形对照。</p>
+      <div class="controls">
+        <div class="ctl" style="min-width:205px;flex:1"><label>细胞外 K⁺ = <span class="val" id="ghk-ko-v">4.0</span> mmol/L</label><input type="range" id="ghk-ko" min="1" max="12" step="1" value="4"></div>
+        <div class="ctl" style="min-width:205px;flex:1"><label>细胞内 K⁺ = <span class="val" id="ghk-ki-v">140</span> mmol/L</label><input type="range" id="ghk-ki" min="90" max="170" step="1" value="140"></div>
+        <div class="ctl" style="min-width:205px;flex:1"><label>细胞外 Na⁺ = <span class="val" id="ghk-nao-v">145</span> mmol/L</label><input type="range" id="ghk-nao" min="100" max="170" step="1" value="145"></div>
+        <div class="ctl" style="min-width:205px;flex:1"><label>细胞内 Na⁺ = <span class="val" id="ghk-nai-v">12</span> mmol/L</label><input type="range" id="ghk-nai" min="2" max="30" step="1" value="12"></div>
+        <div class="ctl" style="min-width:205px;flex:1"><label>P<sub>Na</sub>/P<sub>K</sub> = <span class="val" id="ghk-ratio-v">0.04</span></label><input type="range" id="ghk-ratio" min="1" max="300" step="1" value="4"></div>
+        <div class="ctl" style="min-width:205px;flex:1"><label>温度 = <span class="val" id="ghk-t-v">37</span> °C</label><input type="range" id="ghk-t" min="20" max="42" step="1" value="37"></div>
+      </div>
+      <div class="canvas-box"><canvas id="ghk-nernst"></canvas></div>
+      <div class="canvas-box"><canvas id="ghk-bar"></canvas></div>
+      <div class="out" id="ghk-out"></div>
+    </div>
+
+    <!-- 工具 6 -->
+    <div class="tool fade" id="t6">
+      <div class="tool-head"><h3>⑥ 药效学量效曲线与治疗窗</h3><span class="hint">Emax / Hill · 竞争性拮抗 · 治疗指数</span></div>
+      <p class="desc">量效关系 <code>E = E<sub>max</sub>·Cⁿ / (EC₅₀ⁿ + Cⁿ)</code>。竞争性拮抗使表观 <code>EC₅₀′ = EC₅₀×(1 + [I]/Kᵢ)</code>，曲线右移而 E<sub>max</sub> 不变；非竞争性（不可逆）拮抗压低 E<sub>max</sub>。治疗窗是「最低有效浓度 MEC ~ 最低中毒浓度 MTC」，治疗指数 <code>TI = TD₅₀ / ED₅₀</code>；第一张图画曲线族，第二张图把浓度–时间叠加到治疗窗上，标出落在窗内的时间占比。</p>
+      <div class="controls">
+        <div class="ctl"><label>拮抗类型</label><select id="pd-ant"><option value="none">无拮抗剂</option><option value="comp">竞争性拮抗（右移）</option><option value="noncomp">非竞争性拮抗（压低 Emax）</option></select></div>
+        <div class="ctl" style="min-width:205px;flex:1"><label>最大效应 E<sub>max</sub> = <span class="val" id="pd-emax-v">100</span>%</label><input type="range" id="pd-emax" min="40" max="100" step="1" value="100"></div>
+        <div class="ctl" style="min-width:205px;flex:1"><label>EC₅₀ = <span class="val" id="pd-ec50-v">20</span> mg/L</label><input type="range" id="pd-ec50" min="1" max="100" step="1" value="20"></div>
+        <div class="ctl" style="min-width:205px;flex:1"><label>Hill 系数 n = <span class="val" id="pd-hill-v">1.0</span></label><input type="range" id="pd-hill" min="5" max="30" step="1" value="10"></div>
+        <div class="ctl" style="min-width:205px;flex:1"><label>拮抗剂 [I]/Kᵢ = <span class="val" id="pd-i-v">1.0</span>×</label><input type="range" id="pd-i" min="0" max="60" step="1" value="10"></div>
+        <div class="ctl" style="min-width:205px;flex:1"><label>最低有效浓度 MEC = <span class="val" id="pd-mec-v">15</span> mg/L</label><input type="range" id="pd-mec" min="2" max="60" step="1" value="15"></div>
+        <div class="ctl" style="min-width:205px;flex:1"><label>最低中毒浓度 MTC = <span class="val" id="pd-mtc-v">70</span> mg/L</label><input type="range" id="pd-mtc" min="30" max="120" step="1" value="70"></div>
+      </div>
+      <div class="canvas-box"><canvas id="pd-curve"></canvas></div>
+      <div class="canvas-box"><canvas id="pd-window"></canvas></div>
+      <div class="out" id="pd-out"></div>
+    </div>
+
+    <!-- 工具 7 -->
+    <div class="tool fade" id="t7">
+      <div class="tool-head"><h3>⑦ 抗菌药物 PK/PD 指数</h3><span class="hint">fT>MIC · fAUC/MIC · fCmax/MIC</span></div>
+      <p class="desc">浓度衰减 <code>C(t) = C₀·e^(−kt)</code>（游离浓度再乘 <code>f = 1 − 蛋白结合率</code>）。三类指数对应三类药物：β-内酰胺类看 <code>fT>MIC</code>（游离浓度高于 MIC 的时间占比，常要求 40–70%）；氨基糖苷 / 喹诺酮看 <code>fCmax/MIC</code>（目标 8–10）或 <code>fAUC₂₄/MIC</code>；糖肽类看 <code>AUC/MIC</code>。第一张图是浓度–时间与 MIC 线，第二张图把三个指数随给药间隔 / 剂量的变化画成曲线并标目标阈值。</p>
+      <div class="controls">
+        <div class="ctl"><label>药物类别</label><select id="pkpd-drug"><option value="beta">β-内酰胺 · 时间依赖</option><option value="amino">氨基糖苷 · 浓度依赖</option><option value="glyco">糖肽类 · AUC 依赖</option></select></div>
+        <div class="ctl" style="min-width:205px;flex:1"><label>单次剂量 = <span class="val" id="pkpd-dose-v">1000</span> mg</label><input type="range" id="pkpd-dose" min="100" max="3000" step="50" value="1000"></div>
+        <div class="ctl" style="min-width:205px;flex:1"><label>半衰期 t½ = <span class="val" id="pkpd-thalf-v">2.0</span> h</label><input type="range" id="pkpd-thalf" min="5" max="120" step="1" value="20"></div>
+        <div class="ctl" style="min-width:205px;flex:1"><label>给药间隔 τ = <span class="val" id="pkpd-tau-v">8</span> h</label><input type="range" id="pkpd-tau" min="4" max="24" step="1" value="8"></div>
+        <div class="ctl" style="min-width:205px;flex:1"><label>MIC = <span class="val" id="pkpd-mic-v">2.0</span> mg/L</label><input type="range" id="pkpd-mic" min="1" max="160" step="1" value="20"></div>
+        <div class="ctl" style="min-width:205px;flex:1"><label>蛋白结合率 = <span class="val" id="pkpd-pb-v">30</span>%</label><input type="range" id="pkpd-pb" min="0" max="95" step="1" value="30"></div>
+        <div class="ctl" style="min-width:205px;flex:1"><label>分布容积 V<sub>d</sub> = <span class="val" id="pkpd-vd-v">25</span> L</label><input type="range" id="pkpd-vd" min="5" max="100" step="1" value="25"></div>
+      </div>
+      <div class="canvas-box"><canvas id="pkpd-curve"></canvas></div>
+      <div class="canvas-box"><canvas id="pkpd-index"></canvas></div>
+      <div class="out" id="pkpd-out"></div>
+    </div>
+
+    <section class="about" id="about">
+      <div class="note">
+        <b>小提示：</b>七件工具全部用纯 canvas 本地计算，思路取自 ScienceQuest Clinical Calculators & Physiology Simulators、MedSandbox 的 Sensitivity & Specificity / GFR Simulator 与 Questocomm 的 Clinical PK/PD Simulator。<strong>所有公式、参考区间、评分与剂量模型均为教学近似</strong>：双正态 ROC、饱和型 Starling 曲线、CKD-EPI 的无种族系数版本、游离水缺失、GHK 忽略 Cl⁻、一室 PK 等都是为了建立直觉，不能替代正式的临床计算、治疗药物监测或指南。<strong>本站不构成任何诊断、用药或处置建议</strong>，真实决策必须以现行指南、药品说明书、本院检验参考区间与上级医师判断为准。页面访问量由 51.la 统计，站内输入不上传。
+      </div>
+    </section>
+  </div>
+
+  <footer>
+    <div class="foot-in">
+      <span>临床医学 · 临床定量实验室</span>
+      <span>纯静态 · 客户端渲染 · 离线可用</span>
+      <span><a href="./">总览</a> · <a href="clinical.html">临床医学</a> · <a href="skills.html">临床技能</a> · <a href="../">揽月集</a></span>
+    </div>
+  </footer>
+
+  <script src="assets/plot.js?v=4"></script>
+  <script src="assets/lab.js?v=4"></script>
+
+<!-- 访问统计 · 51.la｜moonlight.lxi.be 全站共用同一 id，按页面路径分别计数。断网或 SDK 被拦截时自动跳过，不影响页面功能 -->
+<script charset="UTF-8" id="LA_COLLECT" src="//sdk.51.la/js-sdk-pro.min.js"></script>
+<script>if (window.LA) { LA.init({id:"3RnjPXpMzDqxz0Kt",ck:"3RnjPXpMzDqxz0Kt"}); }</script>
+</body>
+</html>

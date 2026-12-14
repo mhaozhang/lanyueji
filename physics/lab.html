@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>可视化实验室 · 物理（大学板块）</title>
+<meta name="description" content="大学物理可视化实验室：受迫振动与共振、双缝干涉与单缝衍射、点电荷电场线与等势线、麦克斯韦速率分布、无限深方势阱与波函数。全部纯 canvas 本地计算，拖参数即时重绘，离线可用。">
+<meta property="og:title" content="可视化实验室 · 物理（大学板块）">
+<meta property="og:description" content="五件可拖可点的大学物理可视化工具，纯前端、离线可用。">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23120f0b'/%3E%3Ctext x='16' y='22' font-size='18' text-anchor='middle' fill='%23e0a458' font-family='serif'%3E物%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/base.css?v=3">
+</head>
+<body>
+  <div class="topbar">
+    <div class="topbar-in">
+      <a class="brand" href="./">
+        <span class="brand-seal">物</span>
+        <span class="brand-txt"><b>物理</b><small>可视化实验室</small></span>
+      </a>
+      <nav class="topnav">
+        <a class="home" href="./">总览</a>
+        <a href="highschool.html">高中物理</a>
+        <a href="undergrad.html">大学物理</a>
+        <a href="tools.html">交互模拟</a>
+        <a href="lab.html">可视化实验室</a>
+      </nav>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <header class="hero">
+      <p class="hero-eyebrow">板块 02 · 大学工具 · PURE CANVAS</p>
+      <h1>可视化实验室</h1>
+      <p class="hero-sub">思路取自 PhET 交互仿真、Falstad 物理 applet 与 St Andrews QuViS：<strong style="color:var(--teal-2)">不是播放动画，是拖一个参数、图形立刻变</strong>。五件工具全部在浏览器本地计算，站内输入不上传。</p>
+      <div class="hero-stats">
+        <span class="chip"><b>5</b> 件工具</span>
+        <span class="chip"><b>0</b> 外部依赖</span>
+        <span class="chip"><b>纯</b> canvas 绘制</span>
+        <span class="chip"><b>离线</b> 可用</span>
+      </div>
+      <p class="hero-jump"><a href="undergrad.html">回大学板块 ↗</a>　·　<a href="tools.html">高中交互模拟 ↗</a></p>
+    </header>
+
+    <!-- 工具一：受迫振动与共振 -->
+    <div class="tool fade" id="t1">
+      <div class="tool-head"><h3>① 受迫振动与共振</h3><span class="hint">波动与振动 · 拖阻尼与驱动频率</span></div>
+      <p class="desc">高中只学 <code>x = A cos(ωt+φ)</code> 这种无阻尼自由振动。加上阻尼 β 与周期驱动后才有瞬态、稳态与共振：<code>mẍ + 2mβẋ + mω₀²x = F₀cos ωt</code>。上图是稳态振幅随驱动频率的响应曲线，下图是实际的 x−t 波形（含瞬态衰减）。</p>
+      <div class="controls">
+        <div class="ctl" style="min-width:250px;flex:1"><label>阻尼 β / ω₀ = <span class="val" id="rf-bv">0.15</span></label><input type="range" id="rf-beta" min="2" max="120" step="1" value="15"></div>
+        <div class="ctl" style="min-width:250px;flex:1"><label>驱动频率 ω / ω₀ = <span class="val" id="rf-wv">1.00</span></label><input type="range" id="rf-w" min="20" max="220" step="1" value="100"></div>
+      </div>
+      <div class="canvas-box"><canvas id="rf-canvas"></canvas></div>
+      <div class="canvas-box"><canvas id="rf-wave"></canvas></div>
+      <div class="out" id="rf-out"></div>
+    </div>
+
+    <!-- 工具二：双缝干涉与单缝衍射 -->
+    <div class="tool fade" id="t2">
+      <div class="tool-head"><h3>② 双缝干涉与单缝衍射</h3><span class="hint">波动光学 · 波长 / 缝距 / 缝宽</span></div>
+      <p class="desc">双缝干涉因子 <code>cos²(πd sinθ/λ)</code> 与单缝衍射包络 <code>(sin α/α)²</code> 相乘，才是屏上真实的强度分布。曲线下方的色带是屏上看到的明暗条纹。把缝宽调大，会看到高级次条纹被包络「吃掉」而缺级。</p>
+      <div class="controls">
+        <div class="ctl" style="min-width:220px;flex:1"><label>波长 λ = <span class="val" id="sl-lamv">550</span> nm</label><input type="range" id="sl-lam" min="380" max="750" step="10" value="550"></div>
+        <div class="ctl" style="min-width:220px;flex:1"><label>缝距 d = <span class="val" id="sl-dv">0.30</span> mm</label><input type="range" id="sl-d" min="10" max="100" step="1" value="30"></div>
+        <div class="ctl" style="min-width:220px;flex:1"><label>缝宽 a = <span class="val" id="sl-av">0.08</span> mm</label><input type="range" id="sl-a" min="2" max="24" step="1" value="8"></div>
+      </div>
+      <div class="canvas-box"><canvas id="sl-canvas"></canvas></div>
+      <div class="out" id="sl-out"></div>
+    </div>
+
+    <!-- 工具三：点电荷电场线与等势线 -->
+    <div class="tool fade" id="t3">
+      <div class="tool-head"><h3>③ 点电荷的电场线与等势线</h3><span class="hint">电磁学 · 改两个电荷量与场线密度</span></div>
+      <p class="desc">左电荷固定在 x=−1、右电荷在 x=+1。亮线是沿 <code>E = Σ kq r̂/r²</code> 数值积分出来的电场线，暗色闭合曲线是电势 <code>φ = Σ kq/r</code> 的等值线。两者处处正交；同号电荷之间会出现场强为零的中性点，异号电荷的场线则从正电荷终止于负电荷。</p>
+      <div class="controls">
+        <div class="ctl"><label>左电荷 q₁ = <span class="val" id="ef-q1v">+2</span></label><input type="range" id="ef-q1" min="-3" max="3" step="1" value="2"></div>
+        <div class="ctl"><label>右电荷 q₂ = <span class="val" id="ef-q2v">−1</span></label><input type="range" id="ef-q2" min="-3" max="3" step="1" value="-1"></div>
+        <div class="ctl" style="min-width:200px;flex:1"><label>场线条数 = <span class="val" id="ef-nv">16</span></label><input type="range" id="ef-n" min="8" max="28" step="2" value="16"></div>
+      </div>
+      <div class="canvas-box"><canvas id="ef-canvas"></canvas></div>
+      <div class="out" id="ef-out"></div>
+    </div>
+
+    <!-- 工具四：麦克斯韦速率分布 -->
+    <div class="tool fade" id="t4">
+      <div class="tool-head"><h3>④ 麦克斯韦速率分布</h3><span class="hint">热学与统计物理 · 换气体 / 拉温度</span></div>
+      <p class="desc">气体分子速率并不相同，而是服从 <code>f(v) = 4π(m/2πkT)^{3/2} v² e^{−mv²/2kT}</code>。虚线是当前温度一半时的分布作对比：温度越高，峰越低越宽、整体向高速移动。三条竖线依次是最概然速率 v_p、平均速率 v̄ 与方均根速率 v_rms。</p>
+      <div class="controls">
+        <div class="ctl"><label>气体</label>
+          <select id="mw-gas">
+            <option value="4">氦 He (4 g/mol)</option>
+            <option value="28" selected>氮 N₂ (28 g/mol)</option>
+            <option value="32">氧 O₂ (32 g/mol)</option>
+            <option value="40">氩 Ar (40 g/mol)</option>
+            <option value="44">二氧化碳 CO₂ (44 g/mol)</option>
+          </select>
+        </div>
+        <div class="ctl" style="min-width:260px;flex:1"><label>温度 T = <span class="val" id="mw-tv">300</span> K</label><input type="range" id="mw-T" min="50" max="1200" step="25" value="300"></div>
+      </div>
+      <div class="canvas-box"><canvas id="mw-canvas"></canvas></div>
+      <div class="out" id="mw-out"></div>
+    </div>
+
+    <!-- 工具五：无限深方势阱 -->
+    <div class="tool fade" id="t5">
+      <div class="tool-head"><h3>⑤ 无限深方势阱与波函数</h3><span class="hint">量子力学 · 选能级 / 阱宽 / 粒子</span></div>
+      <p class="desc">阱外势能无穷大，波函数在边界必须为零，于是只有 <code>L = n·λ/2</code> 的驻波能存在——这就是能级量子化。金色曲线是 ψ_n(x)（以该能级为基线画出），下方填充是 |ψ|² 概率密度。注意 n 越大节点越多，且 <code>E_n ∝ n²/L²</code>：阱越窄能级越高。</p>
+      <div class="controls">
+        <div class="ctl" style="min-width:220px;flex:1"><label>能级 n = <span class="val" id="qw-nv">1</span></label><input type="range" id="qw-n" min="1" max="8" step="1" value="1"></div>
+        <div class="ctl" style="min-width:220px;flex:1"><label>阱宽 L = <span class="val" id="qw-lv">1.0</span> nm</label><input type="range" id="qw-L" min="2" max="30" step="1" value="10"></div>
+        <div class="ctl"><label>粒子</label>
+          <select id="qw-mass">
+            <option value="e" selected>电子 mₑ</option>
+            <option value="p">质子 m_p</option>
+          </select>
+        </div>
+      </div>
+      <div class="canvas-box"><canvas id="qw-canvas"></canvas></div>
+      <div class="out" id="qw-out"></div>
+    </div>
+
+    <section class="about">
+      <div class="note">
+        <b>小提示：</b>所有图形都由 canvas 实时绘制，参数一变立即重算；没有预渲染图片，也没有外部脚本。数值积分（场线追踪、波形演化）步长固定，用于建立直觉而非精密求解。<br>
+        这些工具对应的课程在 <a href="undergrad.html#ug-courses" style="color:var(--teal-2);border-bottom:1px solid var(--line)">大学板块的课程详解 ↗</a>；高中阶段的四件模拟在 <a href="tools.html" style="color:var(--teal-2);border-bottom:1px solid var(--line)">交互模拟页 ↗</a>。
+      </div>
+    </section>
+  </div>
+
+  <footer>
+    <div class="foot-in">
+      <span>物理 · 可视化实验室（大学板块）</span>
+      <span><a href="./">总览</a> · <a href="undergrad.html">大学物理</a> · <a href="tools.html">高中交互模拟</a> · <a href="../">揽月集</a></span>
+    </div>
+  </footer>
+
+  <script src="assets/plot.js?v=1"></script>
+  <script src="assets/lab.js?v=1"></script>
+
+<!-- 访问统计 · 51.la｜moonlight.lxi.be 全站共用同一 id，按页面路径分别计数。断网或 SDK 被拦截时自动跳过，不影响页面功能 -->
+<script charset="UTF-8" id="LA_COLLECT" src="//sdk.51.la/js-sdk-pro.min.js"></script>
+<script>if (window.LA) { LA.init({id:"3RnjPXpMzDqxz0Kt",ck:"3RnjPXpMzDqxz0Kt"}); }</script>
+</body>
+</html>

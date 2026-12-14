@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="42 座中国城市旅行档案，支持按大区、玩法、季节与关键词筛选。">
+<meta name="theme-color" content="#f6f2e9">
+<title>城市库 · 行旅中国</title>
+<link rel="stylesheet" href="assets/base.css?v=1">
+</head>
+<body>
+<header class="site-head">
+  <div class="wrap head-in">
+    <div class="brand"><b>行旅中国</b><span>CHINA CITY GUIDE</span></div>
+    <nav class="site-nav">
+        <a href="index.html">首页</a>
+        <a href="cities.html" class="on">城市库</a>
+        <a href="food.html">寻味中国</a>
+        <a href="heritage.html">古迹长廊</a>
+        <a href="routes.html">主题线路</a>
+        <a href="planner.html">行程拼装</a>
+    </nav>
+    <span class="head-note">42 CITIES / 31 PROVINCES</span>
+  </div>
+</header>
+<main class="wrap">
+
+<div class="page-head">
+  <div class="eyebrow">01 / CITY ARCHIVE</div>
+  <h1>城市库</h1>
+  <p class="lead">每座城一页档案：它为什么长成这样、什么时候去最舒服、哪些地方值得走、哪一口值得专程吃、哪些砖石还在。42 座城市覆盖全部 31 个省级行政区（不含港澳台）。</p>
+</div>
+<section class="section" style="padding-top:30px">
+  <div class="filters" id="fBox">
+    <div class="frow"><b>大区</b><div class="fchips" id="fRegion"></div></div>
+    <div class="frow"><b>玩法</b><div class="fchips" id="fTheme"></div></div>
+    <div class="frow"><b>季节</b><div class="fchips" id="fSeason"></div></div>
+    <div class="search-row">
+      <input class="search" id="fSearch" type="search" placeholder="搜城市、别名、景点、菜名或古迹，例如：石窟 / 早茶 / 中轴线">
+      <select id="fSort" aria-label="排序"><option value="default">默认顺序</option><option value="days">按建议天数</option><option value="heritage">按世界遗产数</option></select>
+      <span class="count" id="cityCount"></span>
+    </div>
+  </div>
+</section>
+<section class="section" style="padding-top:24px"><div class="grid g3" id="cityGrid"></div></section>
+<section class="section"><div class="note">「世界遗产」标记依据 2025 年 7 月最新版《中国世界遗产名录》（共 60 项，其中文化遗产 41 项）；部分遗产点属于跨城市系列项目（如大运河、丝绸之路、明清皇家陵寝），按所在城市归入对应条目。</div></section>
+
+</main>
+<footer class="foot">
+  <div class="wrap foot-in">
+    <span>行旅中国 · 中国城市旅行图鉴　|　纯静态页面，站内输入不上传，页面访问量由 51.la 统计</span>
+    <span>内容整理自行旅中国编辑，开放时间、门票与预约请以各景区官方公告为准</span>
+  </div>
+</footer>
+<script src="assets/site.js?v=1"></script>
+<script src="assets/data.js?v=1"></script>
+<script src="assets/cities.js?v=1"></script>
+<script charset="UTF-8" id="LA_COLLECT" src="//sdk.51.la/js-sdk-pro.min.js"></script>
+<script>if (window.LA) { LA.init({id:"3RnjPXpMzDqxz0Kt",ck:"3RnjPXpMzDqxz0Kt"}); }</script>
+</body>
+</html>

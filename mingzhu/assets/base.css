@@ -1,0 +1,413 @@
+/* ==========================================================================
+   章回 · 四大名著 — 共享样式
+   深墨底 + 暖金细线 + 每书一色
+   ========================================================================== */
+
+:root{
+  --ink-0:#0c0a08;
+  --ink-1:#13100c;
+  --ink-2:#191510;
+  --ink-3:#211b14;
+  --line:#3a2f22;
+  --line-soft:#282118;
+  --paper:#e9e0cd;
+  --paper-2:#c8bda9;
+  --paper-3:#8f8574;
+  --gold:#c9a227;
+  --gold-2:#9a7a2c;
+  --gold-wash:rgba(201,162,39,.10);
+
+  --c-sanguo:#7d9db4;
+  --c-shuihu:#be8443;
+  --c-xiyou:#c9a227;
+  --c-honglou:#c07a80;
+
+  --serif:"Songti SC","Source Han Serif SC","Noto Serif CJK SC","STSong","SimSun",Georgia,serif;
+  --sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+}
+
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:
+    radial-gradient(1200px 700px at 50% -18%, rgba(201,162,39,.07), transparent 66%),
+    linear-gradient(180deg,#100d09 0%, #13100c 42%, #0e0c09 100%);
+  background-attachment:fixed;
+  color:var(--paper);
+  font-family:var(--serif);
+  font-size:16.5px;
+  line-height:1.92;
+  -webkit-font-smoothing:antialiased;
+  min-height:100vh;
+  overflow-x:hidden;
+}
+.wrap{max-width:1000px;margin:0 auto;padding:0 24px}
+a{color:inherit;text-decoration:none}
+img,svg{max-width:100%}
+
+/* ---------- 顶部 ---------- */
+.topbar{
+  position:sticky;top:0;z-index:50;
+  background:rgba(16,13,9,.88);
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line-soft);
+}
+.topbar-in{
+  display:flex;align-items:center;gap:22px;
+  height:60px;max-width:1000px;margin:0 auto;padding:0 24px;
+}
+.brand{display:flex;align-items:center;gap:10px;flex:0 0 auto}
+.brand-seal{
+  width:30px;height:30px;flex:0 0 30px;display:grid;place-items:center;
+  border:1px solid var(--gold-2);color:var(--gold);
+  font-size:16px;line-height:1;border-radius:2px;
+  background:rgba(201,162,39,.05);
+}
+.brand-txt{display:flex;flex-direction:column;line-height:1.25}
+.brand-txt b{font-size:16px;letter-spacing:.16em;font-weight:600}
+.brand-txt small{font-family:var(--sans);font-size:10.5px;color:var(--paper-3);letter-spacing:.14em}
+.topnav{display:flex;gap:4px;flex:1;min-width:0;overflow-x:auto;scrollbar-width:none;-ms-overflow-style:none}
+.topnav::-webkit-scrollbar{display:none}
+.topnav a{
+  font-family:var(--sans);font-size:13px;color:var(--paper-2);
+  padding:6px 12px;border-radius:2px;white-space:nowrap;
+  letter-spacing:.06em;transition:.18s;
+}
+.topnav a:hover{color:var(--gold);background:rgba(201,162,39,.07)}
+.topnav a.on{color:var(--gold);background:rgba(201,162,39,.11)}
+.topnav a.home{color:var(--paper-3);padding-left:0}
+.topnav a.home:hover{color:var(--gold);background:none}
+
+/* ---------- 首页 hero ---------- */
+.hero{position:relative;padding:72px 0 56px;overflow:hidden}
+.hero::after{
+  content:"";position:absolute;left:50%;top:0;width:1px;height:100%;
+  background:linear-gradient(180deg,transparent,rgba(201,162,39,.18),transparent);
+  transform:translateX(-50%);pointer-events:none;
+}
+.hero-eyebrow{
+  font-family:var(--sans);font-size:11.5px;letter-spacing:.42em;
+  color:var(--gold-2);text-align:center;margin:0 0 26px;
+}
+.hero h1{
+  margin:0;text-align:center;font-weight:600;
+  font-size:clamp(38px,7.4vw,72px);line-height:1.16;letter-spacing:.12em;
+}
+.hero h1 em{font-style:normal;color:var(--gold)}
+.hero-sub{
+  margin:26px auto 0;max-width:640px;text-align:center;
+  font-size:15px;color:var(--paper-2);line-height:2.05;
+}
+.hero-rule{display:flex;align-items:center;justify-content:center;gap:14px;margin:32px 0 0}
+.hero-rule i{display:block;height:1px;width:72px;background:linear-gradient(90deg,transparent,var(--line))}
+.hero-rule i:last-child{background:linear-gradient(90deg,var(--line),transparent)}
+.hero-rule span{font-size:12px;color:var(--paper-3);letter-spacing:.3em}
+
+/* 四书竖排题名 */
+.four{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin:52px 0 0;border-top:1px solid var(--line-soft);border-bottom:1px solid var(--line-soft)}
+.four a{
+  display:flex;flex-direction:column;align-items:center;gap:12px;
+  padding:26px 10px;border-right:1px solid var(--line-soft);transition:.22s;
+}
+.four a:last-child{border-right:none}
+.four a:hover{background:rgba(201,162,39,.045)}
+.four .v{writing-mode:vertical-rl;font-size:25px;letter-spacing:.1em;line-height:1.05;padding-top:4px}
+.four .y{font-family:var(--sans);font-size:10.5px;color:var(--paper-3);letter-spacing:.16em}
+
+/* ---------- 书卡 ---------- */
+.shelf{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin:56px 0 20px;align-items:stretch;grid-auto-rows:minmax(272px,auto)}
+.bookcard{
+  position:relative;display:grid;grid-template-columns:170px 1fr;gap:0;height:100%;
+  border:1px solid var(--line);background:var(--ink-2);
+  overflow:hidden;transition:.24s;min-height:250px;
+}
+.bookcard:hover{border-color:rgba(201,162,39,.4);transform:translateY(-2px)}
+.bookcard .art{position:relative;overflow:hidden;border-right:1px solid var(--line-soft)}
+.bookcard .art svg{display:block;width:100%;height:100%;filter:brightness(1.45) saturate(1.15)}
+.bookcard .bd{padding:22px 22px 20px;display:flex;flex-direction:column;min-width:0}
+.bookcard .idx{font-family:var(--sans);font-size:10.5px;color:var(--paper-3);letter-spacing:.24em;margin-bottom:8px}
+.bookcard h3{margin:0;font-size:27px;letter-spacing:.14em;font-weight:600;line-height:1.3}
+.bookcard .one{margin:10px 0 0;font-size:13.5px;color:var(--paper-2);line-height:1.95;flex:1}
+.bookcard .meta{
+  display:flex;gap:14px;flex-wrap:wrap;margin-top:14px;padding-top:12px;
+  border-top:1px solid var(--line-soft);
+  font-family:var(--sans);font-size:11.5px;color:var(--paper-3);letter-spacing:.04em;
+}
+.bookcard .meta b{color:var(--gold-2);font-weight:400}
+.bookcard::before{
+  content:"";position:absolute;left:0;top:0;bottom:0;width:2px;
+  background:var(--accent,var(--gold));opacity:.7;
+}
+
+/* ---------- 通用区块 ---------- */
+.sec{padding:58px 0 0}
+.sec-head{display:flex;align-items:flex-end;gap:14px;margin-bottom:26px;padding-bottom:14px;border-bottom:1px solid var(--line-soft)}
+.sec-head .no{
+  font-family:var(--serif);font-size:14px;color:var(--gold);
+  letter-spacing:.06em;padding:3px 8px 4px;
+  border:1px solid rgba(201,162,39,.28);background:rgba(201,162,39,.06);
+  line-height:1.2;flex:0 0 auto;
+}
+.sec-head h2{margin:0;font-size:24px;letter-spacing:.14em;font-weight:600;line-height:1.3}
+.sec-head .en{margin-left:auto;font-family:var(--sans);font-size:10.5px;color:var(--paper-3);letter-spacing:.2em;padding-bottom:5px}
+.sec-intro{font-size:14px;color:var(--paper-2);line-height:2;margin:-10px 0 24px;max-width:760px}
+
+/* ---------- 书页 hero ---------- */
+.bhero{padding:52px 0 0}
+.bhero-grid{display:grid;grid-template-columns:1fr 300px;gap:38px;align-items:center}
+.bhero h1{margin:0;font-size:clamp(34px,6vw,58px);letter-spacing:.16em;line-height:1.25;font-weight:600}
+.bhero .betitle{font-family:var(--sans);font-size:11px;color:var(--paper-3);letter-spacing:.34em;margin:0 0 16px}
+.bhero .tagline{margin:16px 0 0;font-size:15px;color:var(--paper-2);line-height:2.05;max-width:520px}
+.bhero .byline{
+  display:flex;gap:10px;flex-wrap:wrap;margin-top:22px;
+  font-family:var(--sans);font-size:11.5px;color:var(--paper-3);
+}
+.bhero .byline span{padding:4px 11px;border:1px solid var(--line);border-radius:20px}
+.bhero .byline span b{color:var(--paper-2);font-weight:400}
+.bhero-art{position:relative}
+.bhero-art svg{display:block;width:100%;height:auto;filter:brightness(1.25)}
+
+/* ---------- 速览六格 ---------- */
+.facts{
+  display:grid;grid-template-columns:repeat(6,1fr);gap:0;
+  margin:44px 0 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+}
+.fact{padding:16px 14px;border-right:1px solid var(--line-soft)}
+.fact:last-child{border-right:none}
+.fact i{display:block;font-style:normal;font-family:var(--sans);font-size:10.5px;color:var(--paper-3);letter-spacing:.14em;margin-bottom:6px}
+.fact b{display:block;font-size:17px;letter-spacing:.06em;line-height:1.35;font-weight:600}
+.fact span{display:block;font-family:var(--sans);font-size:10.5px;color:var(--paper-3);margin-top:2px}
+
+/* ---------- 故事脉络 ---------- */
+.arc{position:relative;margin-top:6px}
+.arc-item{
+  position:relative;padding:0 0 0 40px;margin-bottom:14px;
+}
+.arc-item::before{
+  content:"";position:absolute;left:11px;top:26px;bottom:-6px;width:1px;
+  background:linear-gradient(180deg,var(--line),var(--line-soft));
+}
+.arc-item:last-child::before{display:none}
+.arc-dot{
+  position:absolute;left:4px;top:14px;width:15px;height:15px;border-radius:50%;
+  border:1px solid var(--gold-2);background:var(--ink-1);
+  display:grid;place-items:center;
+}
+.arc-dot i{width:5px;height:5px;border-radius:50%;background:var(--gold);display:block}
+.arc-box{
+  border:1px solid var(--line-soft);background:var(--ink-2);
+  padding:20px 24px 18px;transition:.2s;
+}
+.arc-item:hover .arc-box{border-color:rgba(201,162,39,.28)}
+.arc-hd{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:8px}
+.arc-hd h3{margin:0;font-size:19px;letter-spacing:.1em;font-weight:600}
+.arc-hd .ch{
+  font-family:var(--sans);font-size:11.5px;color:var(--gold-2);
+  letter-spacing:.08em;border:1px solid rgba(201,162,39,.3);padding:1px 8px;border-radius:2px;
+}
+.arc-box p{margin:0 0 12px;font-size:14.5px;color:var(--paper-2);line-height:2.02}
+.arc-ev{display:flex;flex-wrap:wrap;gap:7px;margin-top:4px}
+.arc-ev span{
+  font-family:var(--sans);font-size:11.5px;color:var(--paper-3);
+  padding:3px 10px;border-radius:2px;background:rgba(255,255,255,.028);
+  border:1px solid var(--line-soft);
+}
+
+/* ---------- 人物结构 ---------- */
+.camp{margin-bottom:22px}
+.camp-hd{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.camp-hd .bar{width:2px;height:17px;background:var(--accent,var(--gold))}
+.camp-hd h3{margin:0;font-size:17px;letter-spacing:.14em;font-weight:600}
+.camp-hd em{font-style:normal;font-family:var(--sans);font-size:11px;color:var(--paper-3);letter-spacing:.06em}
+.people{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.p{
+  border:1px solid var(--line-soft);background:var(--ink-2);
+  padding:11px 13px;cursor:pointer;transition:.18s;position:relative;
+}
+.p:hover{border-color:rgba(201,162,39,.34);background:var(--ink-3)}
+.p b{display:block;font-size:15px;letter-spacing:.06em;font-weight:600;line-height:1.5}
+.p span{display:block;font-family:var(--sans);font-size:11px;color:var(--paper-3);margin-top:3px;line-height:1.5}
+.p .tagline{
+  display:none;font-family:var(--sans);font-size:11.5px;color:var(--paper-2);
+  margin-top:7px;padding-top:7px;border-top:1px dashed var(--line);
+  line-height:1.75;
+}
+.p.open .tagline{display:block}
+.p.open{border-color:rgba(201,162,39,.42)}
+.p.core::after{
+  content:"";position:absolute;right:9px;top:9px;width:6px;height:6px;border-radius:50%;
+  background:var(--accent,var(--gold));box-shadow:0 0 0 3px rgba(201,162,39,.13);
+}
+.people-tip{
+  font-family:var(--sans);font-size:11.5px;color:var(--paper-3);
+  margin:0 0 16px;display:flex;align-items:center;gap:7px;
+}
+.people-tip::before{content:"";width:5px;height:5px;border:1px solid var(--gold-2);transform:rotate(45deg)}
+
+/* ---------- 名场面 ---------- */
+.scenes{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.scene{
+  border:1px solid var(--line-soft);background:var(--ink-2);
+  overflow:hidden;transition:.22s;
+}
+.scene:hover{border-color:rgba(201,162,39,.34);transform:translateY(-2px)}
+.scene .pic{position:relative;aspect-ratio:4/3;background:#0a0806;overflow:hidden}
+.scene .pic svg{display:block;width:100%;height:100%;filter:brightness(1.3)}
+.scene .cap{padding:11px 13px 13px}
+.scene .cap b{display:block;font-size:14.5px;letter-spacing:.08em;font-weight:600;line-height:1.5}
+.scene .cap span{display:block;font-family:var(--sans);font-size:11px;color:var(--paper-3);margin-top:3px;line-height:1.6}
+
+/* ---------- 改编谱系 ---------- */
+.adapt{display:flex;flex-direction:column;gap:14px}
+.ver{
+  display:grid;grid-template-columns:104px 1fr;gap:0;
+  border:1px solid var(--line-soft);background:var(--ink-2);
+}
+.ver .yr{
+  padding:18px 14px;border-right:1px solid var(--line-soft);
+  display:flex;flex-direction:column;justify-content:center;align-items:center;
+  background:rgba(201,162,39,.025);
+}
+.ver .yr b{font-size:22px;font-weight:600;letter-spacing:.02em;line-height:1.2}
+.ver .yr span{font-family:var(--sans);font-size:10.5px;color:var(--paper-3);letter-spacing:.1em;margin-top:3px}
+.ver .bd{padding:17px 22px 18px;min-width:0}
+.ver .bd h4{margin:0 0 7px;font-size:16.5px;letter-spacing:.08em;font-weight:600}
+.ver .bd h4 em{
+  font-style:normal;font-family:var(--sans);font-size:11px;
+  color:var(--paper-3);margin-left:8px;letter-spacing:.04em;
+}
+.ver .bd p{margin:0;font-size:13.5px;color:var(--paper-2);line-height:1.95}
+.ver .bd .k{
+  display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;
+}
+.ver .bd .k span{
+  font-family:var(--sans);font-size:11px;color:var(--paper-3);
+  padding:2px 9px;border:1px solid var(--line-soft);border-radius:20px;
+}
+.ver .bd .still{
+  margin:14px 0 2px;border:1px solid var(--line-soft);
+  background:var(--ink-2);overflow:hidden;border-radius:4px;
+}
+.ver .bd .still img{display:block;width:100%;height:auto}
+.ver .bd .still figcaption{
+  display:block;padding:9px 13px;font-family:var(--sans);
+  font-size:11.5px;color:var(--paper-3);line-height:1.7;
+  border-top:1px solid var(--line-soft);
+}
+.ver .bd .still figcaption b{color:var(--gold);font-weight:600}
+
+/* ---------- 选角对照表 ---------- */
+.cast-table{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:4px}
+.cast-table th,.cast-table td{
+  border-bottom:1px solid var(--line-soft);padding:11px 12px;text-align:left;vertical-align:top;
+}
+.cast-table thead th{
+  font-family:var(--sans);font-size:11px;color:var(--paper-3);
+  letter-spacing:.12em;font-weight:400;border-bottom:1px solid var(--line);
+}
+.cast-table tbody tr:hover{background:rgba(201,162,39,.035)}
+.cast-table td:first-child,.cast-table th:first-child{font-size:14.5px;letter-spacing:.06em;white-space:nowrap;width:24%}
+.cast-table td.actor{font-family:var(--sans);font-size:12.5px;color:var(--paper-2)}
+.cast-table td.actor.na{color:var(--paper-3)}
+
+/* ---------- 二级小标题 ---------- */
+.sub-h{
+  margin:40px 0 6px;font-size:20px;letter-spacing:.14em;font-weight:600;
+  padding-bottom:11px;border-bottom:1px solid var(--line-soft);
+}
+@media (max-width:760px){ .sub-h{font-size:18px;margin-top:32px} }
+
+/* ---------- 说明块 ---------- */
+.note{
+  border-left:2px solid var(--gold-2);background:rgba(201,162,39,.045);
+  padding:15px 20px;font-size:13px;color:var(--paper-2);line-height:1.95;margin-top:22px;
+}
+.note b{color:var(--gold);font-weight:600}
+
+/* ---------- 页脚 ---------- */
+footer{
+  margin-top:78px;border-top:1px solid var(--line-soft);
+  padding:32px 0 44px;
+}
+.foot-in{
+  max-width:1000px;margin:0 auto;padding:0 24px;
+  display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;
+  font-family:var(--sans);font-size:11.5px;color:var(--paper-3);line-height:1.9;
+}
+.foot-in a{color:var(--paper-2);border-bottom:1px solid var(--line)}
+.foot-in a:hover{color:var(--gold);border-color:var(--gold-2)}
+
+/* ---------- 上一本 / 下一本 ---------- */
+.pager{
+  display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:56px;
+  padding-top:26px;border-top:1px solid var(--line-soft);
+}
+.pager a{
+  display:flex;flex-direction:column;gap:5px;padding:16px 20px;
+  border:1px solid var(--line-soft);background:var(--ink-2);transition:.2s;
+}
+.pager a:hover{border-color:rgba(201,162,39,.34);background:var(--ink-3)}
+.pager a.next{text-align:right;align-items:flex-end}
+.pager .k{font-family:var(--sans);font-size:10.5px;color:var(--paper-3);letter-spacing:.14em}
+.pager .t{font-size:17px;letter-spacing:.12em}
+
+/* ---------- 动效 ---------- */
+@media (prefers-reduced-motion:no-preference){
+  .js-anim .fade{opacity:0;transform:translateY(10px);transition:opacity .55s ease,transform .55s ease}
+  .js-anim .fade.in{opacity:1;transform:none}
+}
+
+/* ---------- 响应式 ---------- */
+@media (max-width:980px){
+  .facts{grid-template-columns:repeat(3,1fr)}
+  .fact:nth-child(3n){border-right:none}
+  .fact:nth-child(-n+3){border-bottom:1px solid var(--line-soft)}
+  .scenes{grid-template-columns:repeat(2,1fr)}
+  .bhero-grid{grid-template-columns:1fr 240px;gap:26px}
+}
+@media (max-width:860px){
+  .shelf{grid-template-columns:1fr}
+  .bhero-grid{grid-template-columns:1fr;gap:26px}
+  .bhero-art{max-width:300px;margin:0 auto}
+}
+@media (max-width:760px){
+  body{font-size:16px;line-height:1.88}
+  .wrap{padding:0 18px}
+  .topbar-in{padding:0 18px;gap:14px;height:auto;flex-wrap:wrap;padding-top:9px;padding-bottom:8px}
+  .brand{flex:1}
+  .topnav{order:2;flex:0 0 100%;gap:0;padding:2px 0 3px}
+  .topnav a{padding:5px 10px;font-size:12.5px}
+  .hero{padding:48px 0 38px}
+  .hero-sub{font-size:14px}
+  .four{grid-template-columns:repeat(4,1fr);margin-top:38px}
+  .four .v{font-size:19px;letter-spacing:.1em}
+  .four .y{font-size:9px;letter-spacing:.06em}
+  .bookcard{grid-template-columns:1fr;min-height:0}
+  .bookcard .art{border-right:none;border-bottom:1px solid var(--line-soft);height:140px}
+  .bookcard .art svg{height:140px}
+  .sec{padding:44px 0 0}
+  .sec-head h2{font-size:20px}
+  .sec-head .en{display:none}
+  .bhero{padding:34px 0 0}
+  .facts{grid-template-columns:repeat(2,1fr);margin-top:32px}
+  .fact{border-right:1px solid var(--line-soft)!important;border-bottom:1px solid var(--line-soft)}
+  .fact:nth-child(2n){border-right:none!important}
+  .arc-item{padding-left:28px}
+  .arc-box{padding:16px 16px 14px}
+  .arc-hd h3{font-size:17px}
+  .people{grid-template-columns:repeat(2,1fr)}
+  .scenes{grid-template-columns:repeat(2,1fr);gap:10px}
+  .ver{grid-template-columns:1fr}
+  .ver .yr{flex-direction:row;gap:8px;align-items:baseline;padding:10px 16px;border-right:none;border-bottom:1px solid var(--line-soft)}
+  .ver .yr b{font-size:17px}
+  .cast-table{font-size:12.5px}
+  .cast-table th,.cast-table td{padding:9px 8px}
+  .pager{grid-template-columns:1fr}
+  .pager a.next{text-align:left;align-items:flex-start}
+  .foot-in{flex-direction:column;gap:14px}
+}
+@media (max-width:340px){
+  .people{grid-template-columns:1fr}
+  .four .v{font-size:17px;letter-spacing:.06em}
+}

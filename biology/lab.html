@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>可视化实验室 · 生物（大学板块）</title>
+<meta name="description" content="大学生物可视化实验室：米氏动力学与抑制、Lotka–Volterra 捕食者-猎物相平面、Hardy–Weinberg 与自然选择、FitzHugh–Nagumo 动作电位、遗传连锁 Haldane 图距与 LOD 分析。全部纯 canvas 本地计算，拖参数即时重绘，离线可用。">
+<meta property="og:title" content="可视化实验室 · 生物（大学板块）">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230e1a14'/%3E%3Ctext x='16' y='22' font-size='18' text-anchor='middle' fill='%236fbf8b' font-family='serif'%3E生%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/base.css?v=3">
+</head>
+<body>
+  <div class="topbar">
+    <div class="topbar-in">
+      <a class="brand" href="./">
+        <span class="brand-seal">生</span>
+        <span class="brand-txt"><b>生物</b><small>可视化实验室</small></span>
+      </a>
+      <nav class="topnav">
+        <a class="home" href="./">总览</a>
+        <a href="highschool.html">高中生物</a>
+        <a href="undergrad.html">大学生物</a>
+        <a href="tools.html">交互模拟</a>
+        <a href="lab.html">可视化实验室</a>
+      </nav>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <header class="hero">
+      <p class="hero-eyebrow">板块 02 · 大学工具 · PURE CANVAS</p>
+      <h1>可视化实验室</h1>
+      <p class="hero-sub">思路取自 PhET 生物仿真、HHMI BioInteractive 的 Data Point 与 Learn.Genetics 虚拟实验：<strong style="color:var(--teal-2)">不是播放动画，是拖一个参数、曲线立刻变</strong>。五件工具全部在浏览器本地计算，站内输入不上传。</p>
+      <div class="hero-stats">
+        <span class="chip"><b>5</b> 件工具</span>
+        <span class="chip"><b>0</b> 外部依赖</span>
+        <span class="chip"><b>纯</b> canvas 绘制</span>
+        <span class="chip"><b>离线</b> 可用</span>
+      </div>
+      <p class="hero-jump"><a href="undergrad.html">回大学板块 ↗</a>　·　<a href="tools.html">高中交互模拟 ↗</a></p>
+    </header>
+
+    <!-- 工具一 -->
+    <div class="tool fade" id="t1">
+      <div class="tool-head"><h3>① 米氏动力学与抑制类型</h3><span class="hint">生化 · v–[S] 与 Lineweaver–Burk</span></div>
+      <p class="desc"><code>v = V_max[S]/(K_m + [S])</code>。竞争性抑制抬高表观 K_m 而 V_max 不变；非竞争性抑制压低 V_max 而 K_m 不变；反竞争性抑制两者同比例下降。双倒数图 <code>1/v = (K_m/V_max)(1/[S]) + 1/V_max</code> 把三种类型变成直线族的不同旋转方式。</p>
+      <div class="controls">
+        <div class="ctl" style="min-width:210px;flex:1"><label>V_max = <span class="val" id="mm-vv">100</span></label><input type="range" id="mm-vmax" min="20" max="200" step="5" value="100"></div>
+        <div class="ctl" style="min-width:210px;flex:1"><label>K_m = <span class="val" id="mm-kv">15</span> mmol/L</label><input type="range" id="mm-km" min="2" max="60" step="1" value="15"></div>
+        <div class="ctl" style="min-width:210px;flex:1"><label>[I]/Kᵢ = <span class="val" id="mm-iv">2.0</span></label><input type="range" id="mm-I" min="0" max="60" step="1" value="20"></div>
+        <div class="ctl"><label>抑制类型</label>
+          <select id="mm-kind">
+            <option value="comp">竞争性抑制</option>
+            <option value="noncomp">非竞争性抑制</option>
+            <option value="uncomp">反竞争性抑制</option>
+            <option value="none">无抑制（对照）</option>
+          </select>
+        </div>
+      </div>
+      <div class="canvas-box"><canvas id="mm-curve"></canvas></div>
+      <div class="canvas-box"><canvas id="mm-lb"></canvas></div>
+      <div class="out" id="mm-out"></div>
+    </div>
+
+    <!-- 工具二 -->
+    <div class="tool fade" id="t2">
+      <div class="tool-head"><h3>② Lotka–Volterra 捕食者—猎物</h3><span class="hint">生态 · 时间序列与相平面</span></div>
+      <p class="desc">猎物 <code>dx/dt = αx − βxy</code>、捕食者 <code>dy/dt = δxy − γy</code>。用四阶 Runge–Kutta 固定步长积分，左图是两条错相位的周期曲线，右图是 x–y 相平面上的闭合轨线；非零平衡点 <code>(γ/δ, α/β)</code> 用十字标出。</p>
+      <div class="controls">
+        <div class="ctl" style="min-width:200px;flex:1"><label>α（猎物出生）= <span class="val" id="lv-av">1.00</span></label><input type="range" id="lv-alpha" min="20" max="200" step="5" value="100"></div>
+        <div class="ctl" style="min-width:200px;flex:1"><label>β（捕食系数）= <span class="val" id="lv-bv">0.050</span></label><input type="range" id="lv-beta" min="10" max="150" step="5" value="50"></div>
+        <div class="ctl" style="min-width:200px;flex:1"><label>δ（转化效率）= <span class="val" id="lv-dv">0.020</span></label><input type="range" id="lv-delta" min="5" max="80" step="1" value="20"></div>
+        <div class="ctl" style="min-width:200px;flex:1"><label>γ（捕食者死亡）= <span class="val" id="lv-gv">0.60</span></label><input type="range" id="lv-gamma" min="20" max="150" step="5" value="60"></div>
+        <div class="ctl" style="min-width:190px;flex:1"><label>初始猎物 x₀ = <span class="val" id="lv-xv">30</span></label><input type="range" id="lv-x0" min="5" max="80" step="1" value="30"></div>
+        <div class="ctl" style="min-width:190px;flex:1"><label>初始捕食者 y₀ = <span class="val" id="lv-yv">10</span></label><input type="range" id="lv-y0" min="2" max="40" step="1" value="10"></div>
+      </div>
+      <div class="canvas-box"><canvas id="lv-time"></canvas></div>
+      <div class="canvas-box"><canvas id="lv-phase"></canvas></div>
+      <div class="out" id="lv-out"></div>
+    </div>
+
+    <!-- 工具三 -->
+    <div class="tool fade" id="t3">
+      <div class="tool-head"><h3>③ Hardy–Weinberg 与自然选择</h3><span class="hint">群体遗传 · 等位基因频率迭代</span></div>
+      <p class="desc">设三种基因型适合度 <code>w₁₁ = 1</code>、<code>w₁₂ = 1 − h·s</code>、<code>w₂₂ = 1 − s</code>，则下一代 <code>p′ = (p²w₁₁ + pqw₁₂)/w̄</code>。左图是 HW 平衡下三种基因型频率随 p 的三条曲线，右图是从不同初值出发的 p–世代收敛轨迹。</p>
+      <div class="controls">
+        <div class="ctl" style="min-width:210px;flex:1"><label>初始频率 p₀ = <span class="val" id="hw-pv">0.30</span></label><input type="range" id="hw-p" min="5" max="95" step="1" value="30"></div>
+        <div class="ctl" style="min-width:210px;flex:1"><label>选择系数 s = <span class="val" id="hw-sv">0.40</span></label><input type="range" id="hw-s" min="0" max="95" step="1" value="40"></div>
+        <div class="ctl" style="min-width:210px;flex:1"><label>显性度 h = <span class="val" id="hw-hv">0.50</span></label><input type="range" id="hw-h" min="0" max="100" step="5" value="50"></div>
+        <div class="ctl" style="min-width:210px;flex:1"><label>迭代世代数 = <span class="val" id="hw-gv">60</span></label><input type="range" id="hw-gen" min="10" max="200" step="5" value="60"></div>
+      </div>
+      <div class="canvas-box"><canvas id="hw-geno"></canvas></div>
+      <div class="canvas-box"><canvas id="hw-evo"></canvas></div>
+      <div class="out" id="hw-out"></div>
+    </div>
+
+    <!-- 工具四 -->
+    <div class="tool fade" id="t4">
+      <div class="tool-head"><h3>④ 神经动作电位 · FitzHugh–Nagumo</h3><span class="hint">生理 · 锋电位与相平面零倾线</span></div>
+      <p class="desc">Hodgkin–Huxley 的二维降阶模型：<code>dv/dt = v − v³/3 − w + I</code>、<code>dw/dt = (v + a − b·w)/τ</code>。v 是膜电位、w 是恢复变量。刺激电流 I 超过阈值后系统进入极限环，产生周期发放；右图叠加 v 零倾线（三次曲线）与 w 零倾线。</p>
+      <div class="controls">
+        <div class="ctl" style="min-width:210px;flex:1"><label>刺激电流 I = <span class="val" id="fn-iv">0.60</span></label><input type="range" id="fn-I" min="0" max="150" step="2" value="60"></div>
+        <div class="ctl" style="min-width:210px;flex:1"><label>参数 a = <span class="val" id="fn-av">0.70</span></label><input type="range" id="fn-a" min="40" max="95" step="1" value="70"></div>
+        <div class="ctl" style="min-width:210px;flex:1"><label>参数 b = <span class="val" id="fn-bv">0.80</span></label><input type="range" id="fn-b" min="50" max="120" step="2" value="80"></div>
+        <div class="ctl" style="min-width:210px;flex:1"><label>时间常数 τ = <span class="val" id="fn-tv">12.5</span></label><input type="range" id="fn-tau" min="50" max="250" step="5" value="125"></div>
+      </div>
+      <div class="canvas-box"><canvas id="fn-vt"></canvas></div>
+      <div class="canvas-box"><canvas id="fn-phase"></canvas></div>
+      <div class="out" id="fn-out"></div>
+    </div>
+
+    <!-- 工具五 -->
+    <div class="tool fade" id="t5">
+      <div class="tool-head"><h3>⑤ 遗传连锁：Haldane 图距与 LOD</h3><span class="hint">遗传作图 · 重组率与连锁证据</span></div>
+      <p class="desc">Haldane 映射函数 <code>r = (1 − e^(−2d))/2</code> 把图距 d（Morgan）换算成重组率，说明为什么远位点最多只到 0.5。按真实 r 做一次固定种子的抽样得到重组数 m，再画 <code>LOD(θ) = log₁₀[L(θ)/L(0.5)]</code>，峰值在 θ̂ = m/n；LOD > 3 通常作为连锁成立的判据。</p>
+      <div class="controls">
+        <div class="ctl" style="min-width:230px;flex:1"><label>真实图距 d = <span class="val" id="lk-dv">20</span> cM</label><input type="range" id="lk-d" min="1" max="100" step="1" value="20"></div>
+        <div class="ctl" style="min-width:230px;flex:1"><label>减数分裂样本数 n = <span class="val" id="lk-nv">200</span></label><input type="range" id="lk-n" min="50" max="600" step="10" value="200"></div>
+      </div>
+      <div class="canvas-box"><canvas id="lk-map"></canvas></div>
+      <div class="canvas-box"><canvas id="lk-lod"></canvas></div>
+      <div class="out" id="lk-out"></div>
+    </div>
+
+    <section class="about">
+      <div class="note">
+        <b>小提示：</b>所有图形都由 canvas 实时绘制，参数一变立即重算；没有预渲染图片，也没有外部脚本。LV 方程与 FHN 方程用固定步长四阶 Runge–Kutta 数值积分，LOD 抽样用固定种子的伪随机数，均用于建立直觉而非精密求解；模型参数取教学常用值，精确数据请查教材或原始文献。<br>
+        高中阶段的定性版本在 <a href="tools.html" style="color:var(--teal-2);border-bottom:1px solid var(--line)">交互模拟 ↗</a>；对应的课程在 <a href="undergrad.html#ug-courses" style="color:var(--teal-2);border-bottom:1px solid var(--line)">大学板块课程详解 ↗</a>。
+      </div>
+    </section>
+  </div>
+
+  <footer>
+    <div class="foot-in">
+      <span>生物 · 可视化实验室（大学板块）</span>
+      <span><a href="./">总览</a> · <a href="undergrad.html#ug-courses">课程详解</a> · <a href="tools.html">交互模拟</a> · <a href="../">揽月集</a></span>
+    </div>
+  </footer>
+
+  <script src="assets/plot.js?v=1"></script>
+  <script src="assets/lab.js?v=1"></script>
+
+<!-- 访问统计 · 51.la｜moonlight.lxi.be 全站共用同一 id，按页面路径分别计数。断网或 SDK 被拦截时自动跳过，不影响页面功能 -->
+<script charset="UTF-8" id="LA_COLLECT" src="//sdk.51.la/js-sdk-pro.min.js"></script>
+<script>if (window.LA) { LA.init({id:"3RnjPXpMzDqxz0Kt",ck:"3RnjPXpMzDqxz0Kt"}); }</script>
+</body>
+</html>

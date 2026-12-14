@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="按大区、玩法与季节整理的 42 座中国城市旅行图鉴：好玩去处、代表美食与历史古迹。">
+<meta name="theme-color" content="#f6f2e9">
+<title>中国城市旅行图鉴 · 行旅中国</title>
+<link rel="stylesheet" href="assets/base.css?v=1">
+</head>
+<body>
+<header class="site-head">
+  <div class="wrap head-in">
+    <div class="brand"><b>行旅中国</b><span>CHINA CITY GUIDE</span></div>
+    <nav class="site-nav">
+        <a href="index.html" class="on">首页</a>
+        <a href="cities.html">城市库</a>
+        <a href="food.html">寻味中国</a>
+        <a href="heritage.html">古迹长廊</a>
+        <a href="routes.html">主题线路</a>
+        <a href="planner.html">行程拼装</a>
+    </nav>
+    <span class="head-note">42 CITIES / 31 PROVINCES</span>
+  </div>
+</header>
+<main class="wrap">
+
+<section class="hero">
+  <svg class="hero-art" viewBox="0 0 520 260" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 260 L80 140 L150 196 L240 70 L320 160 L400 96 L520 210 L520 260Z" fill="#2f756c" opacity=".22"/>
+    <path d="M0 260 L110 190 L210 220 L310 150 L420 200 L520 168 L520 260Z" fill="#b8402f" opacity=".16"/>
+    <circle cx="418" cy="58" r="34" fill="#b98b3e" opacity=".28"/>
+  </svg>
+  <div class="eyebrow">A FIELD GUIDE TO CHINESE CITIES · 2026</div>
+  <h1>一座城，<em>三种看法</em></h1>
+  <p class="lead">好玩的去处、值得专程去吃的一口、以及能读出朝代的那些砖石。我们把 42 座城市摊开，按大区、玩法、季节重新排了一遍——不打卡、不赶路，先看懂一座城，再决定去不去。</p>
+  <div class="hero-tags"><span>42 座城市</span><span>31 个省级行政区</span><span>6 条主题线路</span><span>47 处世界遗产标记</span><span>纯静态 · 离线可用</span></div>
+  <div class="stat-row" id="heroStat"></div>
+</section>
+
+<section class="section">
+  <div class="section-head"><div class="label"><span class="bar"></span><div><h2>精选目的地</h2><small>六种完全不同的中国城市气质</small></div></div>
+    <a class="btn ghost small" href="cities.html">查看全部 42 城 →</a></div>
+  <div class="grid g3" id="pickGrid"></div>
+</section>
+
+<section class="section">
+  <div class="section-head"><div class="label"><span class="bar"></span><div><h2>按玩法找城市</h2><small>点一个主题，直接筛出对味的那几座城</small></div></div></div>
+  <div class="grid g4" id="themeGrid"></div>
+</section>
+
+<section class="section">
+  <div class="section-head"><div class="label"><span class="bar"></span><div><h2>什么时候出发</h2><small>季节是选择目的地时最容易被忽略的变量</small></div></div></div>
+  <div class="grid g4" id="seasonGrid"></div>
+</section>
+
+<section class="section">
+  <div class="section-head"><div class="label"><span class="bar"></span><div><h2>三个入口，一座资料库</h2><small>内容都从城市档案里派生，不重复维护</small></div></div></div>
+  <div class="grid g3">
+    <a class="entry-tile fade" href="cities.html"><span class="num">01 / CITIES</span><h3>城市库</h3>
+      <p>42 座城市档案：别称、沿革、最佳季节、好玩去处、代表风味、历史古迹与出行贴士，可按大区、玩法、季节和关键词筛。</p><span class="go">进入城市库 →</span></a>
+    <a class="entry-tile fade" href="food.html"><span class="num">02 / FOOD</span><h3>寻味中国</h3>
+      <p>168 道风味按菜系、类别和大区索引，八大菜系的风味口径单列，国家级非遗美食单独标记。</p><span class="go">开始寻味 →</span></a>
+    <a class="entry-tile fade" href="heritage.html"><span class="num">03 / HERITAGE</span><h3>古迹长廊</h3>
+      <p>168 处古迹按朝代归组，世界遗产逐条标记，可只看石窟、只看城墙，或只看列入《世界遗产名录》的那些。</p><span class="go">走进长廊 →</span></a>
+  </div>
+</section>
+
+<section class="section">
+  <div class="section-head"><div class="label"><span class="bar"></span><div><h2>素材与口径</h2><small>词条依照下列公开资料整理，不引入实时票价与营业时间</small></div></div></div>
+  <div class="card pad"><div id="sourceList"></div>
+    <div class="note" style="margin-top:18px">本站是旅行读物，不是预订工具：开放时间、门票、预约方式与交通时刻会变动，出行前请以景区与当地文旅部门最新公告为准。页面不含地图，按大区与城市分组浏览；所有城市插画由站内 SVG 现场生成，不加载外部图片，断网也能完整阅读。</div>
+  </div>
+</section>
+
+</main>
+<footer class="foot">
+  <div class="wrap foot-in">
+    <span>行旅中国 · 中国城市旅行图鉴　|　纯静态页面，站内输入不上传，页面访问量由 51.la 统计</span>
+    <span>内容整理自行旅中国编辑，开放时间、门票与预约请以各景区官方公告为准</span>
+  </div>
+</footer>
+<script src="assets/site.js?v=1"></script>
+<script src="assets/data.js?v=1"></script>
+<script src="assets/home.js?v=1"></script>
+<script charset="UTF-8" id="LA_COLLECT" src="//sdk.51.la/js-sdk-pro.min.js"></script>
+<script>if (window.LA) { LA.init({id:"3RnjPXpMzDqxz0Kt",ck:"3RnjPXpMzDqxz0Kt"}); }</script>
+</body>
+</html>

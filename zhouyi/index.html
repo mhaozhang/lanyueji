@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>易 · 一卦 | 周易起卦 · 黄历 · 八字 · 风水 · 相术</title>
+<meta name="description" content="铜钱摇卦、数字起卦、时间起卦，卦象由代码真实计算；附每日黄历宜忌、十二生肖运势、八字四柱排盘、八宅风水与手相面相图解。娱乐与传统文化体验。">
+<link rel="stylesheet" href="styles.css?v=3">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="#top">
+      <span class="brand-seal">易</span>
+      <span class="brand-text"><strong>一卦</strong><small>周易 · 黄历 · 命理 · 相术</small></span>
+    </a>
+    <nav>
+      <a href="#divine">起卦</a>
+      <a href="#almanac">黄历</a>
+      <a href="#daily">运势</a>
+      <a href="#bazi">八字</a>
+      <a href="#fengshui">风水</a>
+      <a href="#physiognomy">相术</a>
+      <a href="#learn">易经</a>
+      <a href="#atlas">卦典</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero wrap" id="top">
+    <div class="hero-mark">☰ ☷</div>
+    <p class="eyebrow">一阴一阳之谓道</p>
+    <h1>静心一问，<em>起一卦</em></h1>
+    <p class="hero-desc">卦象由代码真实计算，解读取自《周易》卦辞与历代义理。另有每日黄历、生肖运势、八字排盘、八宅风水与手相面相图解。<br>不谈命定，只谈时机与分寸——路怎么走，方向盘始终在你手里。</p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="#divine">开始起卦</a>
+      <a class="btn btn-ghost" href="#almanac">看今日黄历</a>
+      <a class="btn btn-ghost" href="#learn">先懂一点易经</a>
+    </div>
+    <p class="disclaimer">本站为娱乐与传统文化体验，不构成任何决策依据。</p>
+  </section>
+
+  <!-- ============ 起卦 ============ -->
+  <section class="section wrap" id="divine">
+    <div class="section-head">
+      <span class="idx">壹</span>
+      <div><h2>起一卦</h2><p>先说清所问之事，再选一种起卦方式。卦象由代码算出，不会凭空编造。</p></div>
+    </div>
+
+    <div class="divine-grid">
+      <div class="panel">
+        <h3>问事与起卦</h3>
+        <label class="field-label" for="question">所问何事（可留空）</label>
+        <input id="question" class="text-input" type="text" maxlength="60" placeholder="例如：这次合作能不能顺利推进？">
+
+        <span class="field-label">问事方向</span>
+        <div class="chips" id="direction-chips">
+          <button class="chip active" data-dir="general">综合运势</button>
+          <button class="chip" data-dir="career">事业</button>
+          <button class="chip" data-dir="love">感情</button>
+          <button class="chip" data-dir="wealth">财运</button>
+          <button class="chip" data-dir="study">学业</button>
+          <button class="chip" data-dir="travel">出行</button>
+        </div>
+
+        <span class="field-label">起卦方式</span>
+        <div class="tabs" id="method-tabs">
+          <button class="active" data-method="coin">铜钱摇卦</button>
+          <button data-method="number">数字起卦</button>
+          <button data-method="time">时间起卦</button>
+        </div>
+
+        <div class="method-body" id="body-coin">
+          <p class="method-note">模拟三枚铜钱掷六次，自下而上成六爻。字记 3、背记 2，三数之和为 6/7/8/9；<b>6 老阴、9 老阳为变爻</b>。点击后逐掷播报。</p>
+        </div>
+        <div class="method-body" id="body-number" hidden>
+          <div class="num-row">
+            <input id="num1" class="text-input" type="number" min="1" value="3" aria-label="第一个数">
+            <span>与</span>
+            <input id="num2" class="text-input" type="number" min="1" value="7" aria-label="第二个数">
+          </div>
+          <p class="method-note" style="margin-top:10px">梅花易数：两数各除以 8 取余定上、下卦，两数之和除以 6 取余定动爻（余 0 分别取 8、6）。</p>
+        </div>
+        <div class="method-body" id="body-time" hidden>
+          <p class="method-note">以当下公历年月日时分取数：年+月+日定上卦，再加时辰定下卦，再加分钟定动爻。同一时刻起卦，结果可复现。</p>
+        </div>
+
+        <button id="cast-btn" class="btn btn-primary btn-block" style="margin-top:20px">净手摇卦</button>
+        <p class="form-note">古有「初筮告，再三渎，渎则不告」——同一问题不重复起卦。涉及健康、诉讼、投资、生死等重大事项，本站只给情绪支持与专业咨询引导。</p>
+      </div>
+
+      <div class="panel toss-panel">
+        <h3 id="toss-title">摇卦过程</h3>
+        <div id="toss-list" class="toss-list"><p class="muted">尚未起卦。左侧选好方式，点一下「净手摇卦」。</p></div>
+      </div>
+    </div>
+
+    <div id="result" class="result" hidden></div>
+  </section>
+
+  <!-- ============ 黄历 ============ -->
+  <section class="section section-alt" id="almanac">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="idx">贰</span>
+        <div><h2>每日黄历</h2><p>农历、干支、节气、建除、宜忌与十二时辰吉凶，全部按通书规则现算，可翻任何一天。</p></div>
+      </div>
+
+      <div class="alm-bar">
+        <button id="alm-prev" class="btn btn-ghost btn-small">前一天</button>
+        <input id="alm-date" type="date" class="text-input alm-date" aria-label="选择日期">
+        <button id="alm-next" class="btn btn-ghost btn-small">后一天</button>
+        <button id="alm-today" class="btn btn-ghost btn-small">回到今天</button>
+        <span class="alm-caption" id="alm-caption"></span>
+      </div>
+
+      <div id="alm-body" class="alm-body panel"></div>
+    </div>
+  </section>
+
+  <!-- ============ 每日运势 ============ -->
+  <section class="section wrap" id="daily">
+    <div class="section-head">
+      <span class="idx">叁</span>
+      <div><h2>每日运势</h2><p>以当日地支与本命生肖的合、冲、害、刑为纲，给十二生肖各自的今日侧重。</p></div>
+    </div>
+
+    <div class="panel">
+      <span class="field-label">选你的生肖</span>
+      <div class="chips zod-chips" id="luck-chips"></div>
+    </div>
+    <div id="luck-body" class="luck-body panel"></div>
+  </section>
+
+  <!-- ============ 八字 ============ -->
+  <section class="section section-alt" id="bazi">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="idx">肆</span>
+        <div><h2>八字排盘</h2><p>四柱、藏干十神、五行分布、日主强弱与大运。节气以日为界，农历公历都可输入。</p></div>
+      </div>
+
+      <div class="bazi-grid">
+        <div class="panel">
+          <h3>出生信息</h3>
+          <div class="tabs" id="bz-cal">
+            <button class="active" data-cal="solar">公历</button>
+            <button data-cal="lunar">农历</button>
+          </div>
+
+          <div class="method-body" id="bz-solar">
+            <span class="field-label">公历生日</span>
+            <input id="bz-date" type="date" class="text-input">
+          </div>
+
+          <div class="method-body" id="bz-lunar" hidden>
+            <span class="field-label">农历年</span>
+            <input id="bz-lyear" type="number" min="1901" max="2099" class="text-input" value="1996">
+            <span class="field-label">农历月（含闰月）</span>
+            <select id="bz-month" class="text-input"></select>
+            <span class="field-label">农历日</span>
+            <select id="bz-day" class="text-input"></select>
+          </div>
+
+          <span class="field-label">出生时辰</span>
+          <select id="bz-hour" class="text-input"></select>
+
+          <span class="field-label">性别</span>
+          <div class="tabs" id="bz-gender">
+            <button class="active" data-gender="male">男</button>
+            <button data-gender="female">女</button>
+          </div>
+
+          <button id="bz-submit" class="btn btn-primary btn-block" style="margin-top:20px">排盘</button>
+          <p class="form-note">四柱以立春换年、以十二节换月，出生在交节当日的临界时辰可能相差一柱；本站以「日」为界，不做交节时刻细分。</p>
+          <p class="form-note"><b>不支持</b>「同八字必同命」的说法。命盘是一个结构模型，不是判决书。</p>
+        </div>
+
+        <div class="panel bz-panel">
+          <h3>命盘 <span id="bz-caption" class="bz-caption"></span></h3>
+          <div id="bz-out"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 风水 ============ -->
+  <section class="section wrap" id="fengshui">
+    <div class="section-head">
+      <span class="idx">伍</span>
+      <div><h2>风水 · 八宅与飞星</h2><p>用出生年推命卦，看八方吉凶；再看流年九星飞到哪个方位。规则可复算，不故弄玄虚。</p></div>
+    </div>
+
+    <div class="panel">
+      <h3>八宅 · 我的命卦</h3>
+      <div class="fs-form">
+        <div>
+          <span class="field-label">出生年（公历）</span>
+          <input id="fs-year" type="number" min="1900" max="2099" value="1990" class="text-input">
+        </div>
+        <div>
+          <span class="field-label">性别</span>
+          <div class="tabs" id="fs-gender">
+            <button class="active" data-gender="male">男</button>
+            <button data-gender="female">女</button>
+          </div>
+        </div>
+      </div>
+      <div id="fs-bazhai-out"></div>
+      <div id="fs-detail" class="fs-detail" hidden></div>
+    </div>
+
+    <div class="panel" style="margin-top:18px">
+      <h3>流年九宫飞星</h3>
+      <div class="fs-form">
+        <div>
+          <span class="field-label">看哪一年</span>
+          <select id="fs-fly-year" class="text-input"></select>
+        </div>
+      </div>
+      <div id="fs-fly-out"></div>
+    </div>
+
+    <div class="fs-common">
+      <div class="fs-card"><h4>采光与通风优先</h4><p>不管什么方位，能晒到太阳、能对流换气的房间，住起来就是好房间。这两件事对情绪与健康的影响，远大于「吉方」。</p></div>
+      <div class="fs-card"><h4>动线顺畅</h4><p>进门不堵、走道不绕、常用物品在手边——风水里说的「气顺」，落到生活里就是动线顺。整理一次，比摆十个摆件有用。</p></div>
+      <div class="fs-card"><h4>卧床三件事</h4><p>床头靠实墙、不直对门、不在横梁正下。这三条与其说是风水，不如说是让人睡得安稳的常识。</p></div>
+      <div class="fs-card"><h4>书桌与专注</h4><p>背后有靠、面前不冲门、光线从左前方来（右手写字者）。真正影响效率的是干扰源，把手机放远一点最有效。</p></div>
+      <div class="fs-card"><h4>厨房与卫生间</h4><p>保持干燥、及时通风、地漏不返味。传统上忌「厨卫相对」，本质上还是气味与湿气的问题。</p></div>
+      <div class="fs-card"><h4>别为方位牺牲安全</h4><p>承重墙不能动、燃气水电要合规、老人小孩的房间先看便利与安全。这些是底线，任何「吉方」都不值得为它让步。</p></div>
+    </div>
+  </section>
+
+  <!-- ============ 相术 ============ -->
+  <section class="section section-alt" id="physiognomy">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="idx">陆</span>
+        <div><h2>手相 · 面相图解</h2><p>点一点掌纹或面部区域，看传统怎么说、现代怎么看。当作文化读物，别当作看人的尺子。</p></div>
+      </div>
+
+      <div class="ph-grid">
+        <div class="panel">
+          <h3>手相</h3>
+          <div id="ph-hand" class="ph-svg-box"></div>
+          <div id="ph-hand-out" class="ph-out"></div>
+        </div>
+        <div class="panel">
+          <h3>面相</h3>
+          <div id="ph-face" class="ph-svg-box"></div>
+          <div id="ph-face-out" class="ph-out"></div>
+        </div>
+      </div>
+
+      <p class="honest-note">相术没有任何科学依据，也不能用于判断一个人的品性、能力或前途——拿它去看人、招人、择偶，既不公平也不可靠。这里保留它，是因为它是中国人观察自己的一种老方式：看掌纹的时候，人往往是在安静地想自己的事。</p>
+    </div>
+  </section>
+
+  <!-- ============ 易经入门 ============ -->
+  <section class="section section-alt" id="learn">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="idx">柒</span>
+        <div><h2>易经入门</h2><p>先明白卦是怎么来的，再看它说了什么。这部分是知识，不需要起卦。</p></div>
+      </div>
+
+      <div class="learn-grid">
+        <div class="learn-card">
+          <h3>《易经》是一本什么书</h3>
+          <p>它原本是卜筮之书，后来成为义理之书，被列为群经之首。狭义的「经」指六十四卦的卦辞与三百八十四爻的爻辞；「传」是后人对经的阐释，合称「十翼」，相传与孔子及儒家后学相关。</p>
+          <p>《周易》真正关心的不是「未来会怎样」，而是<b>时与位</b>：在什么时机、处于什么位置，该进还是该止。所以同一卦，问事业与问感情，落点可以完全不同。</p>
+          <p class="quote-cn">「不知《易》，不足以言太医。」—— 明代医家张景岳《类经附翼》语，可见《易》理早已渗入医、兵、艺诸学，成为一套看世界的分寸感。</p>
+        </div>
+
+        <div class="learn-card">
+          <h3>从太极到八卦</h3>
+          <p>《系辞》说：「易有太极，是生两仪，两仪生四象，四象生八卦。」一长横 <b>⚊</b> 为阳，两短横 <b>⚋</b> 为阴；三爻叠成一卦，共得八卦。</p>
+          <div class="flow-line">
+            <span class="flow-node">太极</span><span class="flow-arrow">→</span>
+            <span class="flow-node">两仪 · 阴阳</span><span class="flow-arrow">→</span>
+            <span class="flow-node">四象</span><span class="flow-arrow">→</span>
+            <span class="flow-node">八卦</span><span class="flow-arrow">→</span>
+            <span class="flow-node">六十四卦</span>
+          </div>
+          <p style="margin-top:14px">八卦两两相重，上卦（外卦）× 下卦（内卦），便成六十四卦。起卦时常用的 1–8 是<b>先天八卦数</b>：乾一、兑二、离三、震四、巽五、坎六、艮七、坤八。</p>
+        </div>
+
+        <div class="learn-card wide">
+          <h3>八卦速览</h3>
+          <p>符号、先天数、自然意象与基本属性。把这三爻记熟，六十四卦就不再是六十四张陌生面孔。</p>
+          <div class="trigram-grid" id="trigram-grid"></div>
+        </div>
+
+        <div class="learn-card">
+          <h3>怎么读一个卦</h3>
+          <p>六爻<b>自下而上</b>读：初、二、三、四、五、上。阳爻称「九」，阴爻称「六」，于是有「初九」「六二」「上六」这样的爻名。下卦是内、是自身，上卦是外、是环境。</p>
+          <p>解卦通常看三层：<b>本卦</b>是当下局面，<b>互卦</b>是过程中不易察觉的因素（取本卦 2/3/4 爻为下卦、3/4/5 爻为上卦），<b>变卦</b>是事态演化的方向。变爻，就是从本卦走到变卦的那道门。</p>
+          <p>《周易》里「吉凶悔吝」讲的是趋势，不是判决书。卦辞中的「利贞」「慎」「有待」，落到今天往往就是一句很实在的提醒。</p>
+        </div>
+
+        <div class="learn-card">
+          <h3>三种起卦方式</h3>
+          <table class="mini-table">
+            <tr><th>方式</th><th>如何取卦</th><th>特点</th></tr>
+            <tr><td>铜钱摇卦</td><td>三枚铜钱掷六次，得 6/7/8/9 六爻</td><td>六爻法，变爻 0–6 个，最重仪式感</td></tr>
+            <tr><td>数字起卦</td><td>两数各取 8 之余定上下卦，和取 6 之余定动爻</td><td>梅花易数，恒为 1 个动爻，可复现</td></tr>
+            <tr><td>时间起卦</td><td>以年月日时分取数，算法同数字法</td><td>梅花易数，「现在起一卦」即此</td></tr>
+          </table>
+          <p style="margin-top:12px">梅花易数还看<b>体用</b>：动爻所在之卦为「用」（所问之事），另一卦为「体」（问事之人），由五行生克读彼此关系。</p>
+        </div>
+
+        <div class="learn-card wide">
+          <h3>变爻规则：几个变爻，看哪里</h3>
+          <p>变爻数决定解读的主要依据。这是传统六爻法里最要紧的一条规矩。</p>
+          <table class="mini-table">
+            <tr><th style="width:90px">变爻数</th><th style="width:230px">主要依据</th><th>辅助参考</th></tr>
+            <tr><td>0 个</td><td>本卦卦辞</td><td>卦象稳定，关注当前状态</td></tr>
+            <tr><td>1 个</td><td>该变爻爻辞</td><td>本卦卦辞；最清晰的指引</td></tr>
+            <tr><td>2 个</td><td>位置靠上的变爻爻辞</td><td>靠下的变爻爻辞，两爻有主次</td></tr>
+            <tr><td>3 个</td><td>本卦卦辞</td><td>变卦卦辞；变化较多，回归整体</td></tr>
+            <tr><td>4 个</td><td>变卦中两个不变爻（下爻优先）</td><td>变卦卦辞；不变的反而关键</td></tr>
+            <tr><td>5 个</td><td>变卦中唯一不变的爻</td><td>变卦卦辞</td></tr>
+            <tr><td>6 个</td><td>变卦卦辞</td><td>乾卦全变用「用九」，坤卦全变用「用六」</td></tr>
+          </table>
+          <p style="margin-top:12px">本站只收录六十四卦的卦辞要义，<b>不收录三百八十四爻爻辞全文</b>，因此解卦一律以卦辞要义为依据，并如实说明这一点——宁可少说，也不编造经文。</p>
+        </div>
+
+        <div class="learn-card wide">
+          <h3>几句常读常新的话</h3>
+          <div class="classics">
+            <div class="classic"><div class="txt">天行健，君子以自强不息</div><div class="src">《周易 · 乾卦 · 象传》</div><div class="exp">天的运行刚健不息，人也该持续地把自己往前推一点。</div></div>
+            <div class="classic"><div class="txt">地势坤，君子以厚德载物</div><div class="src">《周易 · 坤卦 · 象传》</div><div class="exp">大地宽厚能承载万物，容得下，才接得住。</div></div>
+            <div class="classic"><div class="txt">一阴一阳之谓道</div><div class="src">《周易 · 系辞上》</div><div class="exp">变化不是例外，而是世界的常态；对立面相互转化。</div></div>
+            <div class="classic"><div class="txt">穷则变，变则通，通则久</div><div class="src">《周易 · 系辞下》</div><div class="exp">走到尽头就该调整，调整才有出路，能持续才是本事。</div></div>
+            <div class="classic"><div class="txt">积善之家，必有余庆</div><div class="src">《周易 · 坤卦 · 文言》</div><div class="exp">长期做对的事，好处会慢慢溢出来。</div></div>
+            <div class="classic"><div class="txt">自天佑之，吉无不利</div><div class="src">《周易 · 大有卦 · 上九》</div><div class="exp">《系辞》说「天之所助者顺也，人之所助者信也」；后人常概括为「自助者天助」——先尽人事，再谈天时。</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 六十四卦 ============ -->
+  <section class="section wrap" id="atlas">
+    <div class="section-head">
+      <span class="idx">捌</span>
+      <div><h2>六十四卦速查</h2><p>通行本卦序，上经 1–30、下经 31–64。点开任一项看卦辞要义。</p></div>
+    </div>
+
+    <div class="atlas-tools">
+      <input id="atlas-search" class="text-input" type="search" placeholder="搜卦名、卦辞或序号，如「泰」「元亨利贞」「56」">
+      <div class="filter-group" id="atlas-filter">
+        <button class="filter-btn active" data-chapter="all">全部</button>
+        <button class="filter-btn" data-chapter="上经">上经</button>
+        <button class="filter-btn" data-chapter="下经">下经</button>
+      </div>
+      <span class="atlas-count" id="atlas-count"></span>
+    </div>
+
+    <div class="atlas-detail" id="atlas-detail" hidden></div>
+    <div class="atlas-grid" id="atlas-grid"></div>
+    <div class="atlas-empty" id="atlas-empty" hidden>没有找到对应的卦，换个关键词试试。</div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="f-seal">易 · 一卦</div>
+    <div>卦象数据以通行本《周易》卦序为准，取自公开整理资料；起卦逻辑为本地代码计算，纯前端、无后端、页面访问量由 51.la 统计，站内输入不上传。</div>
+    <div>黄历依建除十二神与黄黑道整理，八字按子平法排四柱，风水用八宅与九宫飞星，相术为传统说法汇录——皆属民俗文化，不构成任何决策依据。</div>
+    <div>健康请就医、法律请咨询律师、资金安排请咨询持牌专业机构；也不要用相术去评判他人。</div>
+  </div>
+</footer>
+
+<script src="data.js?v=3"></script>
+<script src="divination.js?v=3"></script>
+<script src="app.js?v=3"></script>
+<script src="caldata.js?v=3"></script>
+<script src="calendar.js?v=3"></script>
+<script src="almanac.js?v=3"></script>
+<script src="bazi.js?v=3"></script>
+<script src="bazi-ui.js?v=3"></script>
+<script src="fengshui.js?v=3"></script>
+<script src="physiognomy.js?v=3"></script>
+
+<!-- 访问统计 · 51.la｜moonlight.lxi.be 全站共用同一 id，按页面路径分别计数。断网或 SDK 被拦截时自动跳过，不影响页面功能 -->
+<script charset="UTF-8" id="LA_COLLECT" src="//sdk.51.la/js-sdk-pro.min.js"></script>
+<script>if (window.LA) { LA.init({id:"3RnjPXpMzDqxz0Kt",ck:"3RnjPXpMzDqxz0Kt"}); }</script>
+</body>
+</html>

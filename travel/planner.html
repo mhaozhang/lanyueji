@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="按城市档案生成每日行程清单，纯浏览器本地计算。">
+<meta name="theme-color" content="#f6f2e9">
+<title>行程拼装 · 行旅中国</title>
+<link rel="stylesheet" href="assets/base.css?v=1">
+</head>
+<body>
+<header class="site-head">
+  <div class="wrap head-in">
+    <div class="brand"><b>行旅中国</b><span>CHINA CITY GUIDE</span></div>
+    <nav class="site-nav">
+        <a href="index.html">首页</a>
+        <a href="cities.html">城市库</a>
+        <a href="food.html">寻味中国</a>
+        <a href="heritage.html">古迹长廊</a>
+        <a href="routes.html">主题线路</a>
+        <a href="planner.html" class="on">行程拼装</a>
+    </nav>
+    <span class="head-note">42 CITIES / 31 PROVINCES</span>
+  </div>
+</header>
+<main class="wrap">
+
+<div class="page-head">
+  <div class="eyebrow">05 / TRIP BUILDER</div>
+  <h1>行程拼装</h1>
+  <p class="lead">选一座城、定几天、勾上你想看的东西，把城市档案里的去处、风味与古迹排成一份每日清单。全部在浏览器里算，输入不上传，复制出来就能带走。</p>
+</div>
+<section class="section" style="padding-top:30px">
+  <div class="plan-layout">
+    <div class="card plan-form">
+      <h2 style="font-size:20px">怎么玩</h2>
+      <p class="sub">城市档案里有什么，就排什么；不会凭空生成不存在的景点。</p>
+      <label for="planCity">目的地</label>
+      <select id="planCity"></select>
+      <label for="planDays">天数 <span id="planDaysVal" class="mono" style="color:var(--red)"></span></label>
+      <input type="range" id="planDays" min="1" max="7" step="1" value="3">
+      <label>想看什么（可多选）</label>
+      <div class="plan-checks" id="planPrefs">
+        <label class="on" data-k="spot"><input type="checkbox" checked>好玩去处</label>
+        <label class="on" data-k="food"><input type="checkbox" checked>代表风味</label>
+        <label class="on" data-k="her"><input type="checkbox" checked>历史古迹</label>
+        <label data-k="slow"><input type="checkbox">慢节奏（每天少一站）</label>
+      </div>
+      <div class="plan-btns">
+        <button type="button" class="btn" id="planGo">生成行程</button>
+        <button type="button" class="btn ghost" id="planRandom">随机一座城</button>
+        <button type="button" class="btn ghost" id="planCopy">复制行程文本</button>
+      </div>
+      <div class="canvas-box"><canvas id="seasonCanvas" aria-label="月度适宜度曲线"></canvas></div>
+      <p class="sub" style="margin-top:10px;font-size:12px">曲线按城市最佳季节估算，仅用于挑月份，不代表天气或客流。</p>
+    </div>
+    <div class="card plan-out" id="planOut"></div>
+  </div>
+</section>
+<section class="section"><div class="note">行程清单只做内容排序：不计算真实路线、不估算通勤时间、不查票价与营业时间。若某处需预约（故宫、莫高窟、布达拉宫、陕历博等），请提前在官方渠道确认后再排日子。页面不采集也不上传你的选择。</div></section>
+
+</main>
+<footer class="foot">
+  <div class="wrap foot-in">
+    <span>行旅中国 · 中国城市旅行图鉴　|　纯静态页面，站内输入不上传，页面访问量由 51.la 统计</span>
+    <span>内容整理自行旅中国编辑，开放时间、门票与预约请以各景区官方公告为准</span>
+  </div>
+</footer>
+<script src="assets/site.js?v=1"></script>
+<script src="assets/data.js?v=1"></script>
+<script src="assets/planner.js?v=1"></script>
+<script charset="UTF-8" id="LA_COLLECT" src="//sdk.51.la/js-sdk-pro.min.js"></script>
+<script>if (window.LA) { LA.init({id:"3RnjPXpMzDqxz0Kt",ck:"3RnjPXpMzDqxz0Kt"}); }</script>
+</body>
+</html>

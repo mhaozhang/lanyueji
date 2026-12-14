@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>道 · 众妙之门 | 老庄易理入门</title>
+<meta name="description" content="道家入门地图：老子《道德经》道经德经选读、《庄子》内七篇与寓言、阴阳太极五行、易与道、核心概念、人物道脉、《道藏》典籍、修养工夫、三教对读与出自道家的成语；另附「易 · 一卦」起卦子站。纯静态，离线可用。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%23356a5f'/%3E%3Ctext x='16' y='23' font-size='21' text-anchor='middle' fill='%23f5efe2' font-family='serif'%3E%E9%81%93%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/base.css?v=1">
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="#top">
+      <span class="brand-seal">道</span>
+      <span class="brand-txt"><strong>众妙之门</strong><small>老庄 · 易理 · 阴阳</small></span>
+    </a>
+    <nav class="nav">
+      <a href="#map">总览</a>
+      <a href="#b-laozi">老庄</a>
+      <a href="#b-zhuangzi">庄子</a>
+      <a href="#b-yinyang">阴阳</a>
+      <a href="#b-yili">易理</a>
+      <a href="#b-gainian">义理</a>
+      <a href="#b-renwu">人物</a>
+      <a href="yi/">起卦 ↗</a>
+    </nav>
+  </div>
+</div>
+
+<main class="wrap" id="top">
+
+  <section class="hero">
+    <div class="hero-mark">道 可 道 · 非 常 道</div>
+    <p class="eyebrow">老 · 庄 · 易 · 阴阳五行</p>
+    <h1>读一点<em>道</em></h1>
+    <p class="hero-desc">道家不太爱下定义，更爱讲一个能让人忽然明白的故事：车轮中间是空的才有用，庖丁的刀十九年不钝，泉干了鱼才互相吐沫。<br>
+    这里把老庄原文、寓言、阴阳五行、易理与修养工夫按类排开，每一节末尾两道自测，答完无论对错都能展开解法。原先的「易 · 一卦」整站保留为独立子站，起卦、黄历、八字照旧可用。</p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="#map">从知识地图开始</a>
+      <a class="btn btn-ghost" href="yi/">去「易 · 一卦」起卦 ↗</a>
+      <a class="btn btn-ghost" href="#verses">翻一翻章句</a>
+      <a class="btn btn-ghost" href="../fo/">去释家站 ↗</a>
+    </div>
+    <p class="hero-note">原文以通行本《道德经》（王弼本）、郭象本《庄子》与《周易》通行本为底，参考《中国哲学书电子化计划》(ctext.org) 与公开整理资料；白话、导读与题目解说为本站编写。</p>
+  </section>
+
+  <section class="section" id="map">
+    <div class="section-head">
+      <span class="idx">壹</span>
+      <div><h2>知识地图</h2><p>十三张卡片，点任一张跳到对应章节。想读原文从「道经」「德经」进，想听故事去「庄子」「寓言」，想弄清骨架看「阴阳」「易理」「义理」。</p></div>
+    </div>
+    <div class="map-grid" id="mapGrid"></div>
+    <div class="portal-entry" id="yi-entry">
+      <div>
+        <h3>易 · 一卦｜起卦与术数（独立子站）</h3>
+        <p>由原先的「易 · 一卦」整站改色并收编于此：六十四卦起卦、黄历宜忌、生肖运势、八字排盘、八宅风水、手相面相，脚本与交互原样保留，只在青玉主题下换了一层皮。</p>
+      </div>
+      <a class="btn btn-primary" href="yi/">进「易 · 一卦」 ↗</a>
+    </div>
+  </section>
+
+  <section class="section section-alt" id="verses">
+    <div class="section-head">
+      <span class="idx">贰</span>
+      <div><h2>章句检索 · 抽一句</h2><p>三十余条老庄与《易传》名句，可搜关键词，也可随手抽一句。原文、出处、白话三行对着看。</p></div>
+    </div>
+    <div class="tool">
+      <h4>搜章句</h4>
+      <p class="hint">可搜原文、书名或按语里的词，如「无为」「逍遥」「太极」「庖丁」「相忘」。</p>
+      <div class="tool-row"><input id="q-search" class="text-input" type="search" placeholder="输入关键词…"></div>
+      <div class="tool-out" id="q-out"></div>
+    </div>
+    <div class="tool">
+      <h4>抽一句</h4>
+      <p class="hint">点一下换一句。今天读哪句，交给偶然。</p>
+      <div class="tool-row"><button id="q-draw" class="btn btn-primary btn-small" type="button">再抽一句</button></div>
+      <div class="draw-box" id="q-draw-box" style="margin-top:14px"></div>
+    </div>
+  </section>
+
+  <section class="section" id="branches-section">
+    <div class="section-head">
+      <span class="idx">叁</span>
+      <div><h2>逐类细读</h2><p>老子、道经、德经、庄子、寓言、阴阳、易理、义理、人物、典籍、工夫、三教、语汇，共十三类；每类末尾附自测与解法。</p></div>
+    </div>
+    <div id="branches"></div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="f-seal">道 · 众妙之门</div>
+    <div>纯静态 · 客户端渲染 · 离线可用。页面访问量由 51.la 统计，站内输入不上传。</div>
+    <div>原文与典籍目录参考《道德经》通行本、郭象本《庄子》、《周易》及 ctext.org 公开整理；白话、导读与题目解说为本站编写，属入门性质，不替代注疏与专业研究。</div>
+    <div>同系列：<a href="../ru/">儒 · 四书五经</a> · <a href="../fo/">释 · 佛禅故事</a> · <a href="yi/">易 · 一卦</a> · <a href="../">揽月集</a></div>
+  </div>
+</footer>
+
+<script src="assets/data.js?v=1"></script>
+<script src="assets/quiz.js?v=1"></script>
+<script src="assets/site.js?v=1"></script>
+
+<!-- 访问统计 · 51.la｜moonlight.lxi.be 全站共用同一 id，按页面路径分别计数。断网或 SDK 被拦截时自动跳过，不影响页面功能 -->
+<script charset="UTF-8" id="LA_COLLECT" src="//sdk.51.la/js-sdk-pro.min.js"></script>
+<script>if (window.LA) { LA.init({id:"3RnjPXpMzDqxz0Kt",ck:"3RnjPXpMzDqxz0Kt"}); }</script>
+</body>
+</html>

@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>临床医学 · 临床医学（板块 02）</title>
+<meta name="description" content="临床医学本科后三年课程地图：24 门课按六条主线与桥梁/内科/外科急症/专科/实习五阶段先修路线组织，含 144 张概念卡、14 组基础机制→床边决策衔接对照、48 道自测与 7 件纯前端定量工具。">
+<meta property="og:title" content="临床医学 · 临床医学（板块 02）">
+<meta property="og:description" content="临床医学本科后三年课程地图：24 门课按六条主线与桥梁/内科/外科急症/专科/实习五阶段先修路线组织，含 144 张概念卡、14 组基础机制→床边决策衔接对照、48 道自测与 7 件纯前端定量工具。">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230c1827'/%3E%3Ctext x='16' y='22' font-size='18' text-anchor='middle' fill='%236fa8dc' font-family='serif'%3E医%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/base.css?v=4">
+</head>
+<body>
+  <div class="topbar">
+    <div class="topbar-in">
+      <a class="brand" href="./">
+        <span class="brand-seal">医</span>
+        <span class="brand-txt"><b>临床医学</b><small>临床板块</small></span>
+      </a>
+      <nav class="topnav">
+        <a class="home" href="./">总览</a>
+        <a href="preclinical.html">基础医学</a>
+        <a class="on" href="clinical.html">临床医学</a>
+        <a href="skills.html">临床技能</a>
+        <a href="lab.html">定量实验室</a>
+        <a href="cases.html">病例推理</a>
+        <a href="#about">关于</a>
+      </nav>
+    </div>
+  </div>
+  <div class="wrap">
+    <header class="hero">
+      <p class="hero-eyebrow">板块 02 · CLINICAL · 第 3–5 年</p>
+      <h1>临床医学<span class="hero-eyebrow" style="display:inline;letter-spacing:.1em;color:var(--teal)"> 课程地图</span></h1>
+      <p class="hero-sub">按<strong style="color:var(--teal-2)">先修关系</strong>排 24 门课：先看六条主线，再走「桥梁 → 内科核心 → 外科与急症 → 专科与人群 → 实习与执业」五阶段路线，然后逐门看核心概念、方程与床边套路。每门课末尾有 2 道自测，答完能看解法。另有 <a href="#ug-bridge" style="color:var(--teal-2);border-bottom:1px solid var(--line)">14 组基础机制→床边决策对照</a>，把两段接起来。</p>
+      <div class="hero-stats">
+        <span class="chip"><b>24</b> 门课</span>
+        <span class="chip"><b>6</b> 条主线</span>
+        <span class="chip"><b>144</b> 张概念卡</span>
+        <span class="chip"><b>48</b> 道自测</span>
+        <span class="chip"><b>7</b> 件定量工具</span>
+      </div>
+      <p class="hero-jump"><a href="lab.html">去临床定量实验室 ↗</a>　·　<a href="cases.html">看 16 个整合病例 ↗</a>　·　<a href="preclinical.html">回基础医学 ↗</a></p>
+    </header>
+
+    <section class="map" id="ug-tracks">
+      <div class="sec-head"><span class="no">壹</span><h2>六条主线</h2><span class="en">SIX TRACKS</span></div>
+      <p class="branch-sum">国内五年制按学科分课，国际 MD 课程按器官系统整合（UNM 的 23 个月系统模块、BYU 的六个系统块）。这里两者兼顾：按学科排课，但用六条主线标出「同一类临床能力」分别落在哪些课上——诊断与技能、内科系统、外科与操作、专科与特殊人群、急症与重症、方法循证与人文。点任意一张卡可筛出该主线的课程。</p>
+      <div class="track-grid" id="ugTracks"></div>
+    </section>
+
+    <section class="map" id="ug-path">
+      <div class="sec-head"><span class="no">贰</span><h2>先修路线</h2><span class="en">PREREQUISITE PATH</span></div>
+      <p class="branch-sum">依据「基础—临床—实习」三阶段与 USMLE Step 1（基础机制）/ Step 2 CK（临床处置）的分界整理。<strong style="color:var(--teal-2)">诊断学与影像是临床课的入门钥匙；内外科总论先于各论；轮转实习必须排在核心课程与 OSCE 之后；循证与人文贯穿全程但放在后段才做系统整合</strong>。点课程名可直接跳到详解。</p>
+      <div class="ug-path" id="ugPath"></div>
+    </section>
+
+    <section class="map" id="ug-courses">
+      <div class="sec-head"><span class="no">叁</span><h2>课程详解</h2><span class="en">COURSES</span></div>
+      <p class="branch-sum">每门课给「这门课在解决什么 + 6 个核心概念 + 核心方程或判据 + 常见临床套路 + 和基础医学那段怎么接」。用下面的按钮按主线或阶段筛选；共 24 门、144 张概念卡。</p>
+      <div class="ug-filters" id="ugFilters"></div>
+      <div id="ugCourses"></div>
+    </section>
+
+    <section class="map" id="ug-bridge">
+      <div class="sec-head"><span class="no">肆</span><h2>基础机制 → 床边决策：14 组衔接对照</h2><span class="en">BRIDGE</span></div>
+      <p class="branch-sum">基础医学背下来的方程，到临床要换成一句能落地的判断。这部分是本站把两段放在一起的用意：<strong style="color:var(--teal-2)">看清「同一个量在床边叫什么、怎么测、阈值在哪」，比多背几个结论有用</strong>。每组都对应一件可拖参数的可视化工具。</p>
+      <div class="bridge-list" id="ugBridge"></div>
+    </section>
+
+    <section class="about" id="about">
+      <div class="sec-head"><span class="no">伍</span><h2>关于这份参考</h2><span class="en">ABOUT</span></div>
+      <div class="note">
+        <b>定位：</b>这是<strong>梳理型</strong>地图，不是教材、讲义、题库，也不是诊疗指南。它回答「这门课在五年里的位置、核心方程是什么、和基础机制怎么接」，不替代课本推导、床边带教、影像阅片与大量病例积累。临床医学尤其是实践学科，只看图不上临床学不会。<br><br>
+        <b>依据：</b>课程顺序与先修关系参考教育部《普通高等学校本科专业目录（2024 年版）》100201K 五年制与《中国本科医学教育标准 — 临床医学专业》、北京大学医学部 / 复旦大学上海医学院 / 上海交通大学医学院公开培养方案（大一大二基础、大三大四临床、大五 ≥48 周轮转，PBL / OSCE / 标准化病人）；国际对照取 AAMC / LCME 体系下 UNM MD Curriculum（Phase I 23 个月器官系统模块、Phase II 12 个月七门核心轮转、Phase III 12 个月 sub-internship）、BYU MD Curriculum（六个系统块 + 两条纵向课）与 UH Fertitta Family College of Medicine Student Handbook（四学期临床前 + 核心轮转 + CBSE/Step 1、Step 2 CK）。各校差异不小，这里取常见排法。<br><br>
+        <b>工具：</b>「临床定量实验室」的 7 件工具用纯 canvas 本地计算，题材参考 ScienceQuest Clinical Calculators & Physiology Simulators（ROC / Starling / eGFR / 电解质 / Nernst / 量效 / PK-PD）、MedSandbox 的 Sensitivity & Specificity Simulator 与 GFR Simulator、Questocomm 的 Clinical PK/PD Simulator。拖一个参数，曲线立刻变；模型取教学常用参数，用于建立直觉而非精密求解。页面访问量由 51.la 统计，站内输入不上传。<br><br>
+        <b>重要声明：</b>自学辅助，不对任何考试、执业或临床结果作承诺；<strong>不构成诊断、治疗、用药或处置建议</strong>。所有数值、参考区间、评分与剂量模型均为教学近似，真实决策必须以现行指南、药品说明书、机构规程与上级医师判断为准。
+      </div>
+    </section>
+  </div>
+
+  <footer>
+    <div class="foot-in">
+      <span>临床医学 · 临床课程板块</span>
+      <span>纯静态 · 客户端渲染 · 离线可用</span>
+      <span><a href="./">总览</a> · <a href="preclinical.html">基础医学</a> · <a href="lab.html">定量实验室</a> · <a href="../">揽月集</a></span>
+    </div>
+  </footer>
+
+  <script src="assets/ug-data.js?v=4"></script>
+  <script src="assets/ug-quiz.js?v=4"></script>
+  <script src="assets/ug.js?v=4"></script>
+
+<!-- 访问统计 · 51.la｜moonlight.lxi.be 全站共用同一 id，按页面路径分别计数。断网或 SDK 被拦截时自动跳过，不影响页面功能 -->
+<script charset="UTF-8" id="LA_COLLECT" src="//sdk.51.la/js-sdk-pro.min.js"></script>
+<script>if (window.LA) { LA.init({id:"3RnjPXpMzDqxz0Kt",ck:"3RnjPXpMzDqxz0Kt"}); }</script>
+</body>
+</html>

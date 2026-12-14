@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>经典诵读 · 心经 金刚经 大悲咒 | 释 · 佛禅故事</title>
+<meta name="description" content="《般若波罗蜜多心经》《金刚般若波罗蜜经》《大悲咒》全文与逐段诵读：经文据 CBETA 汉文大藏经校订转简，浏览器本地语音合成朗读，木鱼引磬配乐与念佛背景音均可开关。纯静态，离线可用。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%238a6524'/%3E%3Ctext x='16' y='23' font-size='21' text-anchor='middle' fill='%23fff8ec' font-family='serif'%3E%E9%87%8A%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/base.css?v=3">
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="./">
+      <span class="brand-seal">释</span>
+      <span class="brand-txt"><strong>经典诵读</strong><small>心经 · 金刚经 · 大悲咒</small></span>
+    </a>
+    <nav class="nav">
+      <a href="./#map">总览</a>
+      <a href="./#b-jingdian">经典</a>
+      <a href="./#b-gongan">公案</a>
+      <a href="./#b-wumenguan">无门关</a>
+      <a href="./">回到佛禅故事 ↗</a>
+    </nav>
+  </div>
+</div>
+
+<main class="wrap" id="top">
+
+  <section class="hero">
+    <div class="hero-mark">般 若 · 波罗蜜多</div>
+    <p class="eyebrow">三部日课 · 全文 · 逐段朗读</p>
+    <h1>读一部<em>经</em></h1>
+    <p class="hero-desc">《心经》二百六十字，《金刚经》三十二分，《大悲咒》八十二句。<br>
+    这里放全文，也放逐段朗读：点「开始诵读」从头念下去，点任意一段单独念；诵读时同步高亮，配木鱼引磬节拍。</p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="#sutra-tabs">选一部经</a>
+      <a class="btn btn-ghost" href="#recite-bar">看诵读说明</a>
+      <a class="btn btn-ghost" href="../ru/">去儒家站 ↗</a>
+    </div>
+    <p class="hero-note">底本为 CBETA 汉文大藏经 T0251 / T0235 / T1060，已转简体、去除校勘标记；心经咒语依通行本补足。白话导读与按语为本站整理，属入门性文化读物，不替代原典与僧团教导。</p>
+  </section>
+
+  <section class="section" id="sutras">
+    <div class="section-head">
+      <span class="idx">壹</span>
+      <div><h2>经典全文 · 诵读</h2><p>先选经，再点开始。逐段朗读由浏览器本地语音合成完成；木鱼与引磬由 Web Audio 实时合成；都在浏览器本地完成，不上传输入。</p></div>
+    </div>
+
+    <div class="sutra-layout">
+      <div class="sutra-tabs" id="sutra-tabs"></div>
+
+      <div class="recite-bar" id="recite-bar">
+        <button class="btn btn-primary btn-small" id="recite-play" type="button">▶ 开始诵读</button>
+        <button class="btn btn-ghost btn-small" id="recite-pause" type="button">暂停</button>
+        <button class="btn btn-ghost btn-small" id="recite-stop" type="button">停止</button>
+        <button class="btn btn-ghost btn-small" id="recite-audio" type="button" style="display:none">♬ 真人念诵</button>
+        <label class="r-rate" for="recite-rate">语速 <input id="recite-rate" type="range" min="55" max="130" value="90"><span id="recite-rate-label">0.90×</span></label>
+        <label class="r-rate" for="recite-bed" style="margin-left:0">配乐 <input id="recite-bed" type="checkbox" checked></label>
+        <p class="recite-status" id="recite-status"></p>
+      </div>
+
+      <div class="sutra-body" id="sutra-body"></div>
+    </div>
+
+    <p class="sutra-note-foot">点任意一段可单独朗读。「配乐」勾选后，诵读期间每拍一声木鱼、每四拍一声引磬；取消勾选即纯人声。<br>
+      若设备没有中文语音包，仍可阅读全文；右下角「♩」为「南无阿弥陀佛」念佛背景音，默认关闭，点开后随时可再点关闭。<br>
+      读《心经》《大悲咒》等时，工具栏会出现「♬ 真人念诵」：点开即播放真人念诵录音，与上方「开始诵读」（机器朗读）互不干扰，可随时切换。</p>
+  </section>
+
+  <section class="section section-alt" id="about">
+    <div class="section-head">
+      <span class="idx">贰</span>
+      <div><h2>声音是怎么来的</h2><p>这一页不放来路不明的真人录音，也不引用外部音频地址，所以断网照样能用。</p></div>
+    </div>
+    <div class="tool">
+      <h4>三类声音，都能关</h4>
+      <ul style="font-size:13.5px;line-height:2;color:var(--ink-2);padding-left:20px;margin:8px 0 0">
+        <li><strong>经文诵读</strong>：浏览器内置语音合成（SpeechSynthesis）逐段朗读，自动挑中文语音；「暂停 / 停止」随时可中断。</li>
+        <li><strong>木鱼 · 引磬配乐</strong>：Web Audio 实时合成，不下载音频文件；取消上方「配乐」勾选即静音。</li>
+        <li><strong>念佛背景音</strong>：右下角悬浮「♩」按钮开启「南无阿弥陀佛」循环持名，开启后变为「♪」，再点一次即关闭；旁边「⚙」可调音量与快慢。</li>
+      </ul>
+      <p class="hint" style="margin-top:14px">浏览器要求声音必须由用户点击触发，因此念佛背景音默认关闭、不会自动播放。若日后放入真人念诵音频 <code>assets/audio/nianfo.mp3</code>，脚本会自动探测并优先播放该音频，仍受同一个开关控制。同理，《心经》若放了 <code>assets/audio/xinjing.mp3</code>，工具栏会自动出现「♬ 真人念诵」按钮，点开即听真人录音。</p>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="f-seal">释 · 经典诵读</div>
+    <div>纯静态 · 客户端渲染 · 离线可用。页面访问量由 51.la 统计，站内输入不上传。</div>
+    <div>经文据 CBETA 汉文大藏经《般若波罗蜜多心经》(T08n0251)、《金刚般若波罗蜜经》(T08n0235)、《千手千眼观世音菩萨广大圆满无碍大悲心陀罗尼经》(T20n1060) 整理转简；导读、按语与分段为本站编写。</div>
+    <div>同系列：<a href="../ru/">儒 · 四书五经</a> · <a href="../dao/">道 · 众妙之门</a> · <a href="./">释 · 佛禅故事</a> · <a href="../">揽月集</a></div>
+  </div>
+</footer>
+
+<script src="assets/sutras.js?v=3"></script>
+<script src="assets/chant.js?v=2" data-audio="assets/audio/nianfo.mp3"></script>
+
+<!-- 访问统计 · 51.la｜moonlight.lxi.be 全站共用同一 id，按页面路径分别计数。断网或 SDK 被拦截时自动跳过，不影响页面功能 -->
+<script charset="UTF-8" id="LA_COLLECT" src="//sdk.51.la/js-sdk-pro.min.js"></script>
+<script>if (window.LA) { LA.init({id:"3RnjPXpMzDqxz0Kt",ck:"3RnjPXpMzDqxz0Kt"}); }</script>
+</body>
+</html>

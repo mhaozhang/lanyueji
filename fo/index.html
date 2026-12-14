@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>释 · 佛禅故事 | 佛教故事与禅宗公案</title>
+<meta name="description" content="佛教故事与禅宗公案入门：佛陀八相成道、本生故事、百喻经与法华七喻、四圣谛八正道、禅宗源流、十六则公案、《无门关》选读、汉传八宗、高僧人物与名相辞典。纯静态，离线可用。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%238a6524'/%3E%3Ctext x='16' y='23' font-size='21' text-anchor='middle' fill='%23fff8ec' font-family='serif'%3E%E9%87%8A%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/base.css?v=2">
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="#top">
+      <span class="brand-seal">释</span>
+      <span class="brand-txt"><strong>佛禅故事</strong><small>佛教故事 · 禅宗公案</small></span>
+    </a>
+    <nav class="nav">
+      <a href="#map">总览</a>
+      <a href="#b-fozhuan">佛传</a>
+      <a href="#b-bensheng">本生</a>
+      <a href="#b-jiaoyi">教义</a>
+      <a href="#b-gongan">公案</a>
+      <a href="#b-wumenguan">无门关</a>
+      <a href="#b-zongpai">宗派</a>
+      <a href="#verses">句子</a>
+      <a href="sutras.html">经典诵读 ♪</a>
+    </nav>
+  </div>
+</div>
+
+<main class="wrap" id="top">
+
+  <section class="hero">
+    <div class="hero-mark">拈 花 · 微 笑</div>
+    <p class="eyebrow">八相成道 · 本生 · 譬喻 · 公案</p>
+    <h1>读一点<em>释</em></h1>
+    <p class="hero-desc">佛教最难讲的意思，往往藏在一个故事里：鹿王救人、愚人食盐、赵州一句「吃茶去」。<br>
+    这里把佛传、本生、譬喻、教义与禅宗公案按类排开，每则附出处与按语；每节末尾两道自测，答完无论对错都能展开解法。</p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="#map">从知识地图开始</a>
+      <a class="btn btn-ghost" href="sutras.html">读经 · 心经 / 金刚经 / 大悲咒 ♪</a>
+      <a class="btn btn-ghost" href="#b-gongan">直接翻公案</a>
+      <a class="btn btn-ghost" href="../ru/">去儒家站 ↗</a>
+    </div>
+    <p class="hero-note">公案与《无门关》参考 CBETA《五灯会元》《禅宗无门关》；八相成道与本生故事参考中台世界、佛牙寺及公开整理资料。右下角「♩」可开启「南无阿弥陀佛」念佛背景音，默认关闭、随时可关。</p>
+  </section>
+
+  <section class="section" id="map">
+    <div class="section-head">
+      <span class="idx">壹</span>
+      <div><h2>知识地图</h2><p>十二张卡片。想听故事从「本生」「譬喻」进，想弄清骨架看「教义」「经典」，想被问住就去「公案」「无门关」。</p></div>
+    </div>
+    <div class="map-grid" id="mapGrid"></div>
+    <div class="sutra-entry" id="sutra-entry">
+      <div>
+        <h3>经典诵读 · 三部日课</h3>
+        <p>《般若波罗蜜多心经》《金刚般若波罗蜜经》《大悲咒》全文，逐段朗读、同步高亮，配木鱼引磬节拍；念佛背景音可随时关闭。经文据 CBETA 校订转简。</p>
+      </div>
+      <a class="btn btn-primary" href="sutras.html">去诵读页 ↗</a>
+    </div>
+  </section>
+
+  <section class="section section-alt" id="verses">
+    <div class="section-head">
+      <span class="idx">贰</span>
+      <div><h2>句子检索 · 抽一则</h2><p>三十余条经偈、祖师语与公案名句，可搜关键词，也可随手抽一则慢慢看。</p></div>
+    </div>
+    <div class="tool">
+      <h4>搜句子</h4>
+      <p class="hint">可搜原文、出处或按语，如「空」「赵州」「无门」「因果」「吃茶」。</p>
+      <div class="tool-row"><input id="q-search" class="text-input" type="search" placeholder="输入关键词…"></div>
+      <div class="tool-out" id="q-out"></div>
+    </div>
+    <div class="tool">
+      <h4>抽一则</h4>
+      <p class="hint">点一下换一则。公案不必急着读懂，先放一放。</p>
+      <div class="tool-row"><button id="q-draw" class="btn btn-primary btn-small" type="button">再抽一则</button></div>
+      <div class="draw-box" id="q-draw-box" style="margin-top:14px"></div>
+    </div>
+  </section>
+
+  <section class="section" id="branches-section">
+    <div class="section-head">
+      <span class="idx">叁</span>
+      <div><h2>逐类细读</h2><p>佛传、本生、譬喻、教义、经典、禅宗、公案、《无门关》、宗派、人物、名相、日用，共十二类；每类末尾附自测与解法。</p></div>
+    </div>
+    <div id="branches"></div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="f-seal">释 · 佛禅故事</div>
+    <div>纯静态 · 客户端渲染 · 离线可用。页面访问量由 51.la 统计，站内输入不上传。</div>
+    <div>公案文本参考 CBETA 汉文大藏经《五灯会元》(X80n1565)、《禅宗无门关》与《五灯会元》相关公开整理；佛传、本生、譬喻参考中台世界、佛牙寺与陕西省图书馆公开介绍。白话按语、条目编排与题目解说为本站编写，属入门性文化读物，不替代原典与僧团教导。</div>
+    <div>同系列：<a href="../ru/">儒 · 四书五经</a> · <a href="../dao/">道 · 众妙之门</a> · <a href="../">揽月集</a></div>
+  </div>
+</footer>
+
+<script src="assets/data.js?v=1"></script>
+<script src="assets/quiz.js?v=1"></script>
+<script src="assets/site.js?v=1"></script>
+<script src="assets/chant.js?v=1" data-audio="assets/audio/nianfo.mp3"></script>
+
+<!-- 访问统计 · 51.la｜moonlight.lxi.be 全站共用同一 id，按页面路径分别计数。断网或 SDK 被拦截时自动跳过，不影响页面功能 -->
+<script charset="UTF-8" id="LA_COLLECT" src="//sdk.51.la/js-sdk-pro.min.js"></script>
+<script>if (window.LA) { LA.init({id:"3RnjPXpMzDqxz0Kt",ck:"3RnjPXpMzDqxz0Kt"}); }</script>
+</body>
+</html>

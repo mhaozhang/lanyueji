@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>高中化学 · 化学（板块 01）</title>
+<meta name="description" content="化学站 · 高中板块：按新课标梳理物质分类与离子反应、氧化还原、物质的量、原子结构与周期律、化学键、反应与能量、速率与平衡、水溶液离子平衡、电化学、金属与非金属、有机基础、化学实验与物质结构等十六个分支，含核心公式、方法套路、章节自测与纯前端交互模拟。">
+<meta property="og:title" content="高中化学 · 化学（板块 01）">
+<meta property="og:description" content="十六个分支的知识地图 + 80 张概念卡 + 公式 + 方法 + 章节自测 + 交互模拟，离线可用。">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23120e1b'/%3E%3Ctext x='16' y='22' font-size='18' text-anchor='middle' fill='%23b18ce0' font-family='serif'%3E化%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/base.css?v=3">
+</head>
+<body>
+  <div class="topbar">
+    <div class="topbar-in">
+      <a class="brand" href="./">
+        <span class="brand-seal">化</span>
+        <span class="brand-txt"><b>化学</b><small>高中板块</small></span>
+      </a>
+      <nav class="topnav">
+        <a class="home" href="./">总览</a>
+        <a href="highschool.html">高中化学</a>
+        <a href="undergrad.html">大学化学</a>
+        <a href="tools.html">交互模拟</a>
+        <a href="lab.html">可视化实验室</a>
+        <a href="#about">关于</a>
+      </nav>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <header class="hero">
+      <p class="hero-eyebrow">板块 01 · 新课标 必修 + 选择性必修</p>
+      <h1>高中化学<span class="hero-eyebrow" style="display:inline;letter-spacing:.1em;color:var(--teal)"> 知识地图</span></h1>
+      <p class="hero-sub">从物质分类到物质结构，拆成十六个分支，每支给出<strong style="color:var(--teal-2)">核心概念</strong>、<strong style="color:var(--teal-2)">方法套路</strong>与<strong style="color:var(--teal-2)">易错点</strong>。配物质的量、pH、平衡移动等模拟，边看边动。想看这些结论在大学里怎么被重做一遍，去 <a href="undergrad.html#ug-bridge" style="color:var(--teal-2);border-bottom:1px solid var(--line)">大学板块的衔接对照 ↗</a>。</p>
+      <div class="hero-stats">
+        <span class="chip"><b>16</b> 个分支</span>
+        <span class="chip"><b>80</b> 张概念卡</span>
+        <span class="chip"><b>32</b> 道章节自测</span>
+        <span class="chip"><b>4</b> 件交互模拟</span>
+      </div>
+    </header>
+
+    <section class="map" id="map">
+      <div class="sec-head"><span class="no">壹</span><h2>知识总览</h2><span class="en">MAP</span></div>
+      <p class="branch-sum">从「眼前这堆物质」到「原子怎么排」，顺序大致按课本脉络。点击任意一块跳到对应分支。</p>
+      <div class="map-grid" id="mapGrid"></div>
+    </section>
+
+    <div id="branches"></div>
+
+    <section class="about" id="about">
+      <div class="sec-head"><span class="no">贰</span><h2>关于这份参考</h2><span class="en">ABOUT</span></div>
+      <div class="note">
+        <b>怎么用：</b>这是一份<strong>梳理型</strong>自学地图，不是逐题的习题集，也不是押题卷。每一支给出「该记什么、怎么分析、常错在哪」，适合复习时快速定位薄弱分支，或临考前过一遍框架。<br><br>
+        <b>依据：</b>内容按<strong>新课标</strong>（人教新版体系）的必修与选择性必修模块组织，公式与结论以教材为准。<br><br>
+        <b>模拟：</b>「交互模拟」页的物质的量与浓度、pH 与指示剂、平衡移动、元素周期表，全部在浏览器本地计算并实时绘制，<strong>页面访问量由 51.la 统计，站内输入不上传</strong>。<br><br>
+        <b>说明：</b>学习建议结合课本与课堂实验。本站不替代系统学习，也不对任何考试结果作承诺；涉及实际实验操作与试剂安全时，请以教材与实验室规程为准。<br><br>
+        <b>往上走：</b>高中里的「化合价 / 勒夏特列 / pH / 电子层 / 官能团」，到大学会分别变成「电极电势与 Nernst 方程 / 化学势与 ΔG / 活度与质子条件 / 四个量子数与原子轨道 / 反应机理与电子效应」。<a href="undergrad.html#ug-bridge" style="color:var(--teal-2);border-bottom:1px solid var(--line)">大学板块列了 10 组对照 ↗</a>。
+      </div>
+    </section>
+  </div>
+
+  <footer>
+    <div class="foot-in">
+      <span>化学 · 高中板块</span>
+      <span>纯静态 · 客户端渲染 · 离线可用</span>
+      <span><a href="./">总览</a> · <a href="undergrad.html">大学化学</a> · <a href="tools.html">交互模拟</a> · <a href="../">揽月集</a></span>
+    </div>
+  </footer>
+
+  <script src="assets/data.js?v=1"></script>
+  <script src="assets/quiz.js?v=1"></script>
+  <script src="assets/site.js?v=3"></script>
+
+<!-- 访问统计 · 51.la｜moonlight.lxi.be 全站共用同一 id，按页面路径分别计数。断网或 SDK 被拦截时自动跳过，不影响页面功能 -->
+<script charset="UTF-8" id="LA_COLLECT" src="//sdk.51.la/js-sdk-pro.min.js"></script>
+<script>if (window.LA) { LA.init({id:"3RnjPXpMzDqxz0Kt",ck:"3RnjPXpMzDqxz0Kt"}); }</script>
+</body>
+</html>

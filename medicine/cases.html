@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>系统整合病例 · 临床医学</title>
+<meta name="description" content="临床医学 16 个系统整合教学病例：按心血管、呼吸、消化、肾脏、内分泌、血液、神经感染、妇产儿科与急症分类，每例展开主诉→机制→体征→关键检查→鉴别诊断→处置六步推理链，附 12 道病例自测与解法。">
+<meta property="og:title" content="系统整合病例 · 临床医学">
+<meta property="og:description" content="临床医学 16 个系统整合教学病例：按心血管、呼吸、消化、肾脏、内分泌、血液、神经感染、妇产儿科与急症分类，每例展开主诉→机制→体征→关键检查→鉴别诊断→处置六步推理链，附 12 道病例自测与解法。">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230c1827'/%3E%3Ctext x='16' y='22' font-size='18' text-anchor='middle' fill='%236fa8dc' font-family='serif'%3E医%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/base.css?v=4">
+</head>
+<body>
+  <div class="topbar">
+    <div class="topbar-in">
+      <a class="brand" href="./">
+        <span class="brand-seal">医</span>
+        <span class="brand-txt"><b>临床医学</b><small>病例推理</small></span>
+      </a>
+      <nav class="topnav">
+        <a class="home" href="./">总览</a>
+        <a href="preclinical.html">基础医学</a>
+        <a href="clinical.html">临床医学</a>
+        <a href="skills.html">临床技能</a>
+        <a href="lab.html">定量实验室</a>
+        <a class="on" href="cases.html">病例推理</a>
+        <a href="#about">关于</a>
+      </nav>
+    </div>
+  </div>
+  <div class="wrap">
+    <header class="hero">
+      <p class="hero-eyebrow">INTEGRATION · 系统整合病例</p>
+      <h1>病例推理<span class="hero-eyebrow" style="display:inline;letter-spacing:.1em;color:var(--teal)"> 六步链</span></h1>
+      <p class="hero-sub">16 个教学病例，每个都从<strong style="color:var(--teal-2)">主诉与床边</strong>出发，沿「机制 → 体征与病理生理 → 关键检查 → 鉴别诊断 → 处置原则」走一遍，把基础医学的机制和临床课程的决定接起来。按系统筛选，点卡片展开；末尾 12 道病例自测含解法。</p>
+      <div class="hero-stats">
+        <span class="chip"><b>16</b> 个整合病例</span>
+        <span class="chip"><b>8</b> 个系统 / 主题</span>
+        <span class="chip"><b>6</b> 步推理链</span>
+        <span class="chip"><b>12</b> 道病例自测</span>
+      </div>
+      <p class="hero-jump"><a href="preclinical.html">回基础医学 ↗</a>　·　<a href="clinical.html#ug-bridge">看 14 组衔接对照 ↗</a>　·　<a href="lab.html">去定量实验室 ↗</a></p>
+    </header>
+
+    <section class="map" id="cases">
+      <div class="sec-head"><span class="no">壹</span><h2>病例库</h2><span class="en">CASE LIBRARY</span></div>
+      <p class="branch-sum">病例按「器官系统 / 主题」归类：心血管、呼吸、消化、肾脏与电解质、内分泌代谢、血液、神经与感染、妇产儿科与急症。每张卡列出对应的基础机制与可用的可视化工具，方便边看边调参数。</p>
+      <div class="case-filters" id="caseFilters"></div>
+      <div class="case-grid" id="caseGrid"></div>
+    </section>
+
+    <section class="map" id="case-quiz-sec">
+      <div class="sec-head"><span class="no">贰</span><h2>病例自测</h2><span class="en">CASE QUIZ</span></div>
+      <p class="branch-sum">12 道题按病例顺序排，考的是「下一步该做什么 / 这个数值说明什么 / 哪条机制解释得通」。答完可展开解法。</p>
+      <div id="caseQuiz"></div>
+    </section>
+
+    <section class="about" id="about">
+      <div class="sec-head"><span class="no">叁</span><h2>关于这份参考</h2><span class="en">ABOUT</span></div>
+      <div class="note">
+        <b>定位：</b>病例是<strong>教学用简化情境</strong>，不是真实病历，也不是诊疗路径或临床路径。它用来练「把机制翻译成床边判断」的思维顺序，真实患者的表现、合并症、用药史与社会因素远比这里复杂。<br><br>
+        <b>依据：</b>病例题材与推理框架参考《中国本科医学教育标准 — 临床医学专业》对临床推理与首诊处置能力的要求、PBL / OSCE / 标准化病人的常见训练结构，以及 AAMC / LCME 体系「器官系统模块 + 纵向临床技能」的整合方式；检查与处置的表述按通行教材与常见教学案例整理，各版指南会更新。<br><br>
+        <b>重要声明：</b><strong>本页不构成任何诊断、治疗、用药或处置建议，不能用于真实患者照护</strong>。所有阈值、参考区间与药物剂量均为教学近似；真实临床决策必须以现行指南、药品说明书、所在机构规程与上级医师判断为准。<br><br>
+        <b>技术：</b>纯静态、客户端渲染，病例数据与题库都在本地 JS 里；页面访问量由 51.la 统计，站内输入不上传。
+      </div>
+    </section>
+  </div>
+
+  <footer>
+    <div class="foot-in">
+      <span>临床医学 · 系统整合病例</span>
+      <span>纯静态 · 客户端渲染 · 离线可用</span>
+      <span><a href="./">总览</a> · <a href="preclinical.html">基础医学</a> · <a href="clinical.html">临床医学</a> · <a href="../">揽月集</a></span>
+    </div>
+  </footer>
+
+  <script src="assets/case-data.js?v=4"></script>
+  <script src="assets/case-quiz.js?v=4"></script>
+  <script src="assets/cases.js?v=4"></script>
+
+<!-- 访问统计 · 51.la｜moonlight.lxi.be 全站共用同一 id，按页面路径分别计数。断网或 SDK 被拦截时自动跳过，不影响页面功能 -->
+<script charset="UTF-8" id="LA_COLLECT" src="//sdk.51.la/js-sdk-pro.min.js"></script>
+<script>if (window.LA) { LA.init({id:"3RnjPXpMzDqxz0Kt",ck:"3RnjPXpMzDqxz0Kt"}); }</script>
+</body>
+</html>

@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>高中物理 · 物理（板块 01）</title>
+<meta name="description" content="物理站 · 高中板块：按新课标梳理运动学、牛顿定律、曲线运动、万有引力、机械能、动量、静电场、恒定电流、磁场、电磁感应、振动与波、热学、光学、近代物理等十七个分支，含核心公式、分析思路、章节自测与纯前端交互模拟。">
+<meta property="og:title" content="高中物理 · 物理（板块 01）">
+<meta property="og:description" content="十七个分支的知识地图 + 公式 + 方法 + 章节自测 + 交互模拟，离线可用。">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23120f0b'/%3E%3Ctext x='16' y='22' font-size='18' text-anchor='middle' fill='%23e0a458' font-family='serif'%3E物%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/base.css?v=3">
+</head>
+<body>
+  <div class="topbar">
+    <div class="topbar-in">
+      <a class="brand" href="./">
+        <span class="brand-seal">物</span>
+        <span class="brand-txt"><b>物理</b><small>高中板块</small></span>
+      </a>
+      <nav class="topnav">
+        <a class="home" href="./">总览</a>
+        <a href="highschool.html">高中物理</a>
+        <a href="undergrad.html">大学物理</a>
+        <a href="tools.html">交互模拟</a>
+        <a href="lab.html">可视化实验室</a>
+        <a href="#about">关于</a>
+      </nav>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <header class="hero">
+      <p class="hero-eyebrow">板块 01 · 新课标 必修 + 选择性必修</p>
+      <h1>高中物理<span class="hero-eyebrow" style="display:inline;letter-spacing:.1em;color:var(--teal)"> 知识地图</span></h1>
+      <p class="hero-sub">从运动学到近代物理，拆成十七个分支，每支给出<strong style="color:var(--teal-2)">核心公式</strong>、<strong style="color:var(--teal-2)">分析思路</strong>与<strong style="color:var(--teal-2)">易错点</strong>。配匀变速、抛体、简谐运动等模拟，边看边动。想看这些结论在大学里怎么被重做一遍，去 <a href="undergrad.html#ug-bridge" style="color:var(--teal-2);border-bottom:1px solid var(--line)">大学板块的衔接对照 ↗</a>。</p>
+      <div class="hero-stats">
+        <span class="chip"><b>17</b> 个分支</span>
+        <span class="chip"><b>34</b> 道章节自测</span>
+        <span class="chip"><b>4</b> 件交互模拟</span>
+        <span class="chip"><b>离线</b> 可用</span>
+      </div>
+    </header>
+
+    <section class="map" id="map">
+      <div class="sec-head"><span class="no">壹</span><h2>知识总览</h2><span class="en">MAP</span></div>
+      <p class="branch-sum">从力学到近代物理，顺序大致按课本脉络。点击任意一块跳到对应分支。</p>
+      <div class="map-grid" id="mapGrid"></div>
+    </section>
+
+    <div id="branches"></div>
+
+    <section class="about" id="about">
+      <div class="sec-head"><span class="no">贰</span><h2>关于这份参考</h2><span class="en">ABOUT</span></div>
+      <div class="note">
+        <b>怎么用：</b>这是一份<strong>梳理型</strong>自学地图，不是逐题的习题集，也不是押题卷。每一支给出"该记什么公式、怎么分析、常错在哪"，适合复习时快速定位薄弱分支，或临考前过一遍框架。<br><br>
+        <b>依据：</b>内容按<strong>新课标</strong>（人教新版体系）的必修与选择性必修模块组织，公式与结论以教材为准。<br><br>
+        <b>模拟：</b>「交互模拟」页的匀变速计算、抛体动画、力的合成、简谐运动，全部在浏览器本地计算并实时绘制，<strong>页面访问量由 51.la 统计，站内输入不上传</strong>。<br><br>
+        <b>说明：</b>学习建议结合课本与课堂实验。本站不替代系统学习，也不对任何考试结果作承诺；涉及实际测量时请以实验为准。<br><br>
+        <b>往上走：</b>高中里的「牛顿定律 / 电场电势 / 简谐运动 / 玻尔能级」，到大学会分别变成「拉格朗日方程 / 麦克斯韦方程组 / 简正模与共振 / 薛定谔方程」。<a href="undergrad.html#ug-bridge" style="color:var(--teal-2);border-bottom:1px solid var(--line)">大学板块列了 10 组对照 ↗</a>。
+      </div>
+    </section>
+  </div>
+
+  <footer>
+    <div class="foot-in">
+      <span>物理 · 高中板块</span>
+      <span>纯静态 · 客户端渲染 · 离线可用</span>
+      <span><a href="./">总览</a> · <a href="undergrad.html">大学物理</a> · <a href="tools.html">交互模拟</a> · <a href="../">揽月集</a></span>
+    </div>
+  </footer>
+
+  <script src="assets/data.js?v=1"></script>
+  <script src="assets/quiz.js?v=1"></script>
+  <script src="assets/site.js?v=3"></script>
+
+<!-- 访问统计 · 51.la｜moonlight.lxi.be 全站共用同一 id，按页面路径分别计数。断网或 SDK 被拦截时自动跳过，不影响页面功能 -->
+<script charset="UTF-8" id="LA_COLLECT" src="//sdk.51.la/js-sdk-pro.min.js"></script>
+<script>if (window.LA) { LA.init({id:"3RnjPXpMzDqxz0Kt",ck:"3RnjPXpMzDqxz0Kt"}); }</script>
+</body>
+</html>
