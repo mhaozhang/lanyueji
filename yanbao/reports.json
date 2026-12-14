@@ -1,0 +1,175 @@
+{
+  "title": "18 份顶级投行 · 2027 年展望研报库",
+  "subtitle": "高盛 / 摩根大通 / 瑞银 / 汇丰等机构 2027 投资展望原文与要点",
+  "source_tweet": "https://x.com/SolhawkGo/status/2130847698400272801",
+  "collected": "2026-12-11",
+  "disclaimer": "本页仅收录公开研报原文与摘要，不构成任何投资建议。报告版权归原发布机构所有。",
+  "reports": [
+    {
+      "id": "01",
+      "org": "摩根大通资管",
+      "title": "2027 年投资展望",
+      "file": "reports/pdfs/01-jpm-am-investment-outlook-2027.pdf",
+      "type": "pdf",
+      "source": "https://cdn.jpmorganfunds.com/content/dam/jpm-am-aem/global/en/insights/market-insights/investment-outlook-2027.pdf",
+      "avail": true
+    },
+    {
+      "id": "02",
+      "org": "摩根士丹利",
+      "title": "2027 年股票市场投资展望",
+      "file": "reports/html/02-morgan-stanley-2027-outlook.html",
+      "type": "html",
+      "source": "https://www.morganstanley.com/insights/articles/stock-market-investment-outlook-2027",
+      "avail": true
+    },
+    {
+      "id": "03",
+      "org": "瑞银 UBS",
+      "title": "2027 年度展望（CIO House View）",
+      "file": "reports/html/03-ubs-2027-annual-outlook.html",
+      "type": "html",
+      "source": "https://www.ubs.com/global/en/wealthmanagement/insights/chief-investment-office/house-view/daily/2026/latest-18112026.html",
+      "avail": true
+    },
+    {
+      "id": "04",
+      "org": "高盛",
+      "title": "2027 全球市场展望：成长阵痛（10 大主题）",
+      "file": "reports/pdfs/04-goldman-2027-global-markets.pdf",
+      "type": "pdf",
+      "source": "https://www.goldmansachs.com/insights/goldman-sachs-research/global-markets-outlook-growing-pains",
+      "avail": true
+    },
+    {
+      "id": "05",
+      "org": "巴克莱私人银行",
+      "title": "2027 年展望",
+      "file": "reports/html/05-barclays-private-bank-2027.html",
+      "type": "html",
+      "source": "https://privatebank.barclays.com/insights/outlook-2027-11-2026/",
+      "avail": true
+    },
+    {
+      "id": "06",
+      "org": "摩根大通私人银行",
+      "title": "2027 年展望",
+      "file": "reports/pdfs/06-jpm-private-bank-outlook-2027.pdf",
+      "type": "pdf",
+      "source": "https://www.jpmorgan.com/content/dam/jpmorgan/documents/wealth-management/outlook-2027.pdf",
+      "avail": true
+    },
+    {
+      "id": "07",
+      "org": "PGIM",
+      "title": "2027 年市场展望",
+      "file": "reports/html/07-pgim-2027-year-ahead.html",
+      "type": "html",
+      "source": "https://www.pgim.com/us/en/institutional/exp/2027-year-ahead",
+      "avail": true
+    },
+    {
+      "id": "08",
+      "org": "DWS 德意志资管",
+      "title": "2027 年十大投资主题",
+      "file": "reports/html/08-dws-10-themes-2027.html",
+      "type": "html",
+      "source": "https://www.deutsche-am.com/en-us/insights/cio-view/macro/10-themes-for-the-year-ahead/",
+      "avail": true
+    },
+    {
+      "id": "09",
+      "org": "汇丰私人银行",
+      "title": "Think Future 2027 未来展望",
+      "file": "reports/pdfs/09-hsbc-think-future-2027.pdf",
+      "type": "pdf",
+      "source": "https://www.hsbc.com.my/content/dam/hsbc/en/docs/wealth-insights/market-outlook/investment-outlook/think-future-2027.pdf",
+      "avail": true
+    },
+    {
+      "id": "10",
+      "org": "桑坦德",
+      "title": "The Year Ahead 2027",
+      "file": "reports/pdfs/10-santander-year-ahead-2027.pdf",
+      "type": "pdf",
+      "source": "https://www.santander.com/content/dam/santander-com/es/contenido-paginas/sala-de-comunicacion/the-year-ahead-2027/the-year-ahead-2027-report.pdf",
+      "avail": true
+    },
+    {
+      "id": "11",
+      "org": "高盛",
+      "title": "2027 全球宏观展望：GDP +2.8%、油价下行",
+      "file": "reports/html/11-goldman-2027-macro-outlook.html",
+      "type": "html",
+      "source": "https://www.goldmansachs.com/insights/articles/the-global-economy-is-forecast-to-grow-2-point-8-percent-in-2027-as-oil-prices-decline",
+      "avail": true,
+      "extra": {
+        "label": "口播文稿 PDF",
+        "file": "reports/pdfs/11-goldman-2027-macro-transcript.pdf"
+      }
+    },
+    {
+      "id": "12",
+      "org": "景顺 Invesco",
+      "title": "2027 投资展望：超越集中度",
+      "file": "reports/pdfs/12-invesco-2027-outlook.pdf",
+      "type": "pdf",
+      "source": "https://www.invesco.com/content/dam/invesco/hk/en/pdf/insights/2026/november/invesco-2027-investment-outlook-beyond-concentration-november-2027.pdf",
+      "avail": true
+    },
+    {
+      "id": "13",
+      "org": "荷兰国际 ING",
+      "title": "2027 全球展望：权力博弈",
+      "file": "reports/html/13-ing-global-outlook-2027.html",
+      "type": "html",
+      "source": "https://think.ing.com/reports/ing-global-outlook-power-play-report/",
+      "avail": true
+    },
+    {
+      "id": "14",
+      "org": "摩根大通资管",
+      "title": "2027 年市场展望（亚太）",
+      "file": "reports/pdfs/14-jpm-am-market-outlook-2027.pdf",
+      "type": "pdf",
+      "source": "https://am.jpmorgan.com/content/dam/jpm-am-aem/asiapacific/regional/en/insights/market-insights/market-outlook-2027/MI-Market%20Outlook%202027.pdf",
+      "avail": true
+    },
+    {
+      "id": "15",
+      "org": "纽伯格伯曼",
+      "title": "Solving for 2027",
+      "file": "reports/html/15-neuberger-berman-solving-2027.html",
+      "type": "html",
+      "source": "https://www.nb.com/insights/webinar-replay-solving-for-2027",
+      "avail": true
+    },
+    {
+      "id": "16",
+      "org": "荷兰银行 ABN AMRO",
+      "title": "2027 全球经济展望：韧性有多强",
+      "file": "reports/html/16-abn-amro-global-outlook-2027.html",
+      "type": "html",
+      "source": "https://www.abnamro.com/research/en/our-research/global-outlook-how-resilient-is-resilience",
+      "avail": true
+    },
+    {
+      "id": "17",
+      "org": "EFG International",
+      "title": "2027 年展望",
+      "file": "reports/html/17-efg-2027-outlook.html",
+      "type": "html",
+      "source": "https://www.efginternational.com/us/insights/outlook-2027.html",
+      "avail": true
+    },
+    {
+      "id": "18",
+      "org": "哥伦比亚线程针",
+      "title": "2027 多元资产展望：技术顺风、地缘逆风",
+      "file": "reports/pdfs/18-columbia-threadneedle-2027.pdf",
+      "type": "pdf",
+      "source": "https://docs.columbiathreadneedle.com/documents/Multi-Asset%20Investment%20Outlook%202027%20-%20Technological%20tailwind,%20geopolitical%20headwind.pdf?inline=true",
+      "avail": true
+    }
+  ]
+}
