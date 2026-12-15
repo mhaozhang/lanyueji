@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>2027 投行研报库 · 18 份顶级机构展望</title>
+<title>研报库 · 2027 展望与中国政策专题</title>
 <style>
 :root{
   --bg:#0d1117; --card:#161b22; --card2:#1c2129; --line:#2a3038;
@@ -17,7 +17,7 @@ header{border-bottom:1px solid var(--line);background:linear-gradient(180deg,#11
 .hero{padding:52px 0 40px}
 .badge{display:inline-block;font-size:12px;letter-spacing:2px;color:var(--gold);border:1px solid var(--gold);border-radius:20px;padding:4px 14px;margin-bottom:20px}
 h1{font-size:34px;font-weight:700;letter-spacing:-.5px;margin-bottom:12px;background:linear-gradient(90deg,#fff,#d4a853);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
-.lead{color:var(--sub);font-size:15px;max-width:760px}
+.lead{color:var(--sub);font-size:15px;max-width:780px}
 .meta{margin-top:20px;display:flex;gap:28px;flex-wrap:wrap;font-size:13px;color:var(--dim)}
 .meta b{color:var(--gold2);font-size:18px;font-weight:600;display:block}
 nav{border-bottom:1px solid var(--line);background:var(--card);position:sticky;top:0;z-index:20}
@@ -25,48 +25,86 @@ nav .wrap{display:flex;gap:4px;align-items:center;height:56px}
 nav a{color:var(--sub);text-decoration:none;font-size:14px;padding:8px 16px;border-radius:6px;transition:.15s}
 nav a:hover{background:var(--card2);color:var(--txt)}
 nav a.active{color:var(--gold);background:rgba(212,168,83,.1)}
-.brand{margin-right:auto;font-weight:700;color:var(--gold);font-size:16px;letter-spacing:.5px}
 main{padding:36px 0 60px}
 .sec-title{font-size:20px;font-weight:650;margin-bottom:6px;display:flex;align-items:center;gap:10px}
 .sec-desc{color:var(--dim);font-size:13px;margin-bottom:24px}
+.new-badge{font-size:10px;letter-spacing:1px;color:#0d1117;background:var(--gold);border-radius:4px;padding:2px 7px;font-weight:700}
 .filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:26px}
 .filters button{background:var(--card);border:1px solid var(--line);color:var(--sub);padding:7px 15px;border-radius:20px;font-size:13px;cursor:pointer;transition:.15s}
 .filters button:hover{border-color:var(--gold);color:var(--txt)}
 .filters button.on{background:var(--gold);color:#0d1117;border-color:var(--gold);font-weight:600}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:16px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px;display:flex;flex-direction:column;transition:.18s;position:relative;overflow:hidden}
-.card:hover{border-color:var(--gold);transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,0,0,.35)}
-.card .num{position:absolute;top:16px;right:18px;font-size:40px;font-weight:800;color:rgba(255,255,255,.04);line-height:1}
-.org{font-size:12px;color:var(--gold);font-weight:600;letter-spacing:.5px;margin-bottom:6px}
-.card h3{font-size:16px;font-weight:600;margin-bottom:10px;line-height:1.45;padding-right:30px}
-.tags{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+/* 最新置顶区 */
+.fresh{background:linear-gradient(135deg,rgba(212,168,83,.07),rgba(212,168,83,.01));border:1px solid rgba(212,168,83,.28);border-radius:14px;padding:22px;margin-bottom:38px}
+.fresh-head{display:flex;align-items:center;gap:10px;margin-bottom:4px}
+.fresh-head h2{font-size:19px;font-weight:700;color:var(--gold2)}
+.fresh-desc{color:var(--sub);font-size:13px;margin-bottom:18px}
+.fresh-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
+.fcard{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px;display:flex;flex-direction:column;transition:.18s;position:relative}
+.fcard:hover{border-color:var(--gold)}
+.fcard .fdate{font-size:11px;color:var(--gold);letter-spacing:.5px;margin-bottom:6px;display:flex;align-items:center;gap:8px}
+.fcard h3{font-size:15px;font-weight:650;line-height:1.5;margin-bottom:10px}
+.fcard .fmeta{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
 .tag{font-size:11px;background:var(--card2);border:1px solid var(--line);color:var(--sub);border-radius:4px;padding:2px 8px}
 .tag.pdf{color:var(--red);border-color:#5a2b28}
-.tag.html{color:var(--blue);border-color:#234566}
-.card .acts{margin-top:auto;display:flex;gap:8px;flex-wrap:wrap}
-.btn{font-size:12px;text-decoration:none;padding:7px 13px;border-radius:6px;border:1px solid var(--line);color:var(--txt);text-decoration:none;transition:.15s;display:inline-flex;align-items:center;gap:5px}
+.facts{margin-top:auto}
+.btn{font-size:12px;text-decoration:none;padding:7px 12px;border-radius:6px;border:1px solid var(--line);color:var(--txt);transition:.15s;display:inline-flex;align-items:center;gap:5px}
 .btn.primary{background:var(--gold);color:#1a1408;border-color:var(--gold);font-weight:600}
 .btn.primary:hover{background:var(--gold2)}
 .btn:hover{border-color:var(--gold);color:var(--gold2)}
-.card.flash{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold),0 8px 30px rgba(212,168,83,.15)}
+/* 折叠解读面板 */
+details.an{grid-column:1/-1;margin-top:10px;border-top:1px dashed var(--line);padding-top:10px}
+details.an summary{cursor:pointer;list-style:none;color:var(--gold2);font-size:12.5px;font-weight:600;display:flex;align-items:center;gap:6px;user-select:none;padding:4px 0}
+details.an summary::-webkit-details-marker{display:none}
+details.an summary::before{content:"▸";font-size:12px;transition:transform .15s}
+details.an[open] summary::before{transform:rotate(90deg)}
+details.an summary:hover{color:var(--gold)}
+.an-body{margin-top:10px;font-size:13px;color:#cdd6e0;line-height:1.7}
+.an-body .lead-s{background:rgba(212,168,83,.08);border-left:2px solid var(--gold);border-radius:0 6px 6px 0;padding:9px 12px;margin-bottom:12px;color:#e6dcc4}
+.an-body h4{font-size:12px;color:var(--gold);letter-spacing:.5px;margin:12px 0 6px;text-transform:uppercase}
+.an-body ul{margin:0 0 6px;padding-left:18px}
+.an-body li{margin:6px 0}
+.an-body .take{background:var(--card2);border:1px solid var(--line);border-radius:8px;padding:11px 13px;margin-top:10px}
+.an-body .take b{color:var(--gold2)}
+/* 报告清单 */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:16px}
+.rcard{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px;display:flex;flex-direction:column;transition:.2s}
+.rcard:hover{border-color:#3d4652;background:var(--card2)}
+.rhead{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.rid{font-family:ui-monospace,monospace;font-size:12px;color:var(--dim)}
+.rtype{font-size:10px;letter-spacing:1px;border:1px solid;border-radius:4px;padding:1px 7px;font-weight:600}
+.rorg{font-size:12px;color:var(--gold);margin-bottom:5px}
+.rtitle{font-size:15px;font-weight:600;line-height:1.5}
+.rdate{font-size:11px;color:var(--dim);margin-top:4px}
+.ractions{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
 footer{border-top:1px solid var(--line);margin-top:60px;padding:28px 0;color:var(--dim);font-size:12px}
-footer a{color:var(--sub)}
 .notice{background:rgba(212,168,83,.08);border:1px solid rgba(212,168,83,.3);border-radius:8px;padding:14px 18px;font-size:13px;color:var(--sub);margin:24px 0}
 .notice b{color:var(--gold2)}
-@media(max-width:640px){h1{font-size:26px}.hero{padding:36px 0 28px}.wrap{padding:0 16px}}
+@media(max-width:640px){
+  body{overflow-x:hidden}
+  h1{font-size:24px;word-break:break-word}.hero{padding:34px 0 26px}.wrap{padding:0 16px}
+  nav .wrap>span{display:none}
+  nav a{padding:8px 12px}
+  .fresh{padding:16px}.fresh-grid{grid-template-columns:1fr;min-width:0}
+  .fresh-head{flex-wrap:wrap}
+  .fresh-head h2{font-size:16px;word-break:break-word}
+  .grid{grid-template-columns:1fr;min-width:0}
+  .an-body{font-size:12.5px;word-break:break-word}
+  .meta{gap:18px}
+  #search{width:100%}
+}
 </style>
 </head>
 <body>
 <header>
   <div class="wrap hero">
-    <span class="badge">RESEARCH LIBRARY · 2027</span>
-    <h1>18 份顶级投行 · 2027 展望研报库</h1>
-    <p class="lead">高盛、摩根大通、瑞银、汇丰、摩根士丹利等 18 家机构 2027 年投资展望原文集中归档。<b style="color:var(--gold2)">9 份 PDF 可在线阅读原文</b>（含高盛 17 页全球市场展望等），其余网页版可跳转原文；配套中文要点与押注方向见「研报分析」页。</p>
+    <span class="badge">RESEARCH LIBRARY · UPDATED 2026-12-15</span>
+    <h1>投行研报库 · 2027 展望与中国政策专题</h1>
+    <p class="lead">野村、摩根士丹利、摩根大通最新中央经济工作会议（CEWC）解读置顶，<b style="color:var(--gold2)">每篇都附可点开的中文解读</b>；下方为高盛、瑞银、汇丰等机构 2027 年投资展望原文。点「我的解读」展开要点与解读。</p>
     <div class="meta">
-      <div><b>18</b>机构报告</div>
+      <div><b id="totalCount">–</b>报告总数</div>
       <div><b id="pdfCount">–</b>PDF 原文</div>
       <div><b id="webCount">–</b>网页报告</div>
-      <div><b>2026-12-11</b>归档日期</div>
+      <div><b id="anaCount">–</b>附中文解读</div>
     </div>
   </div>
 </header>
@@ -79,30 +117,73 @@ footer a{color:var(--sub)}
   </div>
 </nav>
 
-<main class="wrap" style="padding:32px 24px 64px">
+<main class="wrap">
+  <section class="fresh" id="freshSec">
+    <div class="fresh-head"><span class="new-badge">最新</span><h2>最新研报 · 12 月中央经济工作会议（CEWC）</h2></div>
+    <p class="fresh-desc">按你最新发来的顺序置顶。每篇点「📖 我的解读」展开中文要点与解读。</p>
+    <div class="fresh-grid" id="freshGrid"></div>
+  </section>
+
   <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:8px">
-    <div class="sec-title">报告清单</div>
+    <div class="sec-title">全部报告清单</div>
     <input id="search" placeholder="搜索机构 / 标题…" style="background:var(--card);border:1px solid var(--line);border-radius:6px;color:var(--txt);padding:8px 14px;font-size:13px;width:240px;outline:none">
   </div>
-  <div class="sec-desc">点击「在线阅读」打开已下载的原文副本，「原文链接」前往机构官网。</div>
+  <div class="sec-desc">「在线阅读」打开已下载的原文副本；带解读的报告点「📖 我的解读」展开。</div>
   <div class="filters" id="filters"></div>
   <div class="grid" id="grid"></div>
   <div class="notice">
-    <b style="color:var(--gold2)">说明</b> · 本报告库仅作个人研究归档，<b>不构成投资建议</b>。研报版权归各发布机构所有。部分网页型报告受原站限制，以「原文链接」为准；PDF 副本为公开渠道获取。
+    <b style="color:var(--gold2)">说明</b> · 「我的解读」为基于报告原文的中文梳理与个人判断，<b>不构成投资建议</b>。报告版权归各发布机构所有。PDF 副本为公开渠道获取，仅作个人研究归档。
   </div>
 </main>
 
+<footer><div class="wrap">研报库 · 归档更新 2026-12-15 · 最新 CEWC 专题三篇 + 2027 年度展望 · 不构成投资建议</div></footer>
+
 <script>
 let DATA=null;
-const grid=document.getElementById('grid');
-const esc=s=>String(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const grid=document.getElementById('grid'), freshGrid=document.getElementById('freshGrid');
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+// 折叠解读面板 HTML
+function analysisHTML(x){
+  if(!x.analysis) return '';
+  const a=x.analysis;
+  let h='<details class="an"><summary>📖 我的解读 · 点开看</summary><div class="an-body">';
+  if(a.summary) h+='<div class="lead-s">'+esc(a.summary)+'</div>';
+  if(a.key_points&&a.key_points.length){
+    h+='<h4>核心要点</h4><ul>';
+    a.key_points.forEach(k=>h+='<li>'+esc(k)+'</li>');
+    h+='</ul>';
+  }
+  if(a.my_take) h+='<div class="take"><b>我的解读</b><br>'+esc(a.my_take)+'</div>';
+  h+='</div></details>';
+  return h;
+}
+
+// 置顶区：数据里带 date 且在前三的最新报告
+function renderFresh(reports){
+  const fresh=reports.filter(x=>x.analysis&&x.date).sort((a,b)=>String(b.date).localeCompare(String(a.date)));
+  if(!fresh.length){document.getElementById('freshSec').style.display='none';return;}
+  freshGrid.innerHTML=fresh.map(x=>{
+    const d=x.date||'';
+    return '<article class="fcard">'+
+      '<div class="fdate"><span class="new-badge">最新</span>'+esc(d)+'</div>'+
+      '<h3>'+esc(x.title)+'</h3>'+
+      '<div class="fmeta"><span class="tag">'+esc(x.org)+'</span><span class="tag pdf">PDF</span></div>'+
+      '<div class="facts"><a class="btn primary" href="'+esc(x.file)+'" target="_blank">在线阅读 ▸</a> '+
+      (x.source?'<a class="btn" href="'+esc(x.source)+'" target="_blank">机构原文</a>':'')+'</div>'+
+      analysisHTML(x)+
+    '</article>';
+  }).join('');
+}
 
 fetch('reports.json').then(r=>r.json()).then(d=>{
   DATA=d;
   const ok=d.reports.filter(x=>x.avail!==false);
-  const pdfs=ok.filter(x=>x.type==='pdf').length;
-  document.getElementById('pdfCount').textContent=pdfs;
-  document.getElementById('webCount').textContent=ok.length-pdfs;
+  document.getElementById('totalCount').textContent=d.reports.length;
+  document.getElementById('pdfCount').textContent=ok.filter(x=>x.type==='pdf').length;
+  document.getElementById('webCount').textContent=ok.filter(x=>x.type==='html').length;
+  document.getElementById('anaCount').textContent=d.reports.filter(x=>x.analysis).length;
+  renderFresh(d.reports);
   buildFilters(d.reports);
   render(d.reports);
 }).catch(e=>{grid.innerHTML='<div style="color:var(--red)">加载 reports.json 失败：'+esc(e)+'</div>'});
@@ -110,15 +191,16 @@ fetch('reports.json').then(r=>r.json()).then(d=>{
 function buildFilterBtn(label,fn){
   const b=document.createElement('button');
   b.textContent=label;b.className='fbtn';
-  b.onclick=()=>{document.querySelectorAll('.fbtn').forEach(x=>x.style.cssText='');b.style.cssText='background:var(--gold);color:#111;border-color:var(--gold)';fn()};
+  b.onclick=()=>{document.querySelectorAll('.fbtn').forEach(x=>x.classList.remove('on'));b.classList.add('on');fn()};
   document.getElementById('filters').appendChild(b);
 }
 function buildFilters(reports){
   const f=document.getElementById('filters');f.innerHTML='';
-  buildFilterBtn('全部',()=>render(reports));
+  const a=buildFilterBtn('全部',()=>render(reports));a.classList.add('on');
+  buildFilterBtn('有中文解读',()=>render(reports.filter(x=>x.analysis)));
   buildFilterBtn('PDF 原文',()=>render(reports.filter(x=>x.type==='pdf')));
   buildFilterBtn('网页报告',()=>render(reports.filter(x=>x.type==='html')));
-  buildFilterBtn('美股 / 全球市场',()=>render(reports.filter(x=>/高盛|摩根士丹利|瑞银|摩根大通|巴克莱|景顺|纽伯格|哥伦比亚/.test(x.org))));
+  buildFilterBtn('CEWC / 中国政策',()=>render(reports.filter(x=>/野村|摩根士丹利|摩根大通|高盛|CEWC|中央经济/.test(x.org+x.title))));
 }
 function render(list){
   const kw=(document.getElementById('search').value||'').trim().toLowerCase();
@@ -128,43 +210,23 @@ function render(list){
     const c=x.type==='pdf'?'var(--red)':'var(--blue)';
     let read;
     if(x.avail===false){
-      read=`<a class="btn" href="${esc(x.source)}" target="_blank">原文链接 ▸</a>`;
-    }else if(x.type==='pdf'){
-      read=`<a class="btn primary" href="${esc(x.file)}" target="_blank">在线阅读 ▸</a>`;
+      read='<a class="btn" href="'+esc(x.source)+'" target="_blank">原文链接 ▸</a>';
     }else{
-      read=`<a class="btn primary" href="${esc(x.file)}" target="_blank">在线阅读 ▸</a>`;
-      if(x.extra) read+=`<a class="btn" href="${esc(x.extra.file)}" target="_blank">${esc(x.extra.label)}</a>`;
-      read+=`<a class="btn ghost" href="${esc(x.source)}" target="_blank">来源</a>`;
+      read='<a class="btn primary" href="'+esc(x.file)+'" target="_blank">在线阅读 ▸</a>';
+      if(x.extra) read+='<a class="btn" href="'+esc(x.extra.file)+'" target="_blank">'+esc(x.extra.label)+'</a>';
+      if(x.source) read+='<a class="btn" href="'+esc(x.source)+'" target="_blank">来源</a>';
     }
-    return `<article class="rcard">
-      <div class="rhead"><span class="rid">${esc(x.id)}</span><span class="rtype" style="color:${c};border-color:${c}">${tag}</span></div>
-      <div class="rorg">${esc(x.org)}</div>
-      <div class="rtitle">${esc(x.title)}</div>
-      <div class="ractions">${read}</div>
-    </article>`;
+    return '<article class="rcard">'+
+      '<div class="rhead"><span class="rid">'+esc(x.id)+'</span><span class="rtype" style="color:'+c+';border-color:'+c+'">'+tag+'</span></div>'+
+      '<div class="rorg">'+esc(x.org)+(x.date?' · '+esc(x.date):'')+'</div>'+
+      '<div class="rtitle">'+esc(x.title)+'</div>'+
+      '<div class="ractions">'+read+'</div>'+
+      analysisHTML(x)+
+    '</article>';
   }).join('');
   if(!list.length) grid.innerHTML='<div style="color:var(--dim)">没有匹配的报告</div>';
 }
-document.getElementById('search').addEventListener('input',()=>{
-  if(DATA) render(DATA.reports);
-});
+document.getElementById('search').addEventListener('input',()=>{if(DATA) render(DATA.reports)});
 </script>
-<style>
-.fbtn{background:var(--card);color:var(--sub);border:1px solid var(--line);border-radius:18px;padding:6px 15px;font-size:13px;cursor:pointer;transition:.2s}
-.fbtn:hover{border-color:var(--gold);color:var(--gold2)}
-.rcard{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px;display:flex;flex-direction:column;min-height:172px;transition:.2s}
-.rcard:hover{border-color:#3d4652;background:var(--card2);transform:translateY(-2px)}
-.rhead{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
-.rid{font-family:ui-monospace,monospace;font-size:12px;color:var(--dim)}
-.rtype{font-size:10px;letter-spacing:1px;border:1px solid;border-radius:4px;padding:1px 7px;font-weight:600}
-.rorg{font-size:12px;color:var(--gold);margin-bottom:5px}
-.rtitle{font-size:16px;font-weight:600;line-height:1.5;flex:1}
-.ractions{display:flex;gap:8px;margin-top:16px}
-.btn{display:inline-block;font-size:12px;text-decoration:none;padding:6px 12px;border-radius:5px;border:1px solid var(--line);color:var(--sub);transition:.2s}
-.btn:hover{border-color:var(--gold);color:var(--gold2)}
-.btn.primary{background:var(--gold);color:#111;border-color:var(--gold);font-weight:600}
-.btn.primary:hover{background:var(--gold2)}
-.btn.ghost{color:var(--dim)}
-</style>
 </body>
 </html>
