@@ -176,7 +176,7 @@ function renderFresh(reports){
   }).join('');
 }
 
-fetch('reports.json').then(r=>r.json()).then(d=>{
+fetch('reports.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(d=>{
   DATA=d;
   const ok=d.reports.filter(x=>x.avail!==false);
   document.getElementById('totalCount').textContent=d.reports.length;
