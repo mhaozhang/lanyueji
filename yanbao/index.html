@@ -193,6 +193,7 @@ function buildFilterBtn(label,fn){
   b.textContent=label;b.className='fbtn';
   b.onclick=()=>{document.querySelectorAll('.fbtn').forEach(x=>x.classList.remove('on'));b.classList.add('on');fn()};
   document.getElementById('filters').appendChild(b);
+  return b;
 }
 function buildFilters(reports){
   const f=document.getElementById('filters');f.innerHTML='';
