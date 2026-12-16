@@ -78,6 +78,8 @@ dao/yi/index.html	22919	aa1be36f36a76787fef7c2442d8eae69
 dao/yi/physiognomy.js	12045	7e6959a531e9a72b81c4adc1a94030f2
 dao/yi/styles.css	36725	eb844c4d4195484006a8d1c4c34a3b77
 debug.html	10715	f57b1b668220f0688188e0e12b51d982
+dengxiazhi/articles.json	37645	3b33d4b573a8998faf8e8b4d805f704b
+dengxiazhi/index.html	8258	36e0d09972a0dd4ab515fd8e6cfbd1aa
 drama/app.js	33075	6f31bc63f1bae4c6f0f6c3506bc018da
 drama/index.html	2182	52abc0b6054d6fbf7702d09af870a5ba
 drama/seed.js	3493	4242c30457424464b07e6b0d87a91e47
