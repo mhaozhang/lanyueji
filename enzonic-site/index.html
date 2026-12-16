@@ -122,10 +122,10 @@ function route(){
   if(m){renderDetail(decodeURIComponent(m[1]));}else{renderList();}
   window.scrollTo(0,0);
 }
-fetch('data/articles.json').then(r=>r.json()).then(j=>{
+fetch('articles.json').then(r=>r.json()).then(j=>{
   DATA=j.articles;renderStats();route();
 }).catch(e=>{
-  document.getElementById('app').innerHTML='<div class="hint">数据加载失败：请通过 http(s) 访问本站（如 GitHub Pages 部署后），或确认 data/articles.json 存在。</div>';
+  document.getElementById('app').innerHTML='<div class="hint">数据加载失败：请通过 http(s) 访问本站，或确认 articles.json 与本页面在同一目录。</div>';
 });
 window.addEventListener('hashchange',route);
 </script>
