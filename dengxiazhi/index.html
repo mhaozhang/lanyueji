@@ -76,6 +76,10 @@ function catColor(cat){
   return 'cat';
 }
 function confLabel(c){return {high:'置信度高',medium:'置信度中',low:'置信度低'}[c]||'';}
+function viewItems(v){
+  var arr=Array.isArray(v)?v:[v];
+  return arr.filter(function(x){return x!=null&&String(x).trim()!=='';}).map(function(x){return '<li>'+esc(String(x))+'</li>';}).join('');
+}
 function renderStats(){
   const cats=new Set(DATA.map(a=>a.category.split('/')[0].trim()));
   const dates=DATA.map(a=>a.publishTime.slice(0,10)).sort();
@@ -107,7 +111,7 @@ function renderDetail(id){
       '<div class="oneBox">'+esc(a.oneLiner)+'</div>'+
       '<div class="sec"><h2>文章要点</h2><ul>'+a.summary.map(s=>'<li>'+esc(s)+'</li>').join('')+'</ul></div>'+
       '<div class="sec"><h2>关键数字</h2><div class="nums">'+a.keyNumbers.map(n=>'<span class="num">'+esc(n)+'</span>').join('')+'</div></div>'+
-      '<div class="sec"><h2>我的解读</h2><div class="view"><ul>'+a.myView.map(v=>'<li>'+esc(v)+'</li>').join('')+'</ul></div>'+confNote+'</div>'+
+      '<div class="sec"><h2>我的解读</h2><div class="view"><ul>'+viewItems(a.myView)+'</ul></div>'+confNote+'</div>'+
       '<div class="linkline">'+(a.url?'<a class="btn" href="'+esc(a.url)+'" target="_blank" rel="noopener">查看原文</a>':'<span class="badge">原始链接未收录</span>')+'</div>'+
       '<div class="tagrow">'+a.tags.map(t=>'<span class="badge">'+esc(t)+'</span>').join('')+'</div>'+
     '</article>';
