@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>个人 · 密码栏</title>
+<style>
+body{font-family:"Songti SC","Source Han Serif SC",serif;background:#0a0f1c;color:#e8e6df;min-height:100vh;display:flex;align-items:center;justify-content:center}
+form{width:320px;padding:28px;border:1px solid rgba(242,228,196,.28);border-radius:8px}
+h1{font-size:18px;margin:0 0 14px;color:#f2e4c4}
+input[type=password]{width:100%;background:transparent;border:0;border-bottom:1px solid rgba(242,228,196,.3);color:#e8e6df;font-size:15px;padding:8px 0;letter-spacing:.08em}
+button{margin-top:16px;background:#f2e4c4;color:#0a0f1c;border:0;padding:8px 22px;border-radius:4px;font-size:14px;cursor:pointer}
+.err{color:#e07a5f;font-size:13px;margin-top:10px;min-height:1.2em}
+</style>
+</head>
+<body>
+<form onsubmit="return go()">
+<h1>明月 · 私人栏</h1>
+<input type="password" id="p" placeholder="输入口令" autofocus autocomplete="off">
+<div class="err" id="e"></div>
+<button>进入</button>
+</form>
+<script>
+function go(){
+  var p=document.getElementById('p').value, e=document.getElementById('e');
+  e.textContent='';
+  (async function(){
+    var buf=new TextEncoder().encode(p);
+    var d=await crypto.subtle.digest('SHA-256',buf);
+    var h=[].map.call(new Uint8Array(d),function(x){return x.toString(16).padStart(2,'0')}).join('');
+    fetch('./'+h+'/index.html',{method:'HEAD'})
+      .then(function(r){
+        if(r.ok){ window.location.replace('./'+h+'/'); }
+        else { e.textContent='口令不对。'; }
+      })
+      .catch(function(){ e.textContent='无法连接。'; });
+  })();
+  return false;
+}
+</script>
+</body>
+</html>
