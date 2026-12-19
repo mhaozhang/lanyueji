@@ -5,17 +5,26 @@
 <title>个人 · 密码栏</title>
 <style>
 body{font-family:"Songti SC","Source Han Serif SC",serif;background:#0a0f1c;color:#e8e6df;min-height:100vh;display:flex;align-items:center;justify-content:center}
-form{width:320px;padding:28px;border:1px solid rgba(242,228,196,.28);border-radius:8px}
+form{width:340px;padding:28px;border:1px solid rgba(242,228,196,.28);border-radius:8px}
 h1{font-size:18px;margin:0 0 14px;color:#f2e4c4}
-input[type=password]{width:100%;background:transparent;border:0;border-bottom:1px solid rgba(242,228,196,.3);color:#e8e6df;font-size:15px;padding:8px 0;letter-spacing:.08em}
-button{margin-top:16px;background:#f2e4c4;color:#0a0f1c;border:0;padding:8px 22px;border-radius:4px;font-size:14px;cursor:pointer}
+.row{margin-bottom:16px}
+label{display:block;font-size:12px;opacity:.7;margin-bottom:6px}
+input{width:100%;box-sizing:border-box;background:transparent;border:0;border-bottom:1px solid rgba(242,228,196,.3);color:#e8e6df;font-size:15px;padding:8px 0;letter-spacing:.08em}
+button{margin-top:8px;width:100%;background:#f2e4c4;color:#0a0f1c;border:0;padding:9px;border-radius:4px;font-size:14px;cursor:pointer}
 .err{color:#e07a5f;font-size:13px;margin-top:10px;min-height:1.2em}
 </style>
 </head>
 <body>
-<form onsubmit="return go()">
+<form onsubmit="return go()" autocomplete="on">
 <h1>明月 · 私人栏</h1>
-<input type="password" id="p" placeholder="输入口令" autofocus autocomplete="off">
+<div class="row">
+  <label for="u">用户名</label>
+  <input type="text" id="u" name="username" value="baobai" autocomplete="username">
+</div>
+<div class="row">
+  <label for="p">密码</label>
+  <input type="password" id="p" name="password" placeholder="密码" autocomplete="current-password">
+</div>
 <div class="err" id="e"></div>
 <button>进入</button>
 </form>
@@ -27,10 +36,10 @@ function go(){
     var buf=new TextEncoder().encode(p);
     var d=await crypto.subtle.digest('SHA-256',buf);
     var h=[].map.call(new Uint8Array(d),function(x){return x.toString(16).padStart(2,'0')}).join('');
-    fetch('./'+h+'/index.html',{method:'HEAD'})
+    fetch('/'+h+'/index.html',{method:'HEAD'})
       .then(function(r){
-        if(r.ok){ window.location.replace('./'+h+'/'); }
-        else { e.textContent='口令不对。'; }
+        if(r.ok){ window.location.replace('/'+h+'/'); }
+        else { e.textContent='密码不对。'; }
       })
       .catch(function(){ e.textContent='无法连接。'; });
   })();

@@ -1,24 +1,185 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>明月 · 私人栏</title>
 <style>
-body{font-family:"Songti SC","Source Han Serif SC",serif;background:#0a0f1c;color:#e8e6df;max-width:44em;margin:0 auto;padding:48px 22px;line-height:1.8}
-h1{color:#f2e4c4;font-size:22px}
-a{color:#f2e4c4}
-code{background:rgba(242,228,196,.08);padding:2px 6px;border-radius:3px;font-size:13px}
+  :root{--ink:#0a0f1c;--ink2:#0e1526;--moon:#f2e4c4;--moon-dim:#c9b894;--text:#e8e6df;--muted:#9aa3b5;--line:rgba(242,228,196,.14);--line2:rgba(242,228,196,.28);--card:rgba(255,255,255,.028);--cardh:rgba(255,255,255,.055)}
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{background:radial-gradient(1100px 620px at 82% -8%,rgba(242,228,196,.16),transparent 62%),radial-gradient(900px 520px at 8% 4%,rgba(96,124,196,.16),transparent 60%),linear-gradient(180deg,#0a0f1c 0%,#0b1220 46%,#090d18 100%);background-attachment:fixed;color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;font-size:16px;line-height:1.75;-webkit-font-smoothing:antialiased;min-height:100vh}
+  .sky{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+  .moon{position:absolute;top:-150px;right:-140px;width:380px;height:380px;border-radius:50%;background:radial-gradient(circle at 38% 36%,#fff8e6 0%,#f2e4c4 42%,#cfbc94 72%,rgba(207,188,148,0) 74%);filter:blur(1px);opacity:.42;box-shadow:0 0 160px 60px rgba(242,228,196,.13)}
+  @media(max-width:720px){.moon{width:260px;height:260px;top:-96px;right:-96px;opacity:.38}}
+  .wrap{position:relative;z-index:1;max-width:1000px;margin:0 auto;padding:0 22px}
+  header{padding:60px 0 30px}
+  .eyebrow{font-size:12px;letter-spacing:.34em;color:var(--moon-dim);text-transform:uppercase;margin:0 0 16px;font-weight:500}
+  h1{font-family:"Songti SC","Source Han Serif SC","STSong",serif;font-size:clamp(30px,5vw,44px);line-height:1.15;margin:0;font-weight:600;letter-spacing:.06em;background:linear-gradient(178deg,#fdf6e6 8%,#efe0bd 52%,#cbb98f 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .sub{margin:14px 0 0;color:var(--muted);font-size:14.5px;letter-spacing:.04em}
+  .sub b{color:var(--moon);font-weight:500}
+  .rule{height:1px;background:linear-gradient(90deg,var(--line2),transparent 72%);margin:26px 0 30px;border:0}
+  main{padding-bottom:40px}
+  .label{display:flex;align-items:baseline;gap:14px;margin:0 0 18px}
+  .label h2{font-family:"Songti SC","Source Han Serif SC","STSong",serif;font-size:18px;font-weight:600;margin:0;letter-spacing:.16em;color:var(--moon);white-space:nowrap}
+  .label span{font-size:12.5px;color:var(--muted);letter-spacing:.08em}
+  .label::after{content:"";flex:1;height:1px;background:var(--line);transform:translateY(-4px)}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(268px,1fr));gap:14px}
+  @media(max-width:600px){.grid{grid-template-columns:minmax(0,1fr);gap:12px}}
+  a.card{display:block;position:relative;padding:20px 20px 18px;min-width:0;overflow:hidden;background:var(--card);border:1px solid var(--line);border-radius:14px;text-decoration:none;color:inherit;transition:background .22s ease,border-color .22s ease,transform .22s ease,box-shadow .22s ease}
+  a.card:hover,a.card:focus-visible{background:var(--cardh);border-color:var(--line2);transform:translateY(-2px);box-shadow:0 14px 40px -22px rgba(0,0,0,.9),0 0 0 1px rgba(242,228,196,.06);outline:none}
+  .name{font-family:"Songti SC","Source Han Serif SC","STSong",serif;font-size:19px;font-weight:600;letter-spacing:.05em;margin:0 0 8px;color:#fbf6ea}
+  .desc{margin:0 0 14px;color:var(--muted);font-size:13.5px;line-height:1.7}
+  .host{display:block;position:relative;padding-left:14px;min-width:0;font-size:12px;color:rgba(242,228,196,.5);letter-spacing:.02em;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;overflow-wrap:anywhere;word-break:break-word;line-height:1.5}
+  .host::before{content:"";position:absolute;left:0;top:.62em;width:4px;height:4px;border-radius:50%;background:var(--moon-dim);opacity:.75}
+  .lock{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;color:var(--muted);letter-spacing:.05em}
+  footer{position:relative;z-index:1;border-top:1px solid var(--line);padding:22px 0 46px;color:var(--muted);font-size:12.5px;letter-spacing:.05em;display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center}
+  footer .dot{width:3px;height:3px;border-radius:50%;background:rgba(242,228,196,.35)}
+  .res{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+  @media(max-width:820px){.res{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media(max-width:460px){.res{grid-template-columns:minmax(0,1fr)}}
+  .tile{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px 15px;min-width:0}
+  .tile .k{font-size:12px;letter-spacing:.12em;color:var(--muted);margin:0 0 6px}
+  .tile .v{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:24px;line-height:1.15;color:#fbf6ea;margin:0 0 4px}
+  .tile .v small{font-size:12.5px;color:var(--muted);font-family:inherit;letter-spacing:.02em;margin-left:3px}
+  .tile .s{font-size:12px;color:var(--muted);margin:0 0 10px;font-family:ui-monospace,Menlo,Consolas,monospace;overflow-wrap:anywhere;line-height:1.5}
+  .bar{height:4px;border-radius:2px;background:rgba(242,228,196,.10);overflow:hidden}
+  .bar i{display:block;height:100%;width:0;border-radius:2px;background:linear-gradient(90deg,#c9b894,#f2e4c4);transition:width .6s ease}
+  .stats-foot{margin:12px 0 0;font-size:12px;color:var(--muted);letter-spacing:.04em;line-height:1.6}
+  .stats-foot .dot-live{width:6px;height:6px;border-radius:50%;background:#8fd19e;display:inline-block;margin-right:6px;vertical-align:1px}
+  .stats-foot.off .dot-live{background:#e07a5f}
+  #host-stats{margin-bottom:34px}
 </style>
 </head>
 <body>
-<h1>明月 · 私人栏</h1>
-<p>这里只有你（与授权的人）能进来。</p>
-<ul>
-<li><a href="https://kuma.baobai.de5.net" target="_blank">Kuma</a>（SRV-025，待 Muse 装好）</li>
-<li><a href="https://status.baobai.de5.net" target="_blank">机器状态</a>（status.baobai.de5.net，SRV-025）</li>
-<li><a href="https://status.baobai.de5.net/nodes.html" target="_blank">节点探针</a>（SRV-025）</li>
-<li><a href="https://baobaibai.ccwu.cc" target="_blank">抱白白机器人页</a></li>
-</ul>
-<p>（2026-12-19 建）</p>
+<div class="sky" aria-hidden="true"><div class="moon"></div></div>
+<div class="wrap">
+  <header>
+    <p class="eyebrow">私人栏 · 仅你可入</p>
+    <h1>明月 · 私人栏</h1>
+    <p class="sub">这里只放<b>你（与授权的人）</b>能看的东西：运维面板、机器状态与仅自己留存的入口。</p>
+    <hr class="rule">
+  </header>
+  <main>
+    <section id="host-stats">
+      <div class="label"><h2>主机资源</h2><span>SRV-016 所在宿主机 · 法国 · 每 15 秒刷新</span></div>
+      <div class="res">
+        <div class="tile">
+          <p class="k">CPU</p>
+          <p class="v" id="rCpu">—<small>%</small></p>
+          <p class="s" id="rCpuSub">负载 —</p>
+          <div class="bar"><i id="rCpuBar"></i></div>
+        </div>
+        <div class="tile">
+          <p class="k">内存</p>
+          <p class="v" id="rMem">—</p>
+          <p class="s" id="rMemSub">—</p>
+          <div class="bar"><i id="rMemBar"></i></div>
+        </div>
+        <div class="tile">
+          <p class="k">磁盘</p>
+          <p class="v" id="rDisk">—</p>
+          <p class="s" id="rDiskSub">—</p>
+          <div class="bar"><i id="rDiskBar"></i></div>
+        </div>
+        <div class="tile">
+          <p class="k">温度 · 运行</p>
+          <p class="v" id="rTemp">—</p>
+          <p class="s" id="rUp">—</p>
+          <div class="bar"><i id="rTempBar"></i></div>
+        </div>
+      </div>
+      <p class="stats-foot" id="statsFoot"><span class="dot-live"></span><span id="statsMsg">正在读取…</span></p>
+    </section>
+    <section>
+      <div class="label"><h2>私人留存</h2><span>仅在此处可入</span></div>
+      <div class="grid">
+        <a class="card" href="https://paw.baobai.de5.net/" target="_blank" rel="noopener">
+          <span class="name">囡囡 QwenPaw</span>
+          <p class="desc">囡囡 QwenPaw 机器人主页。</p>
+          <span class="host">paw.baobai.de5.net</span>
+        </a>
+        <a class="card" href="https://baobaibai.ccwu.cc" target="_blank" rel="noopener">
+          <span class="name">抱白白 QwenPaw</span>
+          <p class="desc">抱白白 QwenPaw 机器人主页。</p>
+          <span class="host">baobaibai.ccwu.cc</span>
+        </a>
+        <a class="card" href="https://openstock-77et.onweeny.com/" target="_blank" rel="noopener">
+          <span class="name">维尔 Nanobot</span>
+          <p class="desc">原 openstock-77et.onweeny.com 旧址，搬入私人栏后以「维尔 Nanobot」命名存档，仅供本人备查。</p>
+          <span class="host">openstock-77et.onweeny.com</span>
+        </a>
+      </div>
+    </section>
+    <section>
+      <div class="label"><h2>运维与机器人</h2><span>状态 · 探针 · 机器人</span></div>
+      <div class="grid">
+        <a class="card" href="https://baobaibai.yzz.me/admin/" target="_blank" rel="noopener">
+          <span class="name">短链 · YOURLS</span>
+          <p class="desc">自建短链后台（SRV-020）：已建 /hp（Homepage）、/stock（OpenStock），以后新短链都在这儿加。</p>
+          <span class="host">baobaibai.yzz.me/admin</span>
+        </a>
+        <a class="card" href="https://kuma.baobai.de5.net" target="_blank" rel="noopener">
+          <span class="name">Kuma · 站点探活</span>
+          <p class="desc">Uptime Kuma 监控面板（SRV-025，Oracle Cloud）。</p>
+          <span class="host">kuma.baobai.de5.net · SRV-025</span>
+        </a>
+        <a class="card" href="https://status.baobai.de5.net" target="_blank" rel="noopener">
+          <span class="name">机器状态</span>
+          <p class="desc">各机器运行状态总览（SRV-025）。</p>
+          <span class="host">status.baobai.de5.net · SRV-025</span>
+        </a>
+        <a class="card" href="https://status.baobai.de5.net/nodes.html" target="_blank" rel="noopener">
+          <span class="name">节点探针</span>
+          <p class="desc">各代理/节点连通性探针页面（SRV-025）。</p>
+          <span class="host">status.baobai.de5.net/nodes.html · SRV-025</span>
+        </a>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <span class="lock">🔒 私人栏 · 认证后可入</span><span class="dot"></span>
+    <span>更新于 2026-12-19</span>
+  </footer>
+</div>
+<script>
+(function(){
+  var API='https://moonlight-hoststats.mhaozhang.workers.dev/';
+  function gib(n){return (n/1073741824).toFixed(1);}
+  function up(s){var d=Math.floor(s/86400),h=Math.floor(s%86400/3600);return '已运行 '+d+' 天 '+h+' 小时';}
+  function $(id){return document.getElementById(id);}
+  function render(d){
+    var cpu=d.cpu||{}, mem=d.memory||{}, disk=d.drive||{}, temp=d.cputemp||{}, upsec=d.uptime||0;
+    var c=Number(cpu.usage||0);
+    $('rCpu').innerHTML=c.toFixed(1)+'<small>%</small>';
+    $('rCpuSub').textContent='负载 '+(cpu.load!=null?cpu.load:'—');
+    $('rCpuBar').style.width=Math.max(0,Math.min(100,c))+'%';
+    if(mem.total){
+      var avail=(mem.available!=null?mem.available:mem.free), used=mem.total-avail, pct=used/mem.total*100;
+      $('rMem').innerHTML=gib(avail)+'<small>GiB 可用</small>';
+      $('rMemSub').textContent='已用 '+gib(used)+' / 共 '+gib(mem.total)+' GiB（'+pct.toFixed(0)+'%）';
+      $('rMemBar').style.width=Math.max(0,Math.min(100,pct))+'%';
+    }
+    if(disk.size){
+      var availPct=disk.available/disk.size*100, usePct=(disk.use!=null?Number(disk.use):100-availPct);
+      $('rDisk').innerHTML=gib(disk.available)+'<small>GiB 可用</small>';
+      $('rDiskSub').textContent='已用 '+gib(disk.used)+' / 共 '+gib(disk.size)+' GiB（'+usePct.toFixed(0)+'%）';
+      $('rDiskBar').style.width=Math.max(0,Math.min(100,usePct))+'%';
+    }
+    if(temp.main!=null){
+      $('rTemp').innerHTML=temp.main+'<small>°C</small>';
+      $('rTempBar').style.width=Math.max(0,Math.min(100,temp.main))+'%';
+    }
+    if(upsec) $('rUp').textContent=up(upsec);
+    $('statsFoot').classList.remove('off');
+    $('statsMsg').textContent='数据来自 SRV-016 宿主机（法国共享节点，非本机）· 更新于 '+new Date().toLocaleTimeString('zh-CN',{hour12:false});
+  }
+  function fail(){$('statsFoot').classList.add('off');$('statsMsg').textContent='暂时读不到宿主机数据，稍后自动重试';}
+  function load(){
+    fetch(API+'?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json();}).then(function(d){if(d&&d.ok)render(d);else fail();}).catch(fail);
+  }
+  load(); setInterval(load,15000);
+})();
+</script>
 </body>
 </html>
