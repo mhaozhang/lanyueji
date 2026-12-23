@@ -2,7 +2,7 @@
 
 揽月集静态站源仓库。`index.html` 为入口页（20 张卡片 · 6 栏），14 个站内子站各占一个目录。
 
-**部署**：Oracle Cloud SRV-033 `baobai-ubuntu`（`129.146.43.128`）每 30 分钟主动拉取本公开仓库，由 Caddy 发布到 `https://moonlights.ccwu.cc/`。仓库为 public，拉取端**不需要 SSH 密钥**。
+**部署**：Oracle Cloud SRV-002 `baobai-ubuntu`（`129.146.43.128`，编号重排前为 SRV-033）每 30 分钟主动拉取本公开仓库，由 Caddy 发布到 `https://moonlights.ccwu.cc/`。仓库为 public，拉取端**不需要 SSH 密钥**。
 
 ## 目录结构
 
