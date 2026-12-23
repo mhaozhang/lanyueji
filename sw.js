@@ -1,7 +1,7 @@
 /* 揽月集 PWA service worker —— 离线可用，内容更新走网络优先。
  * 本脚本位于站点根（/sw.js），相对路径以根为基准。
  * 版本号变更即清掉全部旧缓存，改内容时请同时改 VERSION。 */
-const VERSION = 'moonlight-pwa-v1';
+const VERSION = 'moonlight-pwa-v3';
 const CACHE = VERSION;
 const CORE = [
   './',
