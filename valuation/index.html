@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NVDA 估值 · 揽月集</title>
+<meta name="description" content="英伟达（NVDA）估值研究：市场一致预期版 DCF、保守版 DCF、三表联动模型与模型审计结果，2026-12-31。">
+<style>
+:root{
+  --bg:#0d1117; --card:#161b22; --card2:#1c2129; --line:#2a3038;
+  --txt:#e6edf3; --sub:#9aa7b5; --dim:#6e7a88;
+  --gold:#d4a853; --gold2:#f0c974; --blue:#4a9eff; --red:#e5534b; --green:#3fb950;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--txt);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;line-height:1.75;-webkit-font-smoothing:antialiased}
+a{color:var(--blue);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+
+.topbar{border-bottom:1px solid var(--line);background:var(--card);position:sticky;top:0;z-index:30}
+.topbar .wrap{display:flex;align-items:center;justify-content:space-between;height:52px;gap:12px}
+.topbar a{color:var(--sub);font-size:14px}
+.topbar a:hover{color:var(--gold)}
+.topbar .brand{display:flex;align-items:center;gap:8px;color:var(--txt);font-weight:600;font-size:14px}
+.topbar .brand i{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--gold)}
+.topbar .links{display:flex;gap:18px}
+
+header.hero{border-bottom:1px solid var(--line);background:linear-gradient(180deg,#11161d 0%,var(--bg) 100%)}
+.hero-inner{padding:44px 0 30px}
+.badge{display:inline-block;font-size:12px;letter-spacing:2px;color:var(--gold);border:1px solid var(--gold);border-radius:20px;padding:4px 14px;margin-bottom:16px}
+h1.page-title{font-size:34px;font-weight:700;letter-spacing:-.5px;margin-bottom:10px;background:linear-gradient(90deg,#fff,#d4a853);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.lead{color:var(--sub);font-size:15px;max-width:860px}
+.meta{margin-top:18px;display:flex;gap:30px;flex-wrap:wrap;font-size:13px;color:var(--dim)}
+.meta b{color:var(--gold2);font-size:17px;font-weight:600;display:block}
+
+main{padding:30px 0 64px}
+section{margin-bottom:42px}
+h2{font-size:21px;margin-bottom:6px;color:var(--txt)}
+h2 .num{color:var(--gold);margin-right:8px;font-weight:600}
+.sub{color:var(--dim);font-size:13px;margin-bottom:16px}
+
+.grid{display:grid;gap:14px}
+.g5{grid-template-columns:repeat(5,minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.card .k{font-size:12px;color:var(--dim);margin-bottom:4px}
+.card .v{font-size:24px;font-weight:700;color:var(--txt);letter-spacing:-.3px}
+.card .d{font-size:12px;color:var(--sub);margin-top:2px}
+.card.gold{border-color:rgba(212,168,83,.55);background:linear-gradient(180deg,#1a1c1a,var(--card))}
+.card.gold .v{color:var(--gold2)}
+.up{color:var(--red)}
+.down{color:var(--green)}
+
+.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+table{width:100%;border-collapse:collapse;font-size:13.5px;min-width:620px}
+th,td{padding:9px 14px;text-align:right;white-space:nowrap;border-bottom:1px solid var(--line)}
+th:first-child,td:first-child{text-align:left;color:var(--sub);font-weight:500;white-space:normal}
+thead th{background:var(--card2);color:var(--gold2);font-weight:600;font-size:12.5px;letter-spacing:.3px}
+tbody tr:last-child td{border-bottom:none}
+tbody tr:hover{background:#1a2029}
+td.hl{color:var(--gold2);font-weight:600}
+td.b{font-weight:600;color:var(--txt)}
+tfoot td{background:var(--card2);font-weight:600;border-top:1px solid var(--line)}
+.note{font-size:12.5px;color:var(--dim);margin-top:8px;line-height:1.7}
+
+.bars{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px 22px}
+.bar-row{display:grid;grid-template-columns:150px minmax(0,1fr) 92px;align-items:center;gap:12px;margin:10px 0;font-size:13px}
+.bar-row .lab{color:var(--sub)}
+.bar-row .val{text-align:right;color:var(--txt);font-variant-numeric:tabular-nums}
+.bar-track{position:relative;height:14px;background:#1f2630;border-radius:7px;overflow:hidden}
+.bar-fill{height:100%;border-radius:7px;background:linear-gradient(90deg,#8a6a2d,var(--gold))}
+.bar-fill.blue{background:linear-gradient(90deg,#245a96,var(--blue))}
+.bar-fill.dim{background:linear-gradient(90deg,#39424d,#59636e)}
+.price-line{font-size:12px;color:var(--dim);margin-top:10px}
+
+.badge-tag{display:inline-block;font-size:11.5px;padding:1px 8px;border-radius:10px;border:1px solid var(--line);color:var(--sub);margin-left:6px}
+.badge-tag.ok{color:var(--green);border-color:rgba(63,185,80,.4)}
+.badge-tag.warn{color:var(--gold);border-color:rgba(212,168,83,.4)}
+.badge-tag.info{color:var(--blue);border-color:rgba(74,158,255,.4)}
+
+ul.list{padding-left:20px;color:var(--sub);font-size:13.5px}
+ul.list li{margin:6px 0}
+ul.list b{color:var(--txt);font-weight:600}
+
+.file-list{display:flex;flex-direction:column;gap:8px}
+.file-item{display:flex;justify-content:space-between;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:11px 16px;font-size:13.5px}
+.file-item span{color:var(--dim);font-size:12px}
+.file-item a{font-weight:600}
+
+details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin-top:12px}
+summary{cursor:pointer;color:var(--gold2);font-size:14px;font-weight:600}
+details .body{margin-top:10px;color:var(--sub);font-size:13px}
+
+footer{border-top:1px solid var(--line);padding:22px 0 44px;color:var(--dim);font-size:12.5px;line-height:1.8}
+
+@media (max-width:900px){
+  .g5{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .g3,.g2{grid-template-columns:1fr}
+  h1.page-title{font-size:27px}
+  .bar-row{grid-template-columns:112px minmax(0,1fr) 78px;font-size:12px}
+}
+@media (max-width:560px){
+  .wrap{padding:0 16px}
+  .g5{grid-template-columns:1fr 1fr}
+  .meta{gap:16px}
+  .topbar .links a.hide-sm{display:none}
+}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="wrap">
+    <a class="brand" href="/"><i></i>揽月集 · 股票估值</a>
+    <div class="links">
+      <a class="hide-sm" href="https://github.com/mhaozhang/lanyueji/tree/main/valuation" target="_blank" rel="noopener">GitHub 源</a>
+      <a href="/stock/">每日股票分析</a>
+      <a class="hide-sm" href="/">返回揽月集</a>
+    </div>
+  </div>
+</div>
+
+<header class="hero">
+  <div class="wrap hero-inner">
+    <span class="badge">股票估值 · NVDA · 2026-12-31</span>
+    <h1 class="page-title">英伟达（NVDA）估值：市场一致预期版 DCF 与三表联动模型</h1>
+    <p class="lead">用两套 DCF 与一张完整三表模型拆解 NVDA：保守版（FY2028E 营收 +60%、WACC 16.9%）与市场一致预期版（FY2028E 营收 +70%、WACC 14.5%），全部假设可溯源、公式全联动，并附 audit-xls 审核结果。数据截至 2026-12-30 收盘，估值日 2026-12-31。</p>
+    <div class="meta">
+      <div>现价<b>$136.67</b></div>
+      <div>市场一致预期版<b>$236.87 <span class="up">+73.3%</span></b></div>
+      <div>保守版基准<b>$148.15 <span class="up">+8.4%</span></b></div>
+      <div>三表模型<b>3/3 情景全部平衡</b></div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+<section id="conclusion">
+  <h2><span class="num">01</span>结论速览：同一家公司，两种预期差</h2>
+  <p class="sub">两版模型的差异几乎全部来自"给多少增长、用多高的折现率"，而不是模型结构。折现基准：现价 $136.67、稀释股数 24,200M、净现金 $65.4B。</p>
+
+  <div class="grid g5" style="margin-bottom:16px">
+    <div class="card">
+      <div class="k">现价（2026-12-30）</div>
+      <div class="v">$136.67</div>
+      <div class="d">前收 $140.11 · 52 周 $118–243</div>
+    </div>
+    <div class="card gold">
+      <div class="k">市场一致预期基准</div>
+      <div class="v">$236.87</div>
+      <div class="d"><span class="up">+73.3%</span> · WACC 14.5%</div>
+    </div>
+    <div class="card">
+      <div class="k">保守版基准</div>
+      <div class="v">$148.15</div>
+      <div class="d"><span class="up">+8.4%</span> · WACC 16.9%</div>
+    </div>
+    <div class="card">
+      <div class="k">熊市（两版下沿）</div>
+      <div class="v">$61.82</div>
+      <div class="d"><span class="down">−54.8%</span> · 增长熄火</div>
+    </div>
+    <div class="card">
+      <div class="k">牛市（共识版上沿）</div>
+      <div class="v">$313.53</div>
+      <div class="d"><span class="up">+129.4%</span> · 增长延续</div>
+    </div>
+  </div>
+
+  <div class="bars">
+    <div class="bar-row"><span class="lab">保守 · Bear</span><div class="bar-track"><div class="bar-fill dim" style="width:19.7%"></div></div><span class="val">$61.82</span></div>
+    <div class="bar-row"><span class="lab">共识 · Bear</span><div class="bar-track"><div class="bar-fill dim" style="width:22.7%"></div></div><span class="val">$71.08</span></div>
+    <div class="bar-row"><span class="lab">保守 · Base</span><div class="bar-track"><div class="bar-fill blue" style="width:47.3%"></div></div><span class="val">$148.15</span></div>
+    <div class="bar-row"><span class="lab">共识 · Base</span><div class="bar-track"><div class="bar-fill" style="width:75.6%"></div></div><span class="val">$236.87</span></div>
+    <div class="bar-row"><span class="lab">保守 · Bull</span><div class="bar-track"><div class="bar-fill blue" style="width:79.4%"></div></div><span class="val">$248.92</span></div>
+    <div class="bar-row"><span class="lab">共识 · Bull</span><div class="bar-track"><div class="bar-fill" style="width:100%"></div></div><span class="val">$313.53</span></div>
+    <div class="price-line">条形以 $313.53 为满格；现价 $136.67 位于保守版基准（$148.15）下方约 8%。</div>
+  </div>
+
+  <div class="table-wrap" style="margin-top:16px">
+    <table>
+      <thead><tr><th>情景</th><th>保守版 DCF</th><th>较现价</th><th>市场一致预期版 DCF</th><th>较现价</th><th>关键差异</th></tr></thead>
+      <tbody>
+        <tr><td>Bear（熊市）</td><td>$61.82</td><td class="down">−54.8%</td><td>$71.08</td><td class="down">−48.0%</td><td>共识版 WACC 16.0%（含 +1.5pp），保守版 18.4%</td></tr>
+        <tr><td>Base（基准）</td><td>$148.15</td><td class="up">+8.4%</td><td class="hl">$236.87</td><td class="up">+73.3%</td><td>FY2028E 增速 60% vs 70%；WACC 16.9% vs 14.5%</td></tr>
+        <tr><td>Bull（牛市）</td><td>$248.92</td><td class="up">+82.1%</td><td>$313.53</td><td class="up">+129.4%</td><td>FY2028E 增速 75%；margin 上行；WACC 13.0%</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note">保守版刻意下调了增长（相对公司指引 ~75% 打了个 60% 的折）并用了 2.32 的 5 年原始 beta；市场一致预期版采用卖方常用的 1.85 归一化 beta 与 70% 的首年增速。两版都不是"预测"，而是把不同假设摆到台面上看价格反映多少。</p>
+</section>
+
+<section id="consensus">
+  <h2><span class="num">02</span>市场一致预期版假设与结果</h2>
+  <p class="sub">改动仅两处：① FY2028E 营收增速 70%（之后 42% / 25% / 15% / 10%），EBIT margin 65%→61%；② WACC 用 beta 1.85（股权成本 14.32%）替代 2.32 → WACC 14.52%。其余（税率 18%、D&amp;A 1.5%、CapEx 3.5%、NWC 12%、终值增长 3.0%）与保守版一致。</p>
+
+  <div class="grid g2">
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>预测路径（共识版）</th><th>FY2028E</th><th>FY2029E</th><th>FY2030E</th><th>FY2031E</th><th>FY2032E</th></tr></thead>
+        <tbody>
+          <tr><td>营收增速（假设）</td><td>70.0%</td><td>42.0%</td><td>25.0%</td><td>15.0%</td><td>10.0%</td></tr>
+          <tr><td>EBIT margin</td><td>65.0%</td><td>64.0%</td><td>63.0%</td><td>62.0%</td><td>61.0%</td></tr>
+          <tr><td>营收（$M）</td><td>720,258</td><td>1,022,766</td><td>1,278,457</td><td>1,470,226</td><td>1,617,249</td></tr>
+          <tr><td>无杠杆 FCF（$M）</td><td class="hl">333,903</td><td class="hl">479,991</td><td class="hl">604,199</td><td class="hl">695,046</td><td class="hl">758,960</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>估值汇总（共识版）</th><th>金额</th><th>说明</th></tr></thead>
+        <tbody>
+          <tr><td>PV 预测期 FCF</td><td>$1,979,065M</td><td>FY2028E–FY2032E</td></tr>
+          <tr><td>PV 终值</td><td>$3,687,736M</td><td>永续 g 3.0%</td></tr>
+          <tr><td>企业价值 EV</td><td>$5,666,801M</td><td>PV FCF + PV TV</td></tr>
+          <tr><td>加：净现金</td><td>$65,360M</td><td>债务 $32.4B vs 现金及有价证券 $97.7B</td></tr>
+          <tr><td>股权价值</td><td>$5,732,161M</td><td>÷ 24,200M 股</td></tr>
+          <tr><td class="b">隐含股价</td><td class="hl">$236.87</td><td class="up">较现价 +73.3%</td></tr>
+          <tr><td>终值占 EV 比重</td><td>65.1%</td><td>50–70% 健康区间内</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <p class="note">预测路径为模型公式输出（FY2028E 增速 70% 落在公司指引 ~75% 与卖方一致预期 70–75% 的取舍点，之后逐年 fade；FCF = EBIT×(1−税率)+D&amp;A−CapEx−ΔNWC，完整五年路径见模型文件）。</p>
+
+  <div class="grid g3" style="margin-top:16px">
+    <div class="card"><div class="k">敏感性 1：WACC × 终值 g</div><div class="v" style="font-size:20px">$191.6 – $313.6</div><div class="d">中心格 $236.87（误差 0）</div></div>
+    <div class="card"><div class="k">敏感性 2：增速 Δ × EBIT margin Δ</div><div class="v" style="font-size:20px">$149.8 – $365.5</div><div class="d">中心格 $236.87（误差 0）</div></div>
+    <div class="card"><div class="k">敏感性 3：Beta × 无风险利率</div><div class="v" style="font-size:20px">$179.5 – $346.3</div><div class="d">中心格 $236.87（误差 0）</div></div>
+  </div>
+  <p class="note">三张敏感度表都直接重写整条 DCF 公式（不依赖数据表），中心格与模型隐含价完全一致（重算误差 0.000000）。</p>
+</section>
+
+<section id="three">
+  <h2><span class="num">03</span>三表联动模型（FY2024A–FY2031E）</h2>
+  <p class="sub">Assumptions → IS → BS → CF → Checks 五张表全公式联动：收入驱动毛利、费用率、DSO/DIO/DPO 驱动营运资本、CapEx/D&amp;A 滚固定资产、回购/分红驱动权益，现金由现金流量表滚出并与资产负债表勾稽。</p>
+
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>基准情景（Base）</th><th>FY2027E</th><th>FY2028E</th><th>FY2029E</th><th>FY2030E</th><th>FY2031E</th></tr></thead>
+      <tbody>
+        <tr><td>营收（$M）</td><td>423,681</td><td>677,890</td><td>867,699</td><td>1,006,530</td><td>1,107,184</td></tr>
+        <tr><td>EBIT margin</td><td>62.7%</td><td>62.2%</td><td>61.8%</td><td>61.3%</td><td>60.9%</td></tr>
+        <tr><td>净利润（$M）</td><td>219,245</td><td>350,393</td><td>449,461</td><td>522,706</td><td>578,099</td></tr>
+        <tr><td>摊薄 EPS</td><td>$9.06</td><td>$14.60</td><td>$18.87</td><td>$22.13</td><td>$24.67</td></tr>
+        <tr><td>经营现金流 CFO（$M）</td><td>219,354</td><td>347,226</td><td>460,026</td><td>543,278</td><td>605,610</td></tr>
+        <tr><td>自由现金流 FCF（$M）</td><td class="hl">202,406</td><td class="hl">321,466</td><td class="hl">428,789</td><td class="hl">508,049</td><td class="hl">566,859</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="table-wrap" style="margin-top:14px">
+    <table>
+      <thead><tr><th>FY2031E 三情景对比</th><th>Downside</th><th>Base</th><th>Upside</th><th>层级检查</th></tr></thead>
+      <tbody>
+        <tr><td>营收（$M）</td><td>648,041</td><td>1,107,184</td><td>1,404,328</td><td class="b">Upside &gt; Base &gt; Downside ✓</td></tr>
+        <tr><td>净利润（$M）</td><td>284,790</td><td>578,099</td><td>760,496</td><td class="b">✓</td></tr>
+        <tr><td>EPS</td><td>$12.15</td><td>$24.67</td><td>$32.45</td><td class="b">✓</td></tr>
+        <tr><td>FCF（$M）</td><td>284,079</td><td>566,859</td><td>741,571</td><td class="b">✓</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p class="note" style="margin-top:14px">模型内置 <b>Checks</b> 表 12 项校验（资产负债表平衡、现金勾稽、净利润联动、CFO/CFI/CFF 分项合计、留存收益滚存、APIC 滚存、PP&amp;E 滚存、现金滚存、毛利/税前利润复核）。三个情景全部 <b>ALL CHECKS PASS</b>（误差平方和 = 0.000000）。历史年份（FY2024A–FY2026A）取自 10-K/SEC XBRL，输入单元格全部带来源批注。</p>
+</section>
+
+<section id="audit">
+  <h2><span class="num">04</span>模型审计（audit-xls · model scope）</h2>
+  <p class="sub">对三表模型做整本审计：公式错误、循环引用、范围内硬编码、同列公式一致性、颜色约定、勾稽逻辑与合理性检查。</p>
+  <div class="grid g3">
+    <div class="card"><div class="k">Critical</div><div class="v" style="color:var(--green)">0</div><div class="d">无公式错误、无循环引用、无失衡</div></div>
+    <div class="card"><div class="k">Warning</div><div class="v" style="color:var(--gold)">10</div><div class="d">历史现金流残差 9 项 + 1 项首年股数公式模式</div></div>
+    <div class="card"><div class="k">Info</div><div class="v" style="color:var(--blue)">9</div><div class="d">检查行链接色 8 项 + 现金累积提示 1 项</div></div>
+  </div>
+
+  <div class="table-wrap" style="margin-top:14px">
+    <table>
+      <thead><tr><th>#</th><th>位置</th><th>级别</th><th>问题</th><th>建议</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>CF!B13/C13/D13</td><td>Warning</td><td>历史"其他经营项"为残差（FY2026 −$13,157M，占 CFO 12.8%）</td><td>从 10-K 现金流表补拆递延税/其他非现金项</td></tr>
+        <tr><td>2</td><td>CF!B17/C17/D17</td><td>Warning</td><td>历史"其他投资项"为残差，FY2026 −$28,856M（占 CFI 55%）</td><td>细拆股权投资/收购/其他</td></tr>
+        <tr><td>3</td><td>CF!B23/C23/D23</td><td>Warning</td><td>历史"其他筹资项"为残差（FY2026 −$8,063M，占 CFF 17%）</td><td>细拆债务发行/偿还、税款代扣等</td></tr>
+        <tr><td>4</td><td>IS!E23</td><td>Warning</td><td>FY2027E 股数直接引用假设表，FY2028E+ 用 −0.8%/年增长（公式模式不同）</td><td>属设计如此：首年为给定值，可不改</td></tr>
+        <tr><td>5</td><td>BS!I5</td><td>Info</td><td>FY2031E 现金累积到 $955B（回购仅净利润 40%）</td><td>如需更贴近现金属性，可提高回购比例或加投资假设</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note">结论：<b>Overall — Minor Issues（0 critical / 10 warnings / 9 info）</b>。所有 567 个公式全部重算通过、无错误值；模型可直接用于情景切换。审计脚本按 audit-xls 规范执行，未修改被审文件。</p>
+</section>
+
+<section id="method">
+  <h2><span class="num">05</span>数据、方法与下载</h2>
+  <ul class="list">
+    <li><b>财务数据</b>：NVDA FY2026 10-K（截至 2026-01-25）与 FY2024–FY2025 对比数，SEC XBRL companyfacts（CIK 0001045810）；FY2027 9M 实绩 + Q4 指引（2026-11-17 业绩发布，营收指引 $130B ±3%）。</li>
+    <li><b>市场数据</b>：2026-12-30 收盘 $136.67；10 年期美债 5.07%（美国财政部 2026-12-29）；5 年原始 beta 2.32（Yahoo Finance）；归一化 beta 1.85（卖方常用区间 1.7–2.0）。</li>
+    <li><b>两版 DCF</b>：2 张表（DCF + WACC）、3 情景、3 张 5×5 敏感度表、268+ 活公式、全部输入带来源批注；估值用 5 年预测 + 永续增长，年中折现。</li>
+    <li><b>三表模型</b>：FY2024A–FY2026A 三年历史 + FY2027E–FY2031E 五年预测，3 情景切换（Downside/Base/Upside），Checks 表全通过。</li>
+    <li><b>验证方式</b>：本机无 LibreOffice/Excel COM，二版文件均由自写 Excel 公式求值器（支持跨表引用、CHOOSE、SUMSQ、IF 等）完整重算校验；文件已设全量重算，用 Excel/WPS 打开会自动刷新。</li>
+    <li><b>局限</b>：无付费 MCP 数据源（FactSet/Bloomberg/Daloopa 等）；WACC 与终值假设对结果影响最大，请优先自行调整 DCF!C4（情景）与 WACC 表 C6（beta）看敏感性；本页不构成投资建议。</li>
+  </ul>
+
+  <div class="file-list" style="margin-top:16px">
+    <div class="file-item"><a href="files/NVDA_DCF_Consensus_2026-12-31.xlsx" download>NVDA_DCF_Consensus_2026-12-31.xlsx · 市场一致预期版 DCF</a><span>24 KB · 2 sheets</span></div>
+    <div class="file-item"><a href="files/NVDA_DCF_Model_2026-12-31.xlsx" download>NVDA_DCF_Model_2026-12-31.xlsx · 保守版 DCF</a><span>24 KB · 2 sheets</span></div>
+    <div class="file-item"><a href="files/NVDA_3Statement_Model_2026-12-31.xlsx" download>NVDA_3Statement_Model_2026-12-31.xlsx · 三表联动模型</a><span>29 KB · 5 sheets</span></div>
+  </div>
+
+  <details>
+    <summary>展开：三表模型关键假设（Base）</summary>
+    <div class="body">
+      营收增速：FY2027E +96.2%（9M 实绩 + Q4 指引折算），FY2028E +60%、FY2029E +28%、FY2030E +16%、FY2031E +10%；毛利率 72.5%→70.5%；研发费用率 8.0%→7.8%；SG&amp;A 1.8%；D&amp;A 1.4%；CapEx 4.0%→3.5%；SBC 2.6%→2.2%；税率 18%；DSO 62 天 / DIO 95 天 / DPO 55 天；回购 = 净利润 40%；分红 = 净利润 1%；股数 24,200M 起每年 −0.8%。
+    </div>
+  </details>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    揽月集 · 股票估值 · NVDA · 数据截至 2026-12-30 收盘，估值日 2026-12-31。<br>
+    本页内容由模型自动生成并经人工复核，仅供研究参考，不构成任何投资建议。市场有风险，决策请独立判断。
+  </div>
+</footer>
+
+</body>
+</html>
