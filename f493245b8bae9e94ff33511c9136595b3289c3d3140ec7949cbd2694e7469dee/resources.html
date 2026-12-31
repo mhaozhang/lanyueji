@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>资源总账 · 全部家当一页看全</title>
+<style>
+:root{
+  --ink:#0a0f1c;--ink2:#0e1526;--moon:#f2e4c4;--moon-dim:#c9b894;--text:#e8e6df;--muted:#9aa3b5;
+  --line:rgba(242,228,196,.13);--line2:rgba(242,228,196,.28);--card:rgba(255,255,255,.028);
+  --cardh:rgba(255,255,255,.058);--gold:#e9d5a9;--ok:#8fd6a4;--warn:#e6c07b;--bad:#e0897a;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:radial-gradient(1100px 620px at 82% -8%,rgba(242,228,196,.16),transparent 62%),
+             radial-gradient(900px 520px at 8% 4%,rgba(96,124,196,.16),transparent 60%),
+             linear-gradient(180deg,#0a0f1c 0%,#0b1220 46%,#090d18 100%);
+  background-attachment:fixed;color:var(--text);
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  font-size:15px;line-height:1.7;-webkit-font-smoothing:antialiased;min-height:100vh;
+}
+.sky{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.moon{position:absolute;top:-150px;right:-140px;width:380px;height:380px;border-radius:50%;
+  background:radial-gradient(circle at 38% 36%,#fff8e6 0%,#f2e4c4 42%,#cfbc94 72%,rgba(207,188,148,0) 74%);
+  filter:blur(1px);opacity:.42;box-shadow:0 0 160px 60px rgba(242,228,196,.13)}
+@media(max-width:720px){.moon{width:260px;height:260px;top:-96px;right:-96px;opacity:.38}}
+.wrap{position:relative;z-index:1;max-width:1180px;margin:0 auto;padding:0 22px}
+
+header{padding:52px 0 22px}
+.eyebrow{font-size:12px;letter-spacing:.34em;color:var(--moon-dim);text-transform:uppercase;margin:0 0 14px;font-weight:500}
+h1{font-family:"Songti SC","Source Han Serif SC","STSong",serif;font-size:clamp(30px,5vw,44px);line-height:1.15;margin:0;font-weight:600;letter-spacing:.06em;
+  background:linear-gradient(178deg,#fdf6e6 8%,#efe0bd 52%,#cbb98f 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{margin:12px 0 0;color:var(--muted);font-size:14px;letter-spacing:.03em}
+.sub b{color:var(--moon);font-weight:500}
+.rule{height:1px;background:linear-gradient(90deg,var(--line2),transparent 72%);margin:24px 0 0;border:0}
+
+/* stat tiles */
+.stats{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin:22px 0 6px}
+@media(max-width:900px){.stats{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:520px){.stats{grid-template-columns:repeat(2,1fr)}}
+.stat{position:relative;padding:16px 16px 13px;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.stat::after{content:"";position:absolute;left:16px;right:16px;bottom:0;height:1px;background:linear-gradient(90deg,var(--line2),transparent)}
+.stat .num{font-family:"Songti SC","Source Han Serif SC","STSong",serif;font-size:30px;line-height:1;font-weight:600;color:#fbf6ea;letter-spacing:.02em}
+.stat .num small{font-size:13px;color:var(--moon-dim);font-weight:400;margin-left:2px}
+.stat .lab{font-size:12px;color:var(--muted);letter-spacing:.1em;margin-top:7px}
+
+/* nav */
+.navbar{position:sticky;top:0;z-index:20;margin:18px 0 26px;padding:8px 10px;
+  display:flex;align-items:center;gap:6px;flex-wrap:wrap;
+  background:rgba(10,15,28,.78);border:1px solid var(--line);border-radius:14px;
+  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.tab{appearance:none;border:0;background:transparent;color:var(--muted);font:inherit;font-size:13.5px;letter-spacing:.04em;
+  padding:8px 13px;border-radius:9px;cursor:pointer;white-space:nowrap;transition:background .18s,color .18s}
+.tab:hover{color:var(--moon);background:rgba(242,228,196,.06)}
+.tab.on{color:#0a0f1c;background:var(--gold);font-weight:600}
+.tab .n{font-size:11px;opacity:.62;margin-left:4px;font-family:var(--mono)}
+.search{margin-left:auto;position:relative;flex:1 1 200px;max-width:300px;min-width:150px}
+.search input{width:100%;background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:9px;color:var(--text);
+  font:inherit;font-size:13.5px;padding:8px 12px 8px 30px;outline:none;transition:border-color .18s,background .18s}
+.search input:focus{border-color:var(--line2);background:rgba(255,255,255,.06)}
+.search::before{content:"";position:absolute;left:11px;top:50%;width:11px;height:11px;margin-top:-7px;
+  border:1.5px solid var(--muted);border-radius:50%;box-shadow:4px 4px 0 -2px var(--muted)}
+.hint{font-size:12px;color:var(--muted);letter-spacing:.05em;margin:-10px 2px 14px;min-height:1.2em}
+
+/* generic */
+.panel{display:none}
+.panel.on{display:block}
+.sec{margin:0 0 30px}
+.label{display:flex;align-items:baseline;gap:14px;margin:0 0 14px}
+.label h2{font-family:"Songti SC","Source Han Serif SC","STSong",serif;font-size:17px;font-weight:600;margin:0;letter-spacing:.14em;color:var(--moon);white-space:nowrap}
+.label span{font-size:12.5px;color:var(--muted);letter-spacing:.06em}
+.label::after{content:"";flex:1;height:1px;background:var(--line);transform:translateY(-4px)}
+h3.sub3{font-size:13px;letter-spacing:.12em;color:var(--moon-dim);font-weight:600;margin:22px 0 10px}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th{position:sticky;top:0;background:#101728;text-align:left;font-weight:500;font-size:11.5px;letter-spacing:.14em;color:var(--moon-dim);padding:11px 14px;border-bottom:1px solid var(--line);white-space:nowrap;z-index:1}
+td{padding:11px 14px;border-bottom:1px solid rgba(242,228,196,.07);vertical-align:top;color:var(--text);overflow-wrap:anywhere}
+tr:last-child td{border-bottom:0}
+tbody tr{transition:background .15s}
+tbody tr:hover{background:rgba(242,228,196,.035)}
+td.mono,.mono{font-family:var(--mono);font-size:12.5px}
+a{color:var(--moon);text-decoration:none;border-bottom:1px solid rgba(242,228,196,.28);overflow-wrap:anywhere}
+a:hover{color:#fff;border-bottom-color:var(--moon)}
+a.plain{border:0}
+.small{font-size:12px;color:var(--muted)}
+.dim{color:var(--muted)}
+
+/* badges */
+.b{display:inline-flex;align-items:center;justify-content:center;padding:1px 8px;border-radius:999px;font-size:11.5px;line-height:1.65;letter-spacing:.03em;white-space:nowrap;border:1px solid transparent}
+.id{font-family:var(--mono);font-size:12px;color:var(--moon);background:rgba(242,228,196,.08);border-color:rgba(242,228,196,.2);border-radius:6px;padding:1px 7px;white-space:nowrap}
+.own-Muse{color:#a9c4e8;background:rgba(120,160,220,.12);border-color:rgba(120,160,220,.25)}
+.own-Muse2{color:#c7b3ea;background:rgba(160,130,230,.12);border-color:rgba(160,130,230,.25)}
+.own-WorkBuddy{color:#e9d5a9;background:rgba(242,228,196,.1);border-color:rgba(242,228,196,.25)}
+.own-User{color:#8fd6a4;background:rgba(110,200,140,.1);border-color:rgba(110,200,140,.25)}
+.own-Other{color:var(--muted);background:rgba(255,255,255,.05);border-color:var(--line)}
+.touch-ok{color:#e9d5a9;background:rgba(242,228,196,.08);border-color:rgba(242,228,196,.2)}
+.touch-none{color:var(--muted)}
+.ok{color:var(--ok)}.warn{color:var(--warn)}.bad{color:var(--bad)}
+
+/* overview */
+.quick{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+@media(max-width:900px){.quick{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:520px){.quick{grid-template-columns:1fr}}
+a.qcard{display:block;padding:16px 16px 14px;background:var(--card);border:1px solid var(--line);border-radius:14px;text-decoration:none;color:inherit;border-bottom:1px solid var(--line);transition:background .2s,border-color .2s,transform .2s}
+a.qcard:hover{background:var(--cardh);border-color:var(--line2);transform:translateY(-2px)}
+.qcard .qn{font-family:"Songti SC","Source Han Serif SC","STSong",serif;font-size:19px;color:#fbf6ea;letter-spacing:.05em;margin:0 0 4px}
+.qcard .qd{font-size:12px;color:var(--muted);letter-spacing:.02em}
+.qcard .qh{margin-top:9px;font-size:11.5px;color:rgba(242,228,196,.62);font-family:var(--mono);word-break:break-all}
+.two{display:grid;grid-template-columns:1.15fr .85fr;gap:16px}
+@media(max-width:820px){.two{grid-template-columns:1fr}}
+.exp{display:flex;gap:12px;padding:11px 14px;border-bottom:1px solid rgba(242,228,196,.07);align-items:flex-start}
+.exp:last-child{border-bottom:0}
+.exp .d{flex:0 0 78px;font-family:var(--mono);font-size:12px;color:var(--moon-dim)}
+.exp .w{flex:1;font-size:13.5px}
+.exp .c{flex:0 0 auto;font-size:12px;white-space:nowrap}
+.bars{padding:12px 14px 4px}
+.bar{display:flex;align-items:center;gap:10px;margin-bottom:9px;font-size:12.5px}
+.bar .bn{flex:0 0 76px;color:var(--muted)}
+.bar .bt{flex:1;height:6px;border-radius:99px;background:rgba(255,255,255,.06);overflow:hidden}
+.bar .bf{height:100%;border-radius:99px;background:linear-gradient(90deg,rgba(242,228,196,.5),rgba(242,228,196,.9))}
+.bar .bc{flex:0 0 28px;text-align:right;font-family:var(--mono);color:var(--moon-dim)}
+.note{padding:12px 16px;font-size:12.5px;color:var(--muted);border-top:1px solid var(--line)}
+
+/* platform cards */
+.pgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+@media(max-width:820px){.pgrid{grid-template-columns:1fr}}
+.pcard{padding:18px 18px 16px;background:var(--card);border:1px solid var(--line);border-radius:14px;transition:background .2s,border-color .2s}
+.pcard:hover{background:var(--cardh);border-color:var(--line2)}
+.pcard .ph{display:flex;align-items:baseline;gap:10px;justify-content:space-between;margin-bottom:8px}
+.pcard .pn{font-family:"Songti SC","Source Han Serif SC","STSong",serif;font-size:18px;color:#fbf6ea;letter-spacing:.04em;font-weight:600}
+.pcard .pcred{font-size:12px;letter-spacing:.02em}
+.pcard dl{margin:0;display:grid;grid-template-columns:62px 1fr;gap:4px 10px;font-size:12.5px;line-height:1.6}
+.pcard dt{color:var(--muted);letter-spacing:.06em}
+.pcard dd{margin:0;color:var(--text);overflow-wrap:anywhere}
+.pfoot{margin:12px 0 0;font-size:12.5px;color:var(--moon-dim);border-top:1px dashed var(--line);padding-top:9px}
+
+/* expiry */
+.eitem{display:flex;gap:14px;padding:12px 16px;border-bottom:1px solid rgba(242,228,196,.07);align-items:flex-start}
+.eitem:last-child{border-bottom:0}
+.eitem.past{opacity:.42}
+.eitem .ed{flex:0 0 96px;font-family:var(--mono);font-size:12.5px;color:var(--moon-dim)}
+.eitem .ew{flex:1;font-size:13.5px}
+.eitem .ec{flex:0 0 74px;text-align:right;font-size:12px;white-space:nowrap}
+.eitem .ec.hot{color:var(--bad);font-weight:600}
+.eitem .ec.soon{color:var(--warn)}
+.eitem .ec.far{color:var(--muted)}
+
+details{margin-top:14px}
+summary{cursor:pointer;font-size:13px;color:var(--moon-dim);letter-spacing:.08em;padding:8px 2px;user-select:none}
+summary:hover{color:var(--moon)}
+.empty{padding:26px;text-align:center;color:var(--muted);font-size:13px}
+footer{position:relative;z-index:1;border-top:1px solid var(--line);margin-top:30px;padding:20px 0 44px;color:var(--muted);font-size:12px;letter-spacing:.04em;display:flex;flex-wrap:wrap;gap:6px 18px}
+footer .dot{width:3px;height:3px;border-radius:50%;background:rgba(242,228,196,.35);display:inline-block;margin:0 6px;vertical-align:middle}
+@media(max-width:640px){
+  .wrap{padding:0 14px}
+  th,td{padding:9px 10px}
+  .eitem{flex-wrap:wrap;gap:6px 10px}
+  .eitem .ew{flex:1 1 100%;order:3}
+  .eitem .ec{flex:1;text-align:left}
+}
+</style>
+</head>
+<body>
+<div class="sky" aria-hidden="true"><div class="moon"></div></div>
+<div class="wrap">
+  <header>
+    <p class="eyebrow">Resource Ledger · 2027-01-01</p>
+    <h1>资源总账</h1>
+    <p class="sub" id="sub"></p>
+    <hr class="rule">
+  </header>
+
+  <div class="stats" id="stats"></div>
+
+  <nav class="navbar" id="navbar">
+    <button class="tab" data-tab="overview">总览</button>
+    <button class="tab" data-tab="servers">机器</button>
+    <button class="tab" data-tab="sites">站点</button>
+    <button class="tab" data-tab="domains">域名 · DNS</button>
+    <button class="tab" data-tab="platforms">平台</button>
+    <button class="tab" data-tab="expiry">到期日历</button>
+    <div class="search"><input id="q" type="search" placeholder="搜索… ( / )" autocomplete="off"></div>
+  </nav>
+  <div class="hint" id="hint"></div>
+
+  <main>
+    <section class="panel" id="p-overview"></section>
+    <section class="panel" id="p-servers"></section>
+    <section class="panel" id="p-sites"></section>
+    <section class="panel" id="p-domains"></section>
+    <section class="panel" id="p-platforms"></section>
+    <section class="panel" id="p-expiry"></section>
+  </main>
+</div>
+<footer>
+  <div class="wrap" style="display:flex;flex-wrap:wrap;gap:6px 18px;padding:0 22px">
+    <span>数据源：infra/INVENTORY.md · infra/机器台账简表.md · infra/deploy-ready.md</span>
+    <span id="fgen"></span>
+    <span>台账口径 · 如有出入以原台账为准</span>
+  </div>
+</footer>
+
+<script id="data" type="application/json">{"generated": "2027-01-01", "servers": [{"id": "SRV-001", "platform": "Oracle Cloud（Phoenix）", "content": "Micro：phx / reports / tank 反代", "link": "129.146.133.90；phx / reports / tank.baobai.de5.net", "kind": "云 VM（Always Free E2.1.Micro，1C/1G）", "owner": "Muse"}, {"id": "SRV-002", "platform": "Oracle Cloud（Phoenix）", "content": "baobai-ubuntu（12-14 删旧建新）+ Kuma（12-19 起）", "link": "129.146.43.128；kuma.baobai.de5.net", "kind": "云 VM（Always Free，Ubuntu，规格待核）", "owner": "Muse"}, {"id": "SRV-003", "platform": "AgentScope Platform / QwenPaw（新加坡）", "content": "每日 X 简报站 + 代理节点（机器人 QwenPaw）", "link": "https://brief.baobai.dpdns.org", "kind": "Serverless AI Agent 沙箱（2C/3.7G/30G，无 SSH）", "owner": "WorkBuddy（本机）"}, {"id": "SRV-004", "platform": "switched.cloud（法国巴黎 Scaleway）", "content": "QwenPaw Agent（default）+ xray + caddy（vps-jlmux）；fr 节点待核", "link": "http://switched.baobai.kdns.fr:23072/（囡囡 QwenPaw）；公网 51.159.15.247；fr.baobai.de5.net（62.210.89.250 待核）", "kind": "VPS（1C/2G/9.8G，按小时计费）", "owner": "Muse2"}, {"id": "SRV-005", "platform": "Weeny.Cloud（Hetzner 德国）", "content": "维尼 QwenPaw（12-22 更新，原 Nanobot）", "link": "https://openstock-77et.onweeny.com/（维尼QwenPaw）；出口IP 138.201.53.228，入口 :3000", "kind": "KVM 免费 VM（Ubuntu 24.04，1C/984M/9.8G）", "owner": "Muse"}, {"id": "SRV-006", "platform": "InstaBox 云沙盒（velia.net AS30083）", "content": "QwenPaw(8088) + IT Tools(8080) + Excalidraw 白板(8081)；Kuma/易卦已删", "link": "https://8088-agrjmghhuyfiwdeuphblyj42gm.instabox.tech/（抱白白 QwenPaw）；端口 8088 / 8080 / 8081（出口IP 192.155.98.90 美国圣路易斯）", "kind": "云沙盒 microVM（Debian13，4C/7.8G/16G+20G，480min轮转）", "owner": "WorkBuddy（本机）"}, {"id": "SRV-007", "platform": "NeoHeberg", "content": "nanobot v0.5.1（港大 HKUDS）+ cloudflared 隧道", "link": "https://nanobot.baobai.de5.net", "kind": "LXC 容器（1C/512M/4.8G，仅 IPv6，Swap 0）", "owner": "用户本人（面板禁 AI）"}, {"id": "SRV-008", "platform": "ASCS Cloud（加拿大）", "content": "揽月深水研析（bigpool 站）+ nanobot AI Agent", "link": "https://bigpool.baobai.kdns.fr；https://nanobot.baobai.kdns.fr", "kind": "免费小 VPS（1C/512M/16G，Swap 256M，仅 IPv6）", "owner": "Muse2"}, {"id": "SRV-009", "platform": "LightVela（印尼）", "content": "LightVela 节点 + 每日海外媒体站", "link": "vm.mhaozhang.de5.net:443", "kind": "机器人宿主 VM（2C/7.4G/50G，平台管）", "owner": "LightVela 机器人（用户经聊天）"}, {"id": "SRV-010", "platform": "LXI.be（德国慕尼黑）", "content": "揽月集主站（20 站入口 + 多子站）", "link": "https://moonlight.lxi.be", "kind": "共享虚拟主机（真 SSH，PHP 8.4，5GB，无出站/cron）", "owner": "WorkBuddy（本机）"}, {"id": "SRV-011", "platform": "LXI.be", "content": "抱白站", "link": "https://baobai.lxi.be", "kind": "共享虚拟主机（同上）", "owner": "WorkBuddy（本机）"}, {"id": "SRV-012", "platform": "LXI.be", "content": "主域名站 · 明月策略", "link": "https://mhaozhang.lxi.be", "kind": "共享虚拟主机（同上）", "owner": "WorkBuddy（本机）"}, {"id": "SRV-013", "platform": "LXI.be", "content": "zxt 站 · A 股实时盯盘（StockSentry）", "link": "https://zxt.lxi.be", "kind": "共享虚拟主机（同上）", "owner": "WorkBuddy（本机）"}, {"id": "SRV-014", "platform": "LXI.be", "content": "helen 站", "link": "https://helen.lxi.be", "kind": "共享虚拟主机（同上）", "owner": "WorkBuddy（本机）"}, {"id": "SRV-015", "platform": "Cloady（美西 USW1）", "content": "节点（Cloady-USW1）", "link": "xray-onsk3o77-mhaozhang.cloady.io:443", "kind": "免费应用容器（0.5C/1G）", "owner": "Muse"}, {"id": "SRV-016", "platform": "Cloady（德国 EU1）", "content": "节点 bigpool-node（Cloady-EU1）", "link": "bigpool-node-eom9f455-mike-zhang.cloady.io", "kind": "免费应用容器（0.5C/1G）", "owner": "Muse2"}, {"id": "SRV-017", "platform": "KataBump（法国 Gravelines）", "content": "明月财经源站", "link": "面板 dashboard.katabump.com 应用 427274（无公开站）", "kind": "免费 Node 应用托管（308M/716M，4 天续期）", "owner": "Muse"}, {"id": "SRV-018", "platform": "The Vibe Hosting（捷克）", "content": "中医桐学馆（静态站）", "link": "https://tongxueguan.thevibehosting.com", "kind": "静态站托管沙箱（gVisor，可 root SSH）", "owner": "WorkBuddy（本机）"}, {"id": "SRV-019", "platform": "InfinityFree（免费档）", "content": "猫咪照片站（PHP + MySQL）", "link": "https://moonlight.gt.tc", "kind": "共享虚拟主机", "owner": "WorkBuddy（本机）"}, {"id": "SRV-020", "platform": "Free-Hosting.org（iFastNet）", "content": "YOURLS 1.10.6 短链（12-22 GitHub 重拉，/hp）", "link": "https://moonlight.yzz.me（后台 /admin/）", "kind": "共享虚拟主机（PHP+MySQL，VistaPanel）", "owner": "WorkBuddy（本机）"}, {"id": "SRV-021", "platform": "Free-Hosting.org（iFastNet）", "content": "Snowball 抱白 · 雪球日记（PHP+MySQL）", "link": "https://baobaibai.yzz.me", "kind": "共享虚拟主机（PHP+MySQL，VistaPanel）", "owner": "WorkBuddy（本机）"}, {"id": "SRV-022", "platform": "Free-Hosting.org（iFastNet）", "content": "Helen 大补 · 中国简州猫相册日记（PHP+MySQL）", "link": "https://bigpool.yzz.me", "kind": "共享虚拟主机（PHP+MySQL，VistaPanel）", "owner": "WorkBuddy（本机）"}, {"id": "SRV-023", "platform": "Nodaroo（加拿大蒙特利尔 CA1）", "content": "节点（VLESS+WS+TLS）", "link": "vm.baobai.de5.net:443", "kind": "免费 Node 应用托管（单进程，非 VPS）", "owner": "Muse"}, {"id": "SRV-024", "platform": "Altare（阿姆斯特丹 nl-ams04）", "content": "应用 moonlight：节点 + QwenPaw 面板（NextClaw 域名已删）", "link": "moonlight-qwenpaw.go.altare.global；altare.baobai.de5.net:443", "kind": "免费沙盒 VM（Ubuntu 26.04，4G / 1.25C / 25G）", "owner": "Muse"}, {"id": "SRV-025", "platform": "DataOnline.vn（越南）", "content": "灯下志", "link": "https://moonlight.loc.cc", "kind": "DirectAdmin 共享虚拟主机（1GB）", "owner": "WorkBuddy（另一项目）"}, {"id": "SRV-026", "platform": "星辰超级智能体（中国电信）", "content": "云电脑：美股播主纪要 + 行情速览", "link": "网页 agent.teleai.com.cn（无公网 IP）", "kind": "云端 Windows 桌面（SaaS）", "owner": "用户本人"}, {"id": "SRV-027", "platform": "GoogieHost", "content": "月光镜像站", "link": "https://moonlight.whf.bz", "kind": "共享虚拟主机（DirectAdmin，仅 FTP）", "owner": "Muse（日常不维护）"}, {"id": "SRV-028", "platform": "Layero（俄罗斯）", "content": "内经选读 · 背诵复习", "link": "https://neijing.layero.app", "kind": "静态网站托管（256MB / 0.25C）", "owner": "Muse"}, {"id": "SRV-029", "platform": "Simular", "content": "Simular Box 云端桌面（用途未定）", "link": "MCP mcp.box.simular.ai/mcp（无公开站）", "kind": "云端桌面 Box（MCP，非 VPS）", "owner": "用户本人"}, {"id": "SRV-030", "platform": "Cloudzyro", "content": "明月策略静态副本", "link": "https://moonlight.cloudzyro.app", "kind": "静态应用托管（Launch 免费档）", "owner": "WorkBuddy"}, {"id": "SRV-031", "platform": "Abasthan", "content": "医考记忆站（med-review）", "link": "https://characterization-icy-peacock.abasthan.app", "kind": "免费应用托管（256MB / 0.1C，会休眠）", "owner": "WorkBuddy"}, {"id": "SRV-032", "platform": "OriHost（德国 DE-04）", "content": "坦克大战", "link": "https://tank.baobai.de5.net", "kind": "免费容器（50% CPU / 512M / 1G，7 天续期）", "owner": "Muse（日常不维护）"}, {"id": "SRV-033", "platform": "OriHost（德国 DE-02）", "content": "Discord 机器人 baobai#6158", "link": "194.62.248.55:30302", "kind": "免费容器（Node.js 25，7 天续期）", "owner": "Muse（机器人自跑）"}, {"id": "SRV-034", "platform": "Uppcoder（Spark 档）", "content": "哪吒 Dashboard 备用 + Agent", "link": "https://nclce8jx-python-moonlight.apps-2.websson.cloud/app/", "kind": "Python Stack 容器（2G 内存/2G 盘）", "owner": "WorkBuddy"}, {"id": "SRV-035", "platform": "Railway", "content": "Moonlight Paste（MicroBin）", "link": "https://microbin-production-baacfc01.up.railway.app", "kind": "PaaS 容器（Trial，2C/1G）", "owner": "Muse"}, {"id": "SRV-036", "platform": "腾讯云轻量（上海）", "content": "Seafile 网盘（2027-01-03 到期不续）", "link": "http://43.143.96.41:8080", "kind": "轻量 VPS（2C/4G/60G）", "owner": "Muse"}, {"id": "SRV-037", "platform": "腾讯云轻量（上海）", "content": "OpenClaw（龙虾）", "link": "43.143.32.118", "kind": "轻量 VPS（2C/4G/50G）", "owner": "WorkBuddy"}, {"id": "SRV-038", "platform": "Solare（荷兰）", "content": "amber-wave（节点 Solare-Amsterdam-2）", "link": "164.152.123.70:26175", "kind": "容器型游戏面板（非 VPS，2.5G/12.5G）", "owner": "WorkBuddy"}, {"id": "SRV-039", "platform": "Solare（荷兰）", "content": "coral-shore（节点 Solare-Amsterdam-1）", "link": "164.152.123.66:25851", "kind": "容器型游戏面板（非 VPS，2.5G/12.5G）", "owner": "WorkBuddy"}, {"id": "SRV-040", "platform": "Enzonic Servers（法国 OVH）", "content": "Moonlight：节点 + 英伟达迷踪备份站", "link": "141.94.100.127；enzonic.baobai.de5.net", "kind": "免费应用容器（100% CPU / 512MiB / 1GiB）", "owner": "Muse"}, {"id": "SRV-041", "platform": "Enzonic Deploy", "content": "huangle-site：节点 + 英伟达东南亚迷踪备份站", "link": "https://huangle-site.enzonic.dev", "kind": "免费应用部署容器（512MB，休眠）", "owner": "Muse"}, {"id": "SRV-042", "platform": "Enzonic Deploy", "content": "bigpool-site：揽月深水夜航主站", "link": "https://bigpool-site.enzonic.dev", "kind": "免费应用部署容器（512MB，休眠）", "owner": "Muse2"}, {"id": "SRV-043", "platform": "Enzonic Deploy", "content": "bigpool：旧节点 + 冻结旧站", "link": "https://bigpool.enzonic.dev", "kind": "免费应用部署容器（512MB，休眠）", "owner": "Muse2"}, {"id": "SRV-044", "platform": "Enzonic 面板（加拿大 Node 36）", "content": "RSSHub 备用（ID 080ec087；保活截止 12-26 16:28，每周四 Muse 代点）", "link": "http://ca36.enzonic.com:25771", "kind": "免费应用容器（Node 26，512MB/1GB/1 端口）", "owner": "Muse2"}, {"id": "SRV-045", "platform": "Enzonic Deploy", "content": "OpenStock 开源行情终端（恢复上线；Muse2 帐下 greatbigpool）", "link": "https://greatbigpool.enzonic.dev/", "kind": "免费应用部署容器（512MB，休眠，Next.js）", "owner": "Muse2"}, {"id": "SRV-046", "platform": "DeployVera（免费容器）", "content": "医考记忆站备份（med-review-cffc43，GitHub mhaozhang/med-review）", "link": "https://med-review-cffc43.apps.deployvera.com", "kind": "免费应用容器（0.5 vCPU / 512MB，端口 3000，railpack）", "owner": "WorkBuddy（本机）"}], "zones": [{"zone": "baobai.de5.net", "id": "69d9e51c…adf9", "records": "20", "registrar": "DNSHE", "expiry": "2027-10-21"}, {"zone": "baobai.dpdns.org", "id": "86934ff5…2aa64", "records": "4", "registrar": "DigitalPlat", "expiry": "2027-10-21"}, {"zone": "baobai.kdns.fr", "id": "09a45467…d4a", "records": "1", "registrar": "KataBump", "expiry": "长期，不用续（12-18 加 bigpool CNAME→CF Tunnel，指向 SRV-008 ASCS 上的「揽月深水研析」站，200）"}, {"zone": "mhaozhang.de5.net", "id": "c4364886…bc30", "records": "1", "registrar": "DNSHE", "expiry": "2027-11-04"}, {"zone": "moonlights.kdns.fr", "id": "2240328e…87a5", "records": "1", "registrar": "KataBump", "expiry": "长期，不用续（12-18 实测已上线「英伟达东南亚迷踪」调查档案站，200 / 255KB，不再是 TEST-NET 空壳）"}, {"zone": "xiaotongzhang.de5.net", "id": "061396cd…031", "records": "0", "registrar": "DNSHE", "expiry": "2027-11-04"}, {"zone": "baobaibai.ccwu.cc", "id": "33d0b332…59d7", "records": "0", "registrar": "ccwu.cc 子域", "expiry": "2026-12-11 新增"}, {"zone": "mhaozhang.ccwu.cc", "id": "c5097ac8…54e9", "records": "0", "registrar": "ccwu.cc 子域", "expiry": "2026-12-11 新增"}, {"zone": "moonlights.ccwu.cc", "id": "2d652abf…0af3", "records": "2", "registrar": "ccwu.cc 子域", "expiry": "2026-12-11 新增"}, {"zone": "moonlight.loc.cc", "id": "a7823277…552a", "records": "2", "registrar": "Yunamo 平台分发", "expiry": "注册 2026-12-16，已切 CF 托管（active）；同日晚灯下志主域切到这里"}, {"zone": "mhaozhang.sryze.cc 🆕", "id": "ed65f925…5c8c", "records": "0", "registrar": "Stackryze 免费子域", "expiry": "注册 2026-12-31，到期 2027-12-31；12-31 从 StackNS 切 CF，active"}, {"zone": "baobai.indevs.in 🆕", "id": "4624fd18…33ad", "records": "0", "registrar": "Stackryze 免费子域", "expiry": "同上，active"}], "records": [{"zone": "baobai.de5.net", "type": "A", "host": "fr", "target": "62.210.89.250", "proxied": "否", "purpose": "SRV-004 switched.cloud 法国节点（甲骨文上有脚本自动跟随 IP，勿动）"}, {"zone": "baobai.de5.net", "type": "A", "host": "huangle-cf", "target": "192.0.2.1", "proxied": "否", "purpose": "TEST-NET 占位（空壳，非真实服务）"}, {"zone": "baobai.de5.net", "type": "A", "host": "kata", "target": "51.83.6.7", "proxied": "否", "purpose": "KataBump（SRV-017）"}, {"zone": "baobai.de5.net", "type": "A", "host": "moonlight", "target": "103.137.185.66", "proxied": "否", "purpose": "SRV-025 DataOnline"}, {"zone": "baobai.de5.net", "type": "A", "host": "www.moonlight", "target": "103.137.185.66", "proxied": "否", "purpose": "同上"}, {"zone": "baobai.de5.net", "type": "A", "host": "phx", "target": "129.146.133.90", "proxied": "否", "purpose": "SRV-001 甲骨文 · 桐学馆智谱 v3 修复版（12-18 用户确认命名；实测 200，标题「中医桐学馆 · 中医基础学习」）"}, {"zone": "baobai.de5.net", "type": "A", "host": "reports", "target": "129.146.133.90", "proxied": "否", "purpose": "揽月简报"}, {"zone": "baobai.de5.net", "type": "A", "host": "status", "target": "129.146.43.128", "proxied": "否", "purpose": "SRV-002 baobai-ubuntu（甲骨文）· ServerStatus-Rust 探针面板（12-18 实测 200 / 942 B）"}, {"zone": "baobai.de5.net", "type": "A", "host": "kuma 🆕", "target": "129.146.43.128", "proxied": "否", "purpose": "SRV-002 · Uptime Kuma（12-19 用户定，Muse 安装；本机加 A 记录 id 4afe7af9…9de3）"}, {"zone": "baobai.de5.net", "type": "A", "host": "sites", "target": "129.146.43.128", "proxied": "否", "purpose": "SRV-002 · 公开站点入口 8443（12-14 用户建）"}, {"zone": "baobai.de5.net", "type": "A", "host": "phx2", "target": "129.146.43.128", "proxied": "否", "purpose": "指向 SRV-002（12-19 实测新见，用途待确认）"}, {"zone": "baobai.de5.net", "type": "A", "host": "bh", "target": "37.27.65.125", "proxied": "否", "purpose": "12-19 实测新见，用途待确认"}, {"zone": "baobai.de5.net", "type": "A", "host": "solare1", "target": "164.152.123.70", "proxied": "否", "purpose": "SRV-038 Solare amber-wave（12-19 实测新见）"}, {"zone": "baobai.de5.net", "type": "A", "host": "solare2", "target": "164.152.123.66", "proxied": "否", "purpose": "SRV-039 Solare coral-shore（12-19 实测新见）"}, {"zone": "baobai.de5.net", "type": "A", "host": "tank", "target": "129.146.133.90", "proxied": "否", "purpose": "反代 → SRV-032 坦克大战"}, {"zone": "baobai.de5.net", "type": "AAAA", "host": "ascs", "target": "2600:70ff:b8c1:1::771", "proxied": "是", "purpose": "SRV-008 ASCS"}, {"zone": "baobai.kdns.fr 🆕", "type": "CNAME", "host": "bigpool", "target": "c8d77af1-4525-435a-b85c-36a5e25cc5c3.cfargotunnel.com", "proxied": "是", "purpose": "SRV-008 ASCS（用户 12-18 确认 = lounge.ascsonoway.com 那台）·「揽月深水研析」站，200"}, {"zone": "baobai.de5.net", "type": "CNAME", "host": "altare", "target": "47cbd6c9….cfargotunnel.com", "proxied": "是", "purpose": "SRV-024 节点（CF 隧道 altare-node；与 Altare 控制台 3 个子域名是两套入口，12-22 实测）"}, {"zone": "baobai.de5.net", "type": "CNAME", "host": "enzonic", "target": "78446e9a….cfargotunnel.com", "proxied": "是", "purpose": "SRV-040 Enzonic Moonlight（12-18 用户确认）——英伟达迷踪备份站，200 / 169,018 B"}, {"zone": "baobai.de5.net", "type": "CNAME", "host": "huangle", "target": "fr29.enzonic.com", "proxied": "是", "purpose": "SRV-040 Enzonic Moonlight（法国节点）"}, {"zone": "baobai.de5.net", "type": "CNAME", "host": "vm", "target": "9a9b3027….cfargotunnel.com", "proxied": "是", "purpose": "SRV-023 Nodaroo 节点"}, {"zone": "baobai.dpdns.org", "type": "CNAME", "host": "@", "target": "apex-loadbalancer.netlify.com", "proxied": "否", "purpose": "Netlify baobaibai"}, {"zone": "baobai.dpdns.org", "type": "CNAME", "host": "www", "target": "baobaibai.netlify.app", "proxied": "否", "purpose": "同上"}, {"zone": "baobai.dpdns.org", "type": "CNAME", "host": "brief", "target": "7c5b2304….cfargotunnel.com", "proxied": "是", "purpose": "SRV-003 简报站"}, {"zone": "baobai.dpdns.org", "type": "CNAME", "host": "sg", "target": "7c5b2304….cfargotunnel.com", "proxied": "是", "purpose": "SRV-003 代理"}, {"zone": "mhaozhang.de5.net", "type": "CNAME", "host": "vm", "target": "778cb5ec….cfargotunnel.com", "proxied": "是", "purpose": "SRV-009 LightVela 节点"}, {"zone": "moonlights.kdns.fr", "type": "A", "host": "@", "target": "192.0.2.1（CF 代理后由源站接管）", "proxied": "是", "purpose": "⚠️ 12-18 更正：旧记「空壳」已过时——实测域名返回 200 / 255KB，内容为「英伟达东南亚迷踪 / NVIDIA's Southeast Asia Trail」调查档案站（英文+中文）。属揽月集新上线路板块，已加进 Kuma 监控。"}, {"zone": "moonlights.ccwu.cc", "type": "A", "host": "@", "target": "129.146.43.128", "proxied": "否", "purpose": "SRV-002 baobai-ubuntu（揽月集 14 站）"}, {"zone": "moonlights.ccwu.cc", "type": "CNAME", "host": "www", "target": "moonlights.ccwu.cc", "proxied": "否", "purpose": "同上"}, {"zone": "moonlight.loc.cc 🆕", "type": "A", "host": "@", "target": "103.137.185.66", "proxied": "否", "purpose": "SRV-025 DataOnline · 灯下志新主域"}, {"zone": "moonlight.loc.cc 🆕", "type": "A", "host": "www", "target": "103.137.185.66", "proxied": "否", "purpose": "同上"}], "noncf": [{"domain": "baobaibai.labs.vibercoder.cc", "who": "cheapbastards（Managed）", "target": "A → 43.143.96.41", "editable": "❌ Free 档无编辑 UI，IP 变只能删了重领"}, {"domain": "moonlight.94v.net", "who": "9v4 默认 NS", "target": "A → 43.143.96.41（TTL 300，DNSSEC 已签）", "editable": "✅ 面板可改，有 DDNS API"}, {"domain": "baobai.pu.gy", "who": "PU Names（hosted）", "target": "0 条有效记录，config_state=failed", "editable": "⚠️ 能写但不下发（平台侧坏了）"}, {"domain": "moonlight.gt.tc", "who": "InfinityFree + gt.tc", "target": "A → 185.27.134.178", "editable": "平台侧"}, {"domain": "moonlight.yzz.me", "who": "Free-Hosting.org", "target": "A → 185.27.134.140", "editable": "平台侧"}, {"domain": "moonlight.whf.bz", "who": "GoogieHost", "target": "A → 平台 IP", "editable": "平台侧"}, {"domain": "moonlight.ryzn.pro 🆕", "who": "Stackryze 默认 NS（ns1–ns3.stackryze.com）", "target": "暂未配记录", "editable": "⚠️ CF 拒绝（err 1116，ryzn.pro 不在 PSL，CF 视为子域）；2026-12-31 注册，到期 2027-12-31"}, {"domain": "baobaibai.ryzedns.org 🆕", "who": "同上", "target": "暂未配记录", "editable": "⚠️ CF 拒绝（err 1116，ryzedns.org 不在 PSL）；同上"}, {"domain": "cu2o.nx.kg 🆕", "who": "Stackryze 默认 NS（ns1–ns3.stackryze.com）", "target": "暂未配记录", "editable": "⚠️ CF 拒绝（err 1116，nx.kg 不在 PSL，CF 视为子域）；2027-01-01 注册，到期 2028-01-01"}], "sites": [{"no": 1, "name": "中医桐学馆", "url": "tongxueguan.thevibehosting.com", "status": "200 / 480,809 B", "touched": "★◆", "publisher": "本机 deploy.sh（凭据齐全）"}, {"no": 2, "name": "每日 X 简报", "url": "brief.baobai.dpdns.org", "status": "200 / 75,123 B", "touched": "◆○", "publisher": "QwenPaw + publish.py"}, {"no": 3, "name": "揽月集主站（20 子站 · 6 栏 · 含 /stock/ 每日股票分析 + /valuation/ NVDA 估值）", "url": "moonlight.lxi.be", "status": "200 / 31,454 B", "touched": "★", "publisher": "本机 FTPS lxipush.py；/stock/ 报告由 lanyueji Actions sync-stock-reports.yml 自动同步（源 fork mhaozhang/daily_stock_analysis 的 stock-reports/）"}, {"no": 4, "name": "抱白站", "url": "baobai.lxi.be", "status": "200 / 10,018 B", "touched": "★", "publisher": "同上"}, {"no": 5, "name": "明月策略", "url": "mhaozhang.lxi.be", "status": "200 / 9,137 B", "touched": "★", "publisher": "同上"}, {"no": 6, "name": "A 股盯盘 StockSentry", "url": "zxt.lxi.be", "status": "200 / 12,607 B", "touched": "★", "publisher": "同上 + GitHub 项目移植"}, {"no": 7, "name": "helen 站", "url": "helen.lxi.be", "status": "200 / 10,018 B", "touched": "★", "publisher": "同上"}, {"no": 8, "name": "YOURLS 1.10.6 短链服务（12-22 GitHub 重拉）", "url": "moonlight.yzz.me", "status": "已上线（后台 /admin/，短链 /hp、/stock；国内直连被拦）", "touched": "★", "publisher": "GitHub 官方源码 zip + cPanel File Manager 解压（SRV-020）"}, {"no": 9, "name": "海伦与抱白（猫咪站）", "url": "moonlight.gt.tc", "status": "在线正常（12-13 用户亲测能开；本机 curl 000 是代理 fake-ip 假象 DNS→185.27.134.178）", "touched": "★", "publisher": "fpush.py（FTP）"}, {"no": 10, "name": "DataOnline 站（SRV-025）", "url": "~~moonlight.baobai.de5.net~~ → moonlight.loc.cc（12-16 晚换主域；旧域保留 + 301→新域）", "status": "200 / 8,598 B（放灯下志内容；原 550KB 大站已不在）", "touched": "★", "publisher": "SRV-025 机器直传，现放灯下志"}, {"no": 11, "name": "GoogieHost 站", "url": "moonlight.whf.bz", "status": "200 / 114,317 B", "touched": "★", "publisher": "FTP"}, {"no": 12, "name": "明月策略静态副本", "url": "moonlight.cloudzyro.app", "status": "200 / 9,137 B", "touched": "★", "publisher": "连接器部署"}, {"no": 13, "name": "坦克大战", "url": "tank.baobai.de5.net", "status": "200 / 3,083 B", "touched": "★◆", "publisher": "反代 → SRV-032"}, {"no": 14, "name": "揽月星光", "url": "mhaozhang.github.io/moonlightstar/", "status": "200 / 5,196 B", "touched": "○", "publisher": "Cue 机器人自动推"}, {"no": 15, "name": "美股情绪简报归档", "url": "mhaozhang.github.io/us-daily-brief/", "status": "200 / 2,965 B", "touched": "○", "publisher": "同上（交易日 08:47）"}, {"no": 16, "name": "Helen 猫站（Netlify）", "url": "helenmeow.netlify.app", "status": "200 / 35,425 B", "touched": "○", "publisher": "Agent Runners（积分停摆）"}, {"no": 17, "name": "雪球的日记（Netlify）", "url": "baobaibai.netlify.app", "status": "200 / 33,528 B（首包慢，>10 s）", "touched": "○", "publisher": "Netlify Drop"}, {"no": 19, "name": "Moonlight Paste", "url": "microbin-*.up.railway.app", "status": "200 / 22,895 B", "touched": "○", "publisher": "Railway Trial"}, {"no": 21, "name": "Seafile 网盘", "url": "http://43.143.96.41:8080", "status": "302 → 登录页", "touched": "★◆", "publisher": "Hermes 搭，我验凭据/登录/拦截"}, {"no": 22, "name": "9v4 新域名", "url": "moonlight.94v.net", "status": "解析已通，无站点（TLS 报错）", "touched": "◆", "publisher": "待部署"}, {"no": 23, "name": "Seafile 域名入口", "url": "baobaibai.labs.vibercoder.cc", "status": "被腾讯云备案拦截（80→webblock，443→RST）", "touched": "◆", "publisher": "同 #21，换境外机才能救；SRV-036 不续费，到期即退役"}, {"no": 24, "name": "WorkBuddy Sites（自建公开索引）", "url": "mhaozhang.github.io/workbuddy-sites/", "status": "200 / 2,655 B", "touched": "★◆", "publisher": "2026-12-06 自建仓库 + Pages，公开索引页"}, {"no": 25, "name": "灯下志", "url": "moonlight.loc.cc（旧 moonlight.baobai.de5.net 301→新域）", "status": "200 / 8,598 B", "touched": "◆○", "publisher": "另一机器人（2026-12-12 工作区）每日扫公众号 + 自推 GitHub lanyueji；SRV-002 每 30 分钟拉取，老路径 moonlights.ccwu.cc/dengxiazhi/ 仍可访问"}, {"no": 26, "name": "医考记忆站（12-18 换 Abasthan；12-28 扩至六科 434 题）", "url": "characterization-icy-peacock.abasthan.app（原 moonlights.ccwu.cc/med-review / GitHub Pages / Vercel med-review-nobt）", "status": "200 / 5,563 B（index 与 data/data.js?v=20261228 193,726 B 均与 GitHub 源 md5 一致；新增伤寒论 51 + 金匮要略 51 题）", "touched": "★", "publisher": "12-18 用公开仓库 mhaozhang/med-review main 分支直连部署到 Abasthan（App ID 6b24f0e9492fd78e5fbb8783，Free 256MB，无端口标准 HTTPS）；12-28 手动 Manual Deploy → Deploy latest commit 上线，?v=20261228 绕开 CF 对 data/data.js 的 4 小时缓存；揽月集首页卡片已改指向此域。51LA 3178653/3S8JjQrdy6ilLQK4"}, {"no": 27, "name": "ServerStatus 探针面板（12-18 新增）", "url": "status.baobai.de5.net", "status": "200 / 942 B（ServerStatus-Rust「威力加强版」）", "touched": "◆○", "publisher": "CF A 记录 → 129.146.43.128 = SRV-002 baobai-ubuntu（甲骨文）；云探针看板，非 Uptime Kuma；已加 Kuma 监控"}, {"no": 28, "name": "明月财经备份站（12-18 新增）", "url": "bigpool.enzonic.dev", "status": "200 / 12,697 B", "touched": "○", "publisher": "「美股科技股与 AI 晚间简报」bigpool 简报合集（build_briefs.py 生成，briefs/ 按日期归档）；CF 代理灰度（104.18.12.178 / 104.18.13.178），源站经 Enzonic Deploy；用户定位为明月财经备份站；已加 Kuma #30"}, {"no": 29, "name": "英伟达东南亚迷踪备份站（12-18 新增）", "url": "huangle-site.enzonic.dev", "status": "200 / 169,015 B", "touched": "○", "publisher": "标题「NVIDIA's Southeast Asia Trail」，与 moonlights.kdns.fr 同源；归 SRV-041 Enzonic Deploy（代理节点同台，不新开编号）；CF 灰度"}, {"no": 30, "name": "英伟达迷踪备份站（12-18 新增）", "url": "enzonic.baobai.de5.net", "status": "200 / 169,018 B", "touched": "○", "publisher": "同 #29 同源（NVIDIA's Southeast Asia Trail）；归 SRV-040 Enzonic Moonlight（用户明确「这个应该是 38」）；CF 代理 A 172.67.221.225/104.21.70.83，CNAME 隧道 78446e9a-…"}, {"no": 31, "name": "Snowball 抱白 · 雪球的日记（12-22 新增）", "url": "baobaibai.yzz.me", "status": "已上线（国内直连被拦，需境外出口）", "touched": "★", "publisher": "PHP+MySQL 站，.tmp/php-sites/baobaibai/，DB yzzme_43667889_snowball；归 SRV-021；私栏卡片「我的猫咪」"}, {"no": 32, "name": "Helen 大补 · 中国简州猫（12-22 新增）", "url": "bigpool.yzz.me", "status": "已上线（国内直连被拦，需境外出口）", "touched": "★", "publisher": "按雪球代码重写、保留 Helen 原文案与 8 图，.tmp/php-sites/helen-v2/，DB yzzme_43667897_helen；归 SRV-022；私栏卡片「我的猫咪」"}, {"no": 33, "name": "OpenStock · 开源行情终端（12-22 恢复上线）", "url": "greatbigpool.enzonic.dev", "status": "200 / 425,407 B（<title>OpenStock<\/title>；/sign-in 200；/dashboard 307）", "touched": "○", "publisher": "开源多市场行情终端（Next.js）；挂在 Muse2 机器人帐下（Enzonic Deploy，deployment 01maf47em9ytn5fk86cdv97jp4）；归 SRV-045 / M2-008；旧 openstock-77et.onweeny.com 已是维尼 QwenPaw，旧 fr2.plugged.host:37217 随 plugged.host 封停作废；揽月集「财经 · 股票信息」卡片已恢复"}, {"no": 34, "name": "医考记忆站 · DeployVera 备份（12-28 新增）", "url": "med-review-cffc43.apps.deployvera.com", "status": "构建排队中，未验证上线（15:35 面板 0 运行中 · 1 等待中）", "touched": "★", "publisher": "与 #26 同仓库 mhaozhang/med-review main（commit b57b137，434 题，已加 public/ 静态目录）；归 SRV-046 DeployVera 免费容器（0.5 vCPU/512MB）；静态模式（Nginx/80/public）待构建锁解除后保存；因 Abasthan 登录不稳另建备份，主站仍是 #26"}], "platforms": [{"name": "腾讯云", "entry": "console.cloud.tencent.com", "account": "100023289426", "resource": "SRV-033 lhins-jn9jdolg 43.143.96.41，2C/4G/60G", "form": "完整 VPS，Docker OK", "cred": "✅ 面板\"执行命令\"免密可用", "fit": "⭐ 重型（网盘/DB）"}, {"name": "InstaBox", "entry": "dashboard.instabox.sh", "account": "mhaozhang@163.com", "resource": "SRV-006 m_agrjmghhuyfiwdeuphblyj42gm，4C/8G/20G（旧机 m_agqznnavlrhyq4gfrhx35jpb3m 2026-12-23 作废）", "form": "完整 Linux + 端口发布自带 HTTPS", "cred": "✅ API key 已存本地", "fit": "⭐ 中型/临时"}, {"name": "Altare", "entry": "console.altare.gg", "account": "mhzhang", "resource": "SRV-024 248a0ee0 Ubuntu 26.04 阿姆斯特丹 nl-ams04，4G/1.25C/25G，4 端口 / 3 域名（NextClaw 已删）", "form": "完整 SSH 沙盒", "cred": "⚠️ 浏览器会话 + SSH 在 muse 机", "fit": "⭐ 中型（名额 1/1 已满）"}, {"name": "switched.cloud（新）", "entry": "panel.switched.cloud", "account": "mhzhang（zaleris）", "resource": "vps-jlmux（QwenPaw 面板，2026-12-22 自报 51.159.15.247）；旧 vps-j6uvi 21c88fcd… Debian13 FR，1C/2G/10G（可升 4C/12G/50G）", "form": "容器 + SSH + 10 个映射端口", "cred": "✅ SSH key \"muse\" 已装", "fit": "⭐ 中型/临时；2026-12-23 用户确认归 Muse2"}, {"name": "Cloudflare", "entry": "dash.cloudflare.com", "account": "mhaozhang@gmail.com", "resource": "10 zones / 23 DNS（12-16 对齐 dns-inventory.md） / 4 Tunnel / 1 Worker", "form": "DNS + Tunnel + Worker", "cred": "✅ DNS 令牌已入加密库（cloudflare_dns_token，仅 DNS 编辑，全 9 区，2027-12-06 到期）+ 浏览器会话", "fit": "⭐ 域名解析唯一权威控制面"}, {"name": "Gcore（Managed DNS · 存档）", "entry": "portal.gcore.com", "account": "mhaozhang@163.com（ID 1073642）", "resource": "0 区域 / 0 记录；Free 方案不限区域数与查询", "form": "免费 DNS 托管（NS = ns1.gcorelabs.net / ns2.gcdn.services）", "cred": "✅ API 令牌已入加密库（gcore_api_token，2027-12-06 到期），API https://api.gcore.com/dns/v2", "fit": "⏸ 仅存档备用，不参与日常（详见 infra/gcore.md）。能用 CF 的一律用 CF"}, {"name": "Nodaroo", "entry": "free.nodaroo.com + panel.nodaroo.com", "account": "mhzhang", "resource": "SRV-014 0958c427 ca1.nodaroo.fun:25609，6G/200%/50G", "form": "Pterodactyl Node.js 运行器", "cred": "⚠️ 浏览器会话", "fit": "Node 程序"}, {"name": "Orihost", "entry": "panel.orihost.com", "account": "mhaozhang@foxmail.com", "resource": "SRV-029 ffd6a91b DE-04 / SRV-030 694618b0 DE-02，各 512M/1G", "form": "Jexactyl 小容器", "cred": "⚠️ 浏览器会话", "fit": "机器人/小站"}, {"name": "KataBump（新）", "entry": "dashboard.katabump.com", "account": "mhzhang8797", "resource": "427274/6b0e2c6146937 FR Gravelines NodeJs，308M/716M；持有域名 baobai.kdns.fr + moonlights.kdns.fr（NS 委派 CF，域名本身不用续）", "form": "免费 NodeJs 服务器，每 4 天续的是服务器（不是域名）", "cred": "⚠️ 浏览器会话 + 面板改密", "fit": "Node 小程序"}, {"name": "Solare（12-16 登记）", "entry": "me.solare.cc", "account": "mhzhang", "resource": "SRV-037 amber-wave 46e7a600 164.152.123.70:26175（Amsterdam 02）/ SRV-007 coral-shore df178208 164.152.123.66:25851（Amsterdam 01）", "form": "容器型「游戏面板」（不是 VPS）：各 50% CPU / 2.5GB / 12.5GB，Free 2 槽位已满，Sun 余额 0", "cred": "⚠️ 浏览器会话；无 SSH（面板控制台 + 文件管理）", "fit": "节点机（Solare-Amsterdam-1/2，非「空容器」）；每天 08:40 自动化 e6cd9c80 签到保活；⚠️ 12-18 探针两台都不通"}, {"name": "bot-hosting.net（12-16 登记 → ⏹️ 不要了，到期作废）", "entry": "https://bot-hosting.net/dash", "account": "mhaozhang（用户 Edge 登录）", "resource": "部署 moonlight（Node.js，6d20cadb-…，跑 Xray VLESS+Reality 代理，违规且 dest 空壳不通）；节点 fi7 37.27.65.125:25347 / fi7.bot-hosting.cloud:25347；Free 256MB/25%/512MB/1 部署", "form": "免费档每 4 天手动续期；平台 AUP 禁代理/VPN", "cred": "⚠️ 浏览器登录态", "fit": "❌ 不要了：用户 2026-12-16 18:36「到期自动作废」→ 不续期，2026-12-19 自然到期"}, {"name": "NeoHeberg（新）", "entry": "dash.neoheberg.fr", "account": "mhaozhang@qq.com", "resource": "LXC 1152 baobai Debian，1C/512M/4.8G，仅 IPv6", "form": "完整 SSH", "cred": "⚠️ 浏览器会话", "fit": "🚫 禁 AI 自动化"}, {"name": "Cloudzyro", "entry": "console.cloudzyro.com/mhaozhang", "account": "mhaozhang@163.com", "resource": "SRV-027 st9815f50b57d8bd54 moonlight.cloudzyro.app", "form": "静态站/前端 PaaS + MCP", "cred": "⚠️ 浏览器会话；MCP 地址已知", "fit": "静态看板"}, {"name": "Uppcoder（已建，可部署）", "entry": "portal.uppcoder.com/cust-portal/stacks/6462", "account": "mhaozhang@163.com（面板名 MZ）", "resource": "SRV-031 moonlight Python stack，公网 https://nclce8jx-python-moonlight.apps-2.websson.cloud（私密需登录）；SSH nclce8jx@nclce8jx-python-moonlight.apps-2.websson.cloud:2222 → uppcoder；2G/2G/500CPU秒每天，Python 3.13.15", "form": "PaaS Stack（IDE/DB/Terminal/SSH）；可写 ~/app/，框架应用监听 8000 走 /app/ 或写 ~/.config/app-port 让 / 指向", "cred": "✅ SSH key 已建并归档 infra/keys/uppcoder_ed25519（开该账号全部 stack），一键脚本 infra/uppcoder/；面板操作靠 Edge 会话", "fit": "原型/小应用/Python 常驻进程（免费档无自定义域，升级 Launch €5/月才有）"}, {"name": "Abasthan", "entry": "dashboard.abasthan.com", "account": "mhaozhang@163.com", "resource": "SRV-028 6b10daef… PHP，512M/0.5C", "form": "PHP PaaS + Shell", "cred": "⚠️ 浏览器会话", "fit": "PHP 小应用"}, {"name": "DNSHE（域名注册）", "entry": "my.dnshe.com", "account": "未显示（登录态正常）", "resource": "3 个域名：baobai.de5.net / mhaozhang.de5.net / xiaotongzhang.de5.net，配额 3/3 满", "form": "免费域名注册 + anyns.io 解析（未启用），NS 外部委派 CF", "cred": "⚠️ 浏览器会话", "fit": "域名注册/管理"}, {"name": "DigitalPlat（EdgeAlphix）", "entry": "dashboard.digitalplat.org", "account": "MINHAO ZHANG（GitHub @mhaozhang 已绑）", "resource": "域名 baobai.dpdns.org（正常/到期 2027-10-21）；免费档：3 Pages / 5 Forms / 25 短链月 / DIGI AI 25 credits；12-06 实测 is_kyc=true、max_domains=2、used_domains=1 → 还剩 1 个免费位；地址 12-06 已补 No.810 Quyang Road, Hongkou District, Shanghai, 200083, CN（后端只收拉丁字符、≥2 个逗号、≥20 字符，中文会被拒）", "form": "域名注册 + Pages 静态托管 + 短链/表单 + 浏览器内 Linux Terminal（Debian 沙盒） + P2P Direct", "cred": "⚠️ 浏览器会话；改资料前须过「验证身份」（GitHub OAuth reauth 可通过，密码/谷歌/CloudNations 亦可）", "fit": "Pages/静态站、短链、浏览器沙盒"}, {"name": "cheapbastards.xyz（子域申领）", "entry": "cheapbastards.xyz/dashboard", "account": "mhaozhang@163.com（Neon Auth）", "resource": "Free 档：1 个子域，已用 1/1 —— baobaibai.labs.vibercoder.cc → A 43.143.96.41（腾讯 SRV-033，HTTPS 已通）；pool 6 个命名空间，每域免费 2 条记录，A/AAAA/CNAME/TXT", "form": "只管\"子域名 + 解析\"，不是服务器；Managed=给它记录，Delegated=把 NS 指到你自己的 DNS", "cred": "⚠️ 浏览器会话；Free 档无 API/无 Token（Builder $5/月才有）", "fit": "一个子域指一台机器/一个 Netlify 站"}, {"name": "9v4 Store（子域 + 积分制）", "entry": "store.9v4.com", "account": "mhaozhang@qq.com / 用户名 mhaozhang", "resource": "已注册 moonlight.94v.net（2026-12-06 11:45，100 credits，到期 2027-12-06；A → 43.143.96.41 TTL300；DNSSEC 已签；NS ns1/ns2.9v4.com）；余额 14 credits；1 服务；Tier 0（5 个已验证邀请升 Tier 1）；根域 hiv-info.com / ug.cx / 94v.net / ww.fyi", "form": "子域注册 + DNS 记录 + DDNS API + FreeHost(MyOwnFreeHost) + 号称 Free VPS", "cred": "⚠️ 浏览器会话；无 API Key 页面（Developer API 仅营销提及）", "fit": "子域比价/DDNS，Tier 0 无 VPS 名额；只有 94v.net 可工单转永久（需站点上线+SSL）"}, {"name": "51LA（网站统计 V6）", "entry": "user.51.la/i/product → v6.51.la", "account": "mhaozhang，手机 1398737，微信未绑", "resource": "6 个统计应用（6/30 名额）/ PV 额度 9,999,862 剩余 / OpenAPI 已开通：100 次/月免费", "form": "纯统计（JS 埋点 + OpenAPI 拉数据），不是服务器", "cred": "✅ AccessKey/SecretKey 已入加密库（la51_access_key / la51_secret_key），已实测签名调用成功", "fit": "站点流量看板、发布后补埋点"}, {"name": "PU Names（pu.gy 子域）", "entry": "domain.pu.gy/names.html", "account": "mhaozhang（站内账号）", "resource": "子域 baobai.pu.gy（6 字符免费，hosted 模式，到期 2027-11-07，宽限到 11-22）；免费名额 3 个，已用 1", "form": "子域 + 托管 DNS / 隐藏转发 / 302 跳转 / 反向代理 + REST API v1", "cred": "⚠️ 浏览器会话 cookie；无 API Token 机制", "fit": "子域跳板、反代藏源站"}, {"name": "Netlify（静态托管）", "entry": "app.netlify.com/teams/mhaozhang/projects", "account": "mhaozhang@163.com", "resource": "2 个项目 helenmeow / baobaibai（均只有 *.netlify.app，无自定义域）；Free 300 credits/月，本期剩 3.4 且只剩 operational credits", "form": "静态站 + Functions/Edge + Agent Runners(Claude Opus 5.5)", "cred": "⚠️ 浏览器会话；无 API token；积分耗尽 → 生产部署与 Agent Runs 暂停，等 12-21 新周期", "fit": "静态站（现阶段只读，不能部署）"}, {"name": "InfinityFree（免费 PHP 主机）", "entry": "dash.infinityfree.com/accounts", "account": "mhaozhang@163.com", "resource": "1 个活跃主机 if0_43349473（上限 3），挂 moonlight.gt.tc，IP 185.27.134.178；5GB 盘 / 不限流量 / 5 万 hits/天", "form": "iFastNet 分销免费主机（PHP + MySQL + FTP + 面板）", "cred": "⚠️ 浏览器会话；FTP ftpupload.net:21，密码面板可复制；无 SSL 订单", "fit": "PHP/静态小站（国内直连 TCP 被拦，需境外出口）"}, {"name": "Enzonic（新，2026-12-07 实测）", "entry": "panel.enzonic.com", "account": "michaelzhang78cn@gmail.com", "resource": "1 台在运行（SRV-038 Moonlight，12-13 实测 Running：100% CPU / 512MiB / 1GiB，法国 fr29.enzonic.com:25919）；Free Tier (Apps) 订阅 ACTIVE，免费位只放\"真人使用\"的东西", "form": "免费 Minecraft 与 Node.js/bot 托管 + 付费 MC（Wood ¥17.84 / Iron ¥32.92 / Obsidian ¥65.91 起，美区 $2.65/mo 起）", "cred": "⚠️ 仅 Edge 登录态", "fit": "免费小应用/MC 服务器（免费位要排队）"}], "expiry": [{"date": "2026-12-09", "date_raw": "12-09", "what": "switched.cloud SRV-004 runtime 到期（法国节点 / fr 记录那台）", "result": "机器停"}, {"date": "2026-12-10", "date_raw": "12-10", "what": "KataBump 的服务器每 4 天续期（自动续关；两个 kdns.fr 域名不用续）", "result": "Node 小程序停"}, {"date": "2026-12-11", "date_raw": "12-11", "what": "OriHost SRV-033（Discord 机器人）", "result": "机器人停"}, {"date": "2026-12-17", "date_raw": "12-17", "what": "OriHost SRV-032（坦克大战）", "result": "站停"}, {"date": "2026-12-18", "date_raw": "12-18", "what": "TeleAgent 积分到期 1,392.7（\"受邀者权益\"批次，11-18 起算）", "result": "分数作废，不影响任务（余额 8,892.7）"}, {"date": "2026-12-19", "date_raw": "12-19", "what": "bot-hosting.net 免费套餐到期 —— 用户 2026-12-16 18:36 明确「不要了」", "result": "不续期，到期自然作废（部署 moonlight 是违规 Xray 节点，不用管）"}, {"date": "2026-12-21", "date_raw": "12-21", "what": "Netlify 新计费周期", "result": "恢复部署"}, {"date": "2026-12-26", "date_raw": "12-26", "what": "~~ASCS 30 天续期~~（2026-12-23 更新：ASCS 到期已续至 2027-01-21）", "result": "回收"}, {"date": "2027-01-03", "date_raw": "⚠️ 2027-01-03", "what": "腾讯云 SRV-036 到期 —— 用户 2026-12-06 明确「不要续费」", "result": "到期即停机，网盘 / Hermes 停（按计划退役，不是事故）"}, {"date": "2027-01-03", "date_raw": "2027-01-03", "what": "Railway Trial 结束 → 切 Free plan", "result": "服务停，需 redeploy"}, {"date": "2027-02-02", "date_raw": "2027-02-02", "what": "Railway Trial 卷可能被删（到期后 30 天）", "result": "MicroBin 数据丢"}, {"date": "2027-02-06", "date_raw": "2027-02-06", "what": "NeoHeberg 免费 offer 结束", "result": "—"}, {"date": "2027-03-06", "date_raw": "2027-03-06", "what": "Seafile LE 证书（Caddy 自动续）+ GitHub PAT workbuddy-sites-deploy 到期", "result": "证书自动；PAT 须换新，否则本机不能推送"}, {"date": "2027-05-27", "date_raw": "2027-05-27", "what": "DataOnline 到期（须提前 60 天续）", "result": "站停"}, {"date": "2027-10-21", "date_raw": "2027-10-21", "what": "de5.net × 3 + dpdns.org 到期", "result": "域名丢"}, {"date": "2027-11-07", "date_raw": "2027-11-07", "what": "baobai.pu.gy 到期", "result": "本来也没用"}, {"date": "2027-12-06", "date_raw": "2027-12-06", "what": "cheapbastards / 9v4 / CF、Gcore 令牌", "result": "一起到期"}, {"date": "2027-12-31", "date_raw": "2027-12-31", "what": "Stackryze 4 个免费子域到期：mhaozhang.sryze.cc、moonlight.ryzn.pro、baobai.indevs.in、baobaibai.ryzedns.org（2026-12-31 注册，1 年）→ 到期前在面板「Renew」续期（账号 mike zack / mhaozhang@163.com，建议 12 月中旬前处理）", "result": "域名丢（含 2 个 CF 托管 zone）"}, {"date": "2028-01-01", "date_raw": "2028-01-01", "what": "Stackryze cu2o.nx.kg 到期（2027-01-01 注册，1 年）→ 同样面板 Renew", "result": "域名丢"}]}</script>
+<script>
+(function(){
+'use strict';
+var D = JSON.parse(document.getElementById('data').textContent);
+var TODAY = new Date(); TODAY.setHours(0,0,0,0);
+
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c];});}
+function linkify(raw){
+  var s = String(raw==null?'':raw);
+  if(!s) return '';
+  var parts = s.split(/(https?:\/\/[^\s，；、）)]+)/g);
+  var out = '';
+  for(var i=0;i<parts.length;i++){
+    if(i%2===1){
+      out += '<a href="'+esc(parts[i])+'" target="_blank" rel="noopener">'+esc(parts[i])+'</a>';
+    } else {
+      var e = esc(parts[i]);
+      out += e.replace(/(^|[\s（(；;、，,])((?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\.)+[a-z]{2,}(?::\d+)?(?:\/[^\s，；;、）)]*)?)/gi, function(m,pre,host){
+        var href = /^https?:\/\//i.test(host) ? host : 'https://'+host;
+        return pre+'<a href="'+href+'" target="_blank" rel="noopener">'+host+'</a>';
+      });
+    }
+  }
+  return out;
+}
+function daysUntil(dstr){
+  if(!dstr) return null;
+  var p = dstr.split('-');
+  var d = new Date(+p[0], +p[1]-1, +p[2]);
+  return Math.round((d - TODAY)/86400000);
+}
+function dayLabel(n){
+  if(n===null) return '';
+  if(n===0) return '今天';
+  if(n<0) return '已过 '+(-n)+' 天';
+  return '还有 '+n+' 天';
+}
+function ownerClass(o){
+  if(/Muse2/.test(o)) return 'own-Muse2';
+  if(/Muse/.test(o)) return 'own-Muse';
+  if(/WorkBuddy/.test(o)) return 'own-WorkBuddy';
+  if(/用户/.test(o)) return 'own-User';
+  return 'own-Other';
+}
+function ownerKey(o){
+  if(/Muse2/.test(o)) return 'Muse2';
+  if(/Muse/.test(o)) return 'Muse';
+  if(/WorkBuddy/.test(o)) return 'WorkBuddy';
+  if(/用户/.test(o)) return '用户本人';
+  return '其他';
+}
+function qMatch(hay, q){
+  if(!q) return true;
+  return hay.toLowerCase().indexOf(q.toLowerCase()) >= 0;
+}
+
+var S = {tab:'overview', q:''};
+
+/* ---------- header stats ---------- */
+(function(){
+  var el = document.getElementById('stats');
+  var items = [
+    [D.servers.length, '台', '机器 SRV'],
+    [D.sites.length, '个', '站点'],
+    [D.zones.length + D.noncf.length, '个', '域名 / 子域'],
+    [D.zones.length, '个', 'CF 权威区域'],
+    [D.records.length, '条', 'CF DNS 记录'],
+    [D.platforms.length, '个', '平台']
+  ];
+  el.innerHTML = items.map(function(it){
+    return '<div class="stat"><div class="num">'+it[0]+'<small>'+it[1]+'</small></div><div class="lab">'+it[2]+'</div></div>';
+  }).join('');
+  document.getElementById('sub').innerHTML = '你的全部家当：<b>'+D.servers.length+'</b> 台机器 · <b>'+D.sites.length+'</b> 个站点 · <b>'+(D.zones.length+D.noncf.length)+'</b> 个域名/子域 · <b>'+D.platforms.length+'</b> 个平台，一页看全。';
+  document.getElementById('fgen').textContent = '生成：'+D.generated;
+})();
+
+/* ---------- overview ---------- */
+function renderOverview(){
+  var host = document.getElementById('p-overview');
+  var quick = [
+    ['揽月集 · 主站','moonlight.lxi.be','https://moonlight.lxi.be'],
+    ['明月 · 私笺','同站 / 私栏','index.html'],
+    ['明月策略','mhaozhang.lxi.be','https://mhaozhang.lxi.be'],
+    ['Uptime Kuma','kuma.baobai.de5.net','https://kuma.baobai.de5.net'],
+    ['状态探针','status.baobai.de5.net','https://status.baobai.de5.net'],
+    ['Cloudflare','dash.cloudflare.com','https://dash.cloudflare.com'],
+    ['GitHub 索引','mhaozhang.github.io/workbuddy-sites/','https://mhaozhang.github.io/workbuddy-sites/'],
+    ['每日股票分析','moonlight.lxi.be/stock/','https://moonlight.lxi.be/stock/']
+  ];
+  var html = '<div class="sec"><div class="label"><h2>快捷入口</h2><span>常用面板 / 站点</span></div><div class="quick">';
+  html += quick.map(function(x){
+    return '<a class="qcard" href="'+esc(x[2])+'" target="_blank" rel="noopener"><div class="qn">'+esc(x[0])+'</div><div class="qd">'+esc(x[1])+'</div></a>';
+  }).join('');
+  html += '</div></div>';
+
+  // upcoming expiries
+  var up = D.expiry.filter(function(e){ var n=daysUntil(e.date); return n!==null && n>=0; }).slice(0,6);
+  html += '<div class="sec two">';
+  html += '<div><div class="label"><h2>最近到期</h2><span>未来 6 项</span></div><div class="card">';
+  if(up.length===0) html += '<div class="empty">暂无未来到期项</div>';
+  up.forEach(function(e){
+    var n = daysUntil(e.date);
+    var cls = n<=7?'hot':(n<=30?'soon':'far');
+    html += '<div class="exp"><div class="d">'+esc(e.date||e.date_raw)+'</div><div class="w">'+esc(e.what)+'<div class="small">'+esc(e.result)+'</div></div><div class="c '+cls+'">'+dayLabel(n)+'</div></div>';
+  });
+  html += '</div></div>';
+
+  // owner distribution + platform creds
+  var owners = {};
+  D.servers.forEach(function(s){ var k=ownerKey(s.owner); owners[k]=(owners[k]||0)+1; });
+  var keys = Object.keys(owners).sort(function(a,b){return owners[b]-owners[a];});
+  var max = Math.max.apply(null, keys.map(function(k){return owners[k];}).concat([1]));
+  var creds = {'✅':0,'⚠️':0,'🚫':0};
+  D.platforms.forEach(function(p){
+    if(/^✅/.test(p.cred)) creds['✅']++; else if(/^⚠️/.test(p.cred)) creds['⚠️']++; else if(/^🚫/.test(p.cred)) creds['🚫']++;
+    else creds['⚠️']++;
+  });
+  html += '<div><div class="label"><h2>谁在管</h2><span>机器 '+D.servers.length+' 台 · 平台凭据</span></div><div class="card"><div class="bars">';
+  keys.forEach(function(k){
+    html += '<div class="bar"><span class="bn">'+esc(k)+'</span><span class="bt"><span class="bf" style="width:'+(owners[k]/max*100).toFixed(0)+'%"></span></span><span class="bc">'+owners[k]+'</span></div>';
+  });
+  html += '</div><div class="note">平台凭据：<span class="ok">✅ 可自主动手 '+creds['✅']+'</span> · <span class="warn">⚠️ 靠 Edge 登录态 '+creds['⚠️']+'</span> · <span class="bad">🚫 红线 '+creds['🚫']+'</span></div></div></div>';
+  html += '</div>';
+
+  // 系统性质分布 quick
+  html += '<div class="sec"><div class="label"><h2>一览</h2><span>按标签点进对应分页</span></div><div style="display:flex;flex-wrap:wrap;gap:10px">';
+  html += '<button class="tab" data-jump="servers" style="border:1px solid var(--line)">看机器 →</button>';
+  html += '<button class="tab" data-jump="sites" style="border:1px solid var(--line)">看站点 →</button>';
+  html += '<button class="tab" data-jump="domains" style="border:1px solid var(--line)">看域名 →</button>';
+  html += '<button class="tab" data-jump="platforms" style="border:1px solid var(--line)">看平台 →</button>';
+  html += '<button class="tab" data-jump="expiry" style="border:1px solid var(--line)">看到期 →</button>';
+  html += '</div></div>';
+
+  host.innerHTML = html;
+  host.querySelectorAll('[data-jump]').forEach(function(b){ b.addEventListener('click', function(){ setTab(b.getAttribute('data-jump')); }); });
+}
+
+/* ---------- servers ---------- */
+function renderServers(){
+  var q = S.q.trim();
+  var rows = D.servers.filter(function(s){ return qMatch([s.id,s.platform,s.content,s.link,s.kind,s.owner].join(' '), q); });
+  var html = '<div class="sec"><div class="label"><h2>机器台账</h2><span>SRV-001 ～ SRV-0'+String(D.servers.length).padStart(2,'0')+' · 共 '+D.servers.length+' 台</span></div><div class="card"><div class="tw"><table><thead><tr><th>编号</th><th>平台</th><th>内容</th><th>访问链接</th><th>系统性质</th><th>管理人</th></tr></thead><tbody>';
+  rows.forEach(function(s){
+    html += '<tr><td><span class="id">'+esc(s.id)+'</span></td><td>'+esc(s.platform)+'</td><td>'+esc(s.content)+'</td><td class="small">'+linkify(s.link)+'</td><td class="small dim">'+esc(s.kind)+'</td><td><span class="b '+ownerClass(s.owner)+'">'+esc(s.owner)+'</span></td></tr>';
+  });
+  if(rows.length===0) html += '<tr><td colspan="6"><div class="empty">没有匹配的机器</div></td></tr>';
+  html += '</tbody></table></div></div></div>';
+  document.getElementById('p-servers').innerHTML = html;
+}
+
+/* ---------- sites ---------- */
+function renderSites(){
+  var q = S.q.trim();
+  var rows = D.sites.filter(function(s){ return qMatch([s.no,s.name,s.url,s.status,s.touched,s.publisher].join(' '), q); });
+  var html = '<div class="sec"><div class="label"><h2>站点台账</h2><span>共 '+D.sites.length+' 行 · 实测状态</span></div><div class="card"><div class="tw"><table><thead><tr><th>#</th><th>站点</th><th>地址</th><th>实测</th><th>摸过</th><th>谁在发</th></tr></thead><tbody>';
+  rows.forEach(function(s){
+    var touchCls = /[★◆]/.test(s.touched) ? 'touch-ok' : 'touch-none';
+    html += '<tr><td class="mono dim">'+s.no+'</td><td>'+esc(s.name)+'</td><td class="small">'+linkify(s.url)+'</td><td class="small">'+esc(s.status)+'</td><td><span class="b '+touchCls+'">'+esc(s.touched)+'</span></td><td class="small dim">'+esc(s.publisher)+'</td></tr>';
+  });
+  if(rows.length===0) html += '<tr><td colspan="6"><div class="empty">没有匹配的站点</div></td></tr>';
+  html += '</tbody></table></div></div></div>';
+  document.getElementById('p-sites').innerHTML = html;
+}
+
+/* ---------- domains ---------- */
+function renderDomains(){
+  var q = S.q.trim();
+  var html = '';
+
+  var z = D.zones.filter(function(x){ return qMatch([x.zone,x.id,x.records,x.registrar,x.expiry].join(' '), q); });
+  html += '<div class="sec"><div class="label"><h2>Cloudflare 区域</h2><span>'+D.zones.length+' 个 · 全部 active</span></div><div class="card"><div class="tw"><table><thead><tr><th>区域</th><th>Zone ID</th><th>记录</th><th>注册商</th><th>到期 / 备注</th></tr></thead><tbody>';
+  z.forEach(function(x){
+    html += '<tr><td class="mono">'+esc(x.zone)+'</td><td class="mono small dim">'+esc(x.id)+'</td><td class="mono">'+esc(x.records)+'</td><td class="small">'+esc(x.registrar)+'</td><td class="small">'+esc(x.expiry)+'</td></tr>';
+  });
+  if(z.length===0) html += '<tr><td colspan="5"><div class="empty">没有匹配的区域</div></td></tr>';
+  html += '</tbody></table></div></div></div>';
+
+  html += '<div class="sec"><div class="label"><h2>不在 Cloudflare 的解析</h2><span>'+D.noncf.length+' 处 · 平台自管 DNS</span></div><div class="card"><div class="tw"><table><thead><tr><th>域名</th><th>谁在管</th><th>指向</th><th>我能改吗</th></tr></thead><tbody>';
+  var nc = D.noncf.filter(function(x){ return qMatch([x.domain,x.who,x.target,x.editable].join(' '), q); });
+  nc.forEach(function(x){
+    html += '<tr><td class="mono">'+esc(x.domain)+'</td><td class="small">'+esc(x.who)+'</td><td class="small">'+linkify(x.target)+'</td><td class="small">'+esc(x.editable)+'</td></tr>';
+  });
+  if(nc.length===0) html += '<tr><td colspan="4"><div class="empty">没有匹配的条目</div></td></tr>';
+  html += '</tbody></table></div></div></div>';
+
+  var rec = D.records.filter(function(x){ return qMatch([x.zone,x.type,x.host,x.target,x.purpose].join(' '), q); });
+  html += '<details'+(q?' open':'')+'><summary>Cloudflare DNS 记录（'+D.records.length+' 条）— 点击展开</summary><div class="card"><div class="tw"><table><thead><tr><th>区域</th><th>类型</th><th>主机</th><th>指向</th><th>代理</th><th>用途</th></tr></thead><tbody>';
+  rec.forEach(function(x){
+    html += '<tr><td class="mono small">'+esc(x.zone)+'</td><td class="mono">'+esc(x.type)+'</td><td class="mono">'+esc(x.host)+'</td><td class="mono small">'+esc(x.target)+'</td><td class="small">'+esc(x.proxied)+'</td><td class="small">'+esc(x.purpose)+'</td></tr>';
+  });
+  if(rec.length===0) html += '<tr><td colspan="6"><div class="empty">没有匹配的记录</div></td></tr>';
+  html += '</tbody></table></div></div></details>';
+
+  document.getElementById('p-domains').innerHTML = html;
+}
+
+/* ---------- platforms ---------- */
+function renderPlatforms(){
+  var q = S.q.trim();
+  var rows = D.platforms.filter(function(p){ return qMatch([p.name,p.entry,p.account,p.resource,p.form,p.cred,p.fit].join(' '), q); });
+  var html = '<div class="sec"><div class="label"><h2>平台总览</h2><span>'+D.platforms.length+' 个平台 · 凭据状态</span></div><div class="pgrid">';
+  rows.forEach(function(p){
+    var cc = /^✅/.test(p.cred) ? 'ok' : (/^🚫/.test(p.cred) ? 'bad' : 'warn');
+    html += '<div class="pcard"><div class="ph"><span class="pn">'+esc(p.name)+'</span><span class="pcred '+cc+'">'+esc(p.cred.split(/[（(]/)[0])+'</span></div><dl>'+
+      '<dt>入口</dt><dd>'+linkify(p.entry)+'</dd>'+
+      '<dt>账号</dt><dd>'+linkify(p.account)+'</dd>'+
+      '<dt>资源</dt><dd>'+esc(p.resource)+'</dd>'+
+      '<dt>形态</dt><dd>'+esc(p.form)+'</dd>'+
+      '<dt>凭据</dt><dd class="small">'+esc(p.cred)+'</dd>'+
+      '</dl><p class="pfoot">适合：'+esc(p.fit)+'</p></div>';
+  });
+  if(rows.length===0) html += '<div class="empty">没有匹配的平台</div>';
+  html += '</div></div>';
+  document.getElementById('p-platforms').innerHTML = html;
+}
+
+/* ---------- expiry ---------- */
+function renderExpiry(){
+  var q = S.q.trim();
+  var all = D.expiry.filter(function(e){ return qMatch([e.date,e.date_raw,e.what,e.result].join(' '), q); });
+  function item(e){
+    var n = daysUntil(e.date);
+    var cls = 'far';
+    if(n!==null){ cls = n<0?'far':(n<=7?'hot':(n<=30?'soon':'far')); }
+    return '<div class="eitem'+(n!==null&&n<0?' past':'')+'"><div class="ed">'+esc(e.date||e.date_raw)+'</div><div class="ew">'+esc(e.what)+'<div class="small">'+esc(e.result)+'</div></div><div class="ec '+cls+'">'+dayLabel(n)+'</div></div>';
+  }
+  var up = all.filter(function(e){ var n=daysUntil(e.date); return n!==null && n>=0; });
+  var past = all.filter(function(e){ var n=daysUntil(e.date); return n!==null && n<0; }).reverse();
+  var html = '<div class="sec"><div class="label"><h2>到期 / 续期日历</h2><span>按时间排 · 共 '+D.expiry.length+' 项</span></div>';
+  html += '<h3 class="sub3">即将到来 · '+up.length+' 项</h3><div class="card">';
+  if(up.length===0) html += '<div class="empty">没有匹配的未来到期项</div>';
+  up.forEach(function(e){ html += item(e); });
+  html += '</div>';
+  if(past.length){
+    html += '<details'+(q?' open':'')+'><summary>已过 · '+past.length+' 项（点开看存档）</summary><div class="card">';
+    past.forEach(function(e){ html += item(e); });
+    html += '</div></details>';
+  }
+  html += '</div>';
+  document.getElementById('p-expiry').innerHTML = html;
+}
+
+/* ---------- tab switching ---------- */
+var RENDER = {overview:renderOverview, servers:renderServers, sites:renderSites, domains:renderDomains, platforms:renderPlatforms, expiry:renderExpiry};
+function counts(){
+  return {servers:D.servers.length, sites:D.sites.length, domains:D.zones.length+D.noncf.length, platforms:D.platforms.length, expiry:D.expiry.length};
+}
+function updateNav(){
+  var c = counts();
+  document.querySelectorAll('.navbar .tab').forEach(function(b){
+    var t = b.getAttribute('data-tab');
+    var base = b.textContent.replace(/\(\d+\)$/,'').replace(/\s*\d+$/,'').trim();
+    b.classList.toggle('on', t===S.tab);
+  });
+}
+function setTab(tab){
+  if(!RENDER[tab]) tab='overview';
+  S.tab = tab;
+  document.querySelectorAll('.panel').forEach(function(p){ p.classList.toggle('on', p.id==='p-'+tab); });
+  RENDER[tab]();
+  updateNav();
+  if(history.replaceState) history.replaceState(null,'','#'+tab);
+  updateHint();
+  window.scrollTo({top:0,behavior:'instant'});
+}
+function updateHint(){
+  var q = S.q.trim();
+  var el = document.getElementById('hint');
+  if(!q){ el.textContent = ''; return; }
+  var map = {overview:0, servers:D.servers.length, sites:D.sites.length, domains:D.records.length+D.zones.length+D.noncf.length, platforms:D.platforms.length, expiry:D.expiry.length};
+  el.textContent = '搜索「'+q+'」— 当前分页内筛选';
+}
+document.querySelectorAll('.navbar .tab').forEach(function(b){
+  b.addEventListener('click', function(){ setTab(b.getAttribute('data-tab')); });
+});
+var qi = document.getElementById('q');
+qi.addEventListener('input', function(){
+  S.q = qi.value;
+  RENDER[S.tab]();
+  updateHint();
+});
+document.addEventListener('keydown', function(ev){
+  if(ev.key==='/' && document.activeElement !== qi){ ev.preventDefault(); qi.focus(); }
+  if(ev.key==='Escape' && document.activeElement === qi){ qi.value=''; S.q=''; qi.blur(); RENDER[S.tab](); updateHint(); }
+});
+(function init(){
+  var h = (location.hash||'').replace('#','');
+  S.tab = RENDER[h] ? h : 'overview';
+  document.querySelectorAll('.panel').forEach(function(p){ p.classList.toggle('on', p.id==='p-'+S.tab); });
+  RENDER[S.tab]();
+  updateNav();
+})();
+})();
+</script>
+</body>
+</html>
